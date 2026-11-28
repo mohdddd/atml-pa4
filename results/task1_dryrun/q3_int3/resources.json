@@ -1,0 +1,64 @@
+{
+  "compression_seconds": 10.536187790999975,
+  "compression_peak_allocated_gb": 4.715518474578857,
+  "diagnostic_seconds": 12.646556611000051,
+  "evaluation_seconds": 1.5906783010000254,
+  "latency": {
+    "unit": "milliseconds",
+    "batch": 1,
+    "warmup": 1,
+    "reps": 2,
+    "attn_implementation": "sdpa",
+    "dtype": "float16",
+    "execution": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_512": {
+      "mean_ms": 102.94094599998971,
+      "std_ms": 1.8016571667840502,
+      "median_ms": 102.94094599998971,
+      "min_ms": 101.66698199998336,
+      "reps": 2,
+      "peak_allocated_gb": 3.0416598320007324
+    },
+    "prefill_2048": {
+      "mean_ms": 449.75943800000096,
+      "std_ms": 1.9568388209306944,
+      "median_ms": 449.75943800000096,
+      "min_ms": 448.3757440000318,
+      "reps": 2,
+      "peak_allocated_gb": 3.4810023307800293
+    },
+    "decode_64": {
+      "mean_ms": 2303.916814000047,
+      "std_ms": 22.03333416467837,
+      "median_ms": 2303.916814000047,
+      "min_ms": 2288.3368940000537,
+      "reps": 2,
+      "ms_per_token": 35.998700218750734,
+      "peak_allocated_gb": 3.0634822845458984
+    },
+    "weights_allocated_gb": 2.8950533866882324
+  },
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 803655817,
+    "achieved_sparsity": 0.3866139160437124,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 1771086098,
+    "sparse_bitmap_total_bytes": 2238123282,
+    "packed_eligible_bytes": 515633664,
+    "packed_metadata_bytes": 24310272,
+    "packed_total_bytes": 982670848,
+    "nominal_bits_per_eligible_weight": 3.0,
+    "effective_bits_per_eligible_weight": 3.1484375,
+    "bit_histogram": {
+      "2": 284688384,
+      "3": 909115392,
+      "4": 74317824,
+      "8": 42074112
+    },
+    "reported_storage_bytes": 982670848
+  },
+  "total_seconds": 36.00267608299998
+}
