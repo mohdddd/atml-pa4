@@ -1,0 +1,302 @@
+{
+  "data_repo": "/tmp/atml-pa4-datasets",
+  "generator_selfcheck": {
+    "returncode": 0,
+    "stdout_tail": [
+      "MQAR generator passed 9,216 held-out invariant checks"
+    ],
+    "stderr_tail": ""
+  },
+  "validate_assets": {
+    "returncode": 0,
+    "stdout_tail": [
+      "PASS KV: 180 prompt cases, char spans (not tokenizer lengths)",
+      "PASS short: 300 60",
+      "PASS hellaswag_val_ids 2000",
+      "PASS gsm8k_train_ids 500",
+      "PASS gsm8k_test_ids 60",
+      "",
+      "PASS: available local assets structurally valid.",
+      "NOT CHECKED: dataset revision hashes, locked token windows, prefix banks, model retrieval accuracy."
+    ],
+    "stderr_tail": ""
+  },
+  "checksums": {
+    "data/mqar/mqar_test.jsonl.gz": {
+      "expected": "84925dc5f2b7a7e0b042fc354e5ec34435002b829a90b35813accd005ad4b549",
+      "actual": "84925dc5f2b7a7e0b042fc354e5ec34435002b829a90b35813accd005ad4b549",
+      "ok": true
+    },
+    "data/mqar/mqar_development.jsonl.gz": {
+      "expected": "b960a5c503956afdb77edb43c9c89003ca5cbed07cca3ca65fbc71d50be5d9fd",
+      "actual": "b960a5c503956afdb77edb43c9c89003ca5cbed07cca3ca65fbc71d50be5d9fd",
+      "ok": true
+    },
+    "scripts/mqar_generator.py": {
+      "expected": "af69fe1cfd03a63ddbe2cc5844691bff138f06206bd94e8c7cb7aad93c727d08",
+      "actual": "af69fe1cfd03a63ddbe2cc5844691bff138f06206bd94e8c7cb7aad93c727d08",
+      "ok": true
+    },
+    "scripts/generate_mqar.py": {
+      "expected": "f16afc223f46888ed79f5b86adbfe812fd7d0435012b2f0e3409edc98b447d59",
+      "actual": "f16afc223f46888ed79f5b86adbfe812fd7d0435012b2f0e3409edc98b447d59",
+      "ok": true
+    }
+  },
+  "cells": {
+    "test_K4_far": {
+      "n_sequences": 1024,
+      "n_queries": 4096,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.7451171875,
+      "frac_dist_eq_128": 0.009033203125,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 4096
+      }
+    },
+    "test_K4_mixed": {
+      "n_sequences": 1024,
+      "n_queries": 4096,
+      "dist_min": 3,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.746337890625,
+      "frac_dist_eq_128": 0.00390625,
+      "bins": {
+        "[0,32)": 453,
+        "[32,64)": 538,
+        "[64,128)": 1047,
+        "[128,256)": 2058
+      }
+    },
+    "test_K4_near": {
+      "n_sequences": 1024,
+      "n_queries": 4096,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.755859375,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 1818,
+        "[32,64)": 2278,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    },
+    "test_K8_far": {
+      "n_sequences": 1024,
+      "n_queries": 8192,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.745361328125,
+      "frac_dist_eq_128": 0.0089111328125,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 8192
+      }
+    },
+    "test_K8_mixed": {
+      "n_sequences": 1024,
+      "n_queries": 8192,
+      "dist_min": 3,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.7486572265625,
+      "frac_dist_eq_128": 0.0052490234375,
+      "bins": {
+        "[0,32)": 758,
+        "[32,64)": 1089,
+        "[64,128)": 2243,
+        "[128,256)": 4102
+      }
+    },
+    "test_K8_near": {
+      "n_sequences": 1024,
+      "n_queries": 8192,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.7630615234375,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 3304,
+        "[32,64)": 4888,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    },
+    "test_K16_far": {
+      "n_sequences": 1024,
+      "n_queries": 16384,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.744140625,
+      "frac_dist_eq_128": 0.00909423828125,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 16384
+      }
+    },
+    "test_K16_mixed": {
+      "n_sequences": 1024,
+      "n_queries": 16384,
+      "dist_min": 3,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.75244140625,
+      "frac_dist_eq_128": 0.0057373046875,
+      "bins": {
+        "[0,32)": 1055,
+        "[32,64)": 2352,
+        "[64,128)": 4743,
+        "[128,256)": 8234
+      }
+    },
+    "test_K16_near": {
+      "n_sequences": 1024,
+      "n_queries": 16384,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.76220703125,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 4327,
+        "[32,64)": 12057,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    },
+    "development_K4_far": {
+      "n_sequences": 256,
+      "n_queries": 1024,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.78125,
+      "frac_dist_eq_128": 0.00390625,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 1024
+      }
+    },
+    "development_K4_mixed": {
+      "n_sequences": 256,
+      "n_queries": 1024,
+      "dist_min": 5,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.7626953125,
+      "frac_dist_eq_128": 0.005859375,
+      "bins": {
+        "[0,32)": 114,
+        "[32,64)": 139,
+        "[64,128)": 279,
+        "[128,256)": 492
+      }
+    },
+    "development_K4_near": {
+      "n_sequences": 256,
+      "n_queries": 1024,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.7373046875,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 473,
+        "[32,64)": 551,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    },
+    "development_K8_far": {
+      "n_sequences": 256,
+      "n_queries": 2048,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.7587890625,
+      "frac_dist_eq_128": 0.005859375,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 2048
+      }
+    },
+    "development_K8_mixed": {
+      "n_sequences": 256,
+      "n_queries": 2048,
+      "dist_min": 5,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.740234375,
+      "frac_dist_eq_128": 0.00537109375,
+      "bins": {
+        "[0,32)": 177,
+        "[32,64)": 272,
+        "[64,128)": 547,
+        "[128,256)": 1052
+      }
+    },
+    "development_K8_near": {
+      "n_sequences": 256,
+      "n_queries": 2048,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.74462890625,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 811,
+        "[32,64)": 1237,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    },
+    "development_K16_far": {
+      "n_sequences": 256,
+      "n_queries": 4096,
+      "dist_min": 128,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.749267578125,
+      "frac_dist_eq_128": 0.007568359375,
+      "bins": {
+        "[0,32)": 0,
+        "[32,64)": 0,
+        "[64,128)": 0,
+        "[128,256)": 4096
+      }
+    },
+    "development_K16_mixed": {
+      "n_sequences": 256,
+      "n_queries": 4096,
+      "dist_min": 5,
+      "dist_max": 250,
+      "frac_dist_not_div4": 0.756591796875,
+      "frac_dist_eq_128": 0.004638671875,
+      "bins": {
+        "[0,32)": 288,
+        "[32,64)": 593,
+        "[64,128)": 1116,
+        "[128,256)": 2099
+      }
+    },
+    "development_K16_near": {
+      "n_sequences": 256,
+      "n_queries": 4096,
+      "dist_min": 3,
+      "dist_max": 63,
+      "frac_dist_not_div4": 0.751953125,
+      "frac_dist_eq_128": 0.0,
+      "bins": {
+        "[0,32)": 1106,
+        "[32,64)": 2990,
+        "[64,128)": 0,
+        "[128,256)": 0
+      }
+    }
+  },
+  "test_dev_sequence_overlap": 0,
+  "receptive_field_W64_two_layers": 126
+}
