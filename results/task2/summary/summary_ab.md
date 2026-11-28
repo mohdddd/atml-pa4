@@ -344,13 +344,21 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | 16 | dense, trained near | dense_K16_near | 1.000 | 0.502 | 0.692 |
 | 16 | dense, trained near, W=64 mask at test only | dense_K16_near | 1.000 | 0.015 | 0.224 |
 
-### B3 intervention (delta-rule selective state updates) vs ELU+1 linear attention, K = 16 mixed
+### B3 intervention (reported): b3_curriculum_K16_mixed (not run yet)
 
-Prediction (fixed in `configs/task2/task2.yaml` before the run): Stated before any evaluation: at K=16 (mixed) the delta-rule model will reach higher mixed-regime test accuracy than the ELU+1 linear comparator (by more than the seed range of the comparator), with the gain present in both near and far bins since neither model has a distance limit; it will remain below dense softmax attention.
+### Retained earlier intervention design: b3_delta_K16_mixed vs linear_K16_mixed (K = 16, final-test sets, final update)
+
+Description: Selective (delta-rule) updates to the compressed linear-attention state. Each head keeps a state S in R^{d_v x d_phi}; at every token S <- S + beta_t (v_t - S phi(k_t)) phi(k_t)^T, i.e. the state first reads what it currently stores for the key and overwrites only the difference, gated by beta_t = sigmoid(w_beta . x_t) (one scalar per head and token). Output o_t = S_t phi(q_t). phi(x) = [ELU(x)+1, 1] / ||.||_2 (the ELU+1 map of the comparator plus one constant feature, L2-normalised for a stable update). Trained with the exact parallel form (triangular solve); the recurrent form is used to verify equality.
+
+Motivation: Additive ELU+1 states superimpose all K key-value outer products in a 32 x 32 matrix, so retrieval of one of K=16 associations suffers interference (Zoology / Katharopoulos et al.). A delta-rule write removes the stale content for the current key before adding the new value.
+
+Prediction: Stated before any evaluation: at K=16 (mixed) the delta-rule model will reach higher mixed-regime test accuracy than the ELU+1 linear comparator (by more than the seed range of the comparator), with the gain present in both near and far bins since neither model has a distance limit; it will remain below dense softmax attention.
 
 Extra persistent state: none: per layer 4 heads x (33 x 32) = 4224 state elements, equal to ELU+1's 4 x (32 x 32 + 32) = 4224. Adjustment: feature dimension 32 -> 33 (constant feature) replaces the 32-element normaliser z; same FP32 precision. Attended positions / state dimensions: no attended positions; 33-dimensional key features, 32-dimensional values per head. Extra parameters: w_beta: d_model x n_heads + n_heads per layer (516 per layer) (438856 vs 437824, +0.24%). Development-selection rule: none: single pre-specified configuration, no hyperparameter search; final checkpoint (update 4,500) reported for every model.
 
-| seed | near B3 | far B3 | mixed B3 | near ELU+1 | far ELU+1 | mixed ELU+1 | mixed diff (B3 - ELU+1) |
+Status: Run in the A+B full run before the curriculum was chosen. Its comparator (linear_K16_mixed) and dense attention both stayed at the 1/K plateau at K=16 mixed, so the delta-rule result (also at chance) cannot separate the mechanism from the optimisation failure. Retained and reported as an unsuccessful design; the prediction was not confirmed.
+
+| seed | near b3_delta_K16_mixed | far b3_delta_K16_mixed | mixed b3_delta_K16_mixed | near linear_K16_mixed | far linear_K16_mixed | mixed linear_K16_mixed | mixed diff |
 |---|---|---|---|---|---|---|---|
 | 6304.000 | 0.061 | 0.063 | 0.061 | 0.063 | 0.062 | 0.060 | 0.001 |
 | 6305.000 | 0.063 | 0.060 | 0.061 | 0.063 | 0.064 | 0.061 | -0.000 |

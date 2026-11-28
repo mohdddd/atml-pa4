@@ -302,9 +302,22 @@ def evaluate(model, cells: dict, device, batch: int = 256, per_query: bool = Fal
 PER_QUERY_COLS = ["K", "regime", "seq", "query", "query_pos", "source_pos", "distance", "answer_id", "pred_id", "correct"]
 
 
+def curriculum_near_fraction(u: int, cur: dict, updates: int) -> float:
+    """B3 curriculum: 1 until near_until, linear to 0 at ramp_end, 0 afterwards (scaled to `updates` / 4500)."""
+    sc = updates / 4500.0
+    a, b = cur["near_until"] * sc, cur["ramp_end"] * sc
+    if u <= a:
+        return 1.0
+    if u >= b:
+        return 0.0
+    return 1.0 - (u - a) / (b - a)
+
+
 def train_run(name: str, mech: str, K: int, regime: str, seed: int, cfg: dict, device, stream: dict,
               dev_cells: dict, log_cb=None, deadline: float | None = None) -> tuple:
-    """Trains one model. Returns (model, curve rows, resources)."""
+    """Trains one model. Returns (model, curve rows, resources).
+    regime 'curriculum': stream = {'near': arrays, 'mixed': arrays}; batch u holds round(B f(u)) near examples
+    (consumed in order from the near stream) and the rest from the mixed stream (consumed in order)."""
     b, tc = cfg["part_b"], cfg["part_b"]["train"]
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -312,8 +325,12 @@ def train_run(name: str, mech: str, K: int, regime: str, seed: int, cfg: dict, d
     opt = torch.optim.AdamW(model.parameters(), lr=tc["lr"], betas=tuple(tc["betas"]), eps=tc["eps"],
                             weight_decay=tc["weight_decay"])
     curve, acc_buf, loss_buf, gn_buf, step_ms = [], [], [], [], []
-    n_stream = stream["tokens"].shape[0]
-    assert n_stream >= tc["updates"] * tc["batch"], "training stream too short"
+    cur = regime == "curriculum"
+    if cur:
+        cnt = {"near": 0, "mixed": 0}
+        n_near_total = 0
+    else:
+        assert stream["tokens"].shape[0] >= tc["updates"] * tc["batch"], "training stream too short"
     t_train = time.perf_counter()
     eval_s = 0.0
     if device.type == "cuda":
@@ -324,8 +341,18 @@ def train_run(name: str, mech: str, K: int, regime: str, seed: int, cfg: dict, d
         t0 = time.perf_counter()
         for g in opt.param_groups:
             g["lr"] = lr_at(u, tc)
-        idx = np.arange((u - 1) * tc["batch"], u * tc["batch"])
-        tok, q, y = batch_tensors(stream, idx, device)
+        if cur:
+            nn_ = int(round(tc["batch"] * curriculum_near_fraction(u, b["b3"]["curriculum"], tc["updates"])))
+            parts = []
+            for src, k_ in (("near", nn_), ("mixed", tc["batch"] - nn_)):
+                if k_:
+                    parts.append(batch_tensors(stream[src], np.arange(cnt[src], cnt[src] + k_), device))
+                    cnt[src] += k_
+            tok, q, y = (torch.cat([p_[i] for p_ in parts]) for i in range(3))
+            n_near_total += nn_
+        else:
+            idx = np.arange((u - 1) * tc["batch"], u * tc["batch"])
+            tok, q, y = batch_tensors(stream, idx, device)
         logits = model(tok, q)
         loss = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1))
         opt.zero_grad(set_to_none=True)
@@ -337,6 +364,7 @@ def train_run(name: str, mech: str, K: int, regime: str, seed: int, cfg: dict, d
         gn_buf.append(gn.detach())
         if u % 10 == 0:
             curve.append({"kind": "train", "update": u, "lr": lr_at(u, tc),
+                          **({"near_fraction": curriculum_near_fraction(u, b["b3"]["curriculum"], tc["updates"])} if cur else {}),
                           "loss": float(torch.stack(loss_buf).mean()), "acc": float(torch.stack(acc_buf).mean()),
                           "grad_norm": float(torch.stack(gn_buf).mean()), "loss_finite": bool(torch.isfinite(torch.stack(loss_buf)).all())})
             loss_buf, acc_buf, gn_buf = [], [], []
@@ -361,6 +389,8 @@ def train_run(name: str, mech: str, K: int, regime: str, seed: int, cfg: dict, d
            "ms_per_update_mean": 1e3 * train_s / tc["updates"],
            "ms_per_update_sampled_median": float(np.median(step_ms)) if step_ms else None,
            "trainable_params": n_params(model)}
+    if cur:
+        res["curriculum_examples"] = {"near": cnt["near"], "mixed": cnt["mixed"]}
     if device.type == "cuda":
         res["peak_allocated_gb"] = torch.cuda.max_memory_allocated(device) / 2**30
         res["peak_reserved_gb"] = torch.cuda.max_memory_reserved(device) / 2**30

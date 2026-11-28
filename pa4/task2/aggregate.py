@@ -372,24 +372,31 @@ def agg_b(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
     cdf = pd.DataFrame(crow)
     cdf.to_csv(out / "b_mask_controls.csv", index=False)
     md += ["### Train-time vs test-time mask controls (accuracy at K, seed mean)", "", md_table(cdf, "{:.3f}"), ""]
-    # ---- B3
-    b3 = cfg["part_b"]["b3"]
-    s3, sc = df[df.run == b3["name"]], df[df.run == b3["comparator"]]
-    if len(s3) and len(sc):
+    # ---- B3 (reported intervention + retained earlier design)
+    for key, title in (("b3", "B3 intervention (reported)"), ("b3_retained", "Retained earlier intervention design")):
+        b3 = cfg["part_b"].get(key)
+        if not b3:
+            continue
+        s3, sc = df[df.run == b3["name"]], df[df.run == b3["comparator"]]
+        if not (len(s3) and len(sc)):
+            md += [f"### {title}: {b3['name']} (not run yet)", ""]
+            continue
         rr = []
         for seed in sorted(set(s3.seed) & set(sc.seed)):
-            a, b_ = s3[s3.seed == seed].iloc[0], sc[sc.seed == seed].iloc[0]
-            rr.append({"seed": seed, **{f"{reg} B3": a[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
-                       **{f"{reg} ELU+1": b_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
-                       "mixed diff (B3 - ELU+1)": a["test_K16_mixed_acc"] - b_["test_K16_mixed_acc"]})
+            a_, b_ = s3[s3.seed == seed].iloc[0], sc[sc.seed == seed].iloc[0]
+            rr.append({"seed": seed, **{f"{reg} {b3['name']}": a_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
+                       **{f"{reg} {b3['comparator']}": b_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
+                       "mixed diff": a_["test_K16_mixed_acc"] - b_["test_K16_mixed_acc"]})
         bt = pd.DataFrame(rr)
-        bt.to_csv(out / "b_b3.csv", index=False)
-        md += ["### B3 intervention (delta-rule selective state updates) vs ELU+1 linear attention, K = 16 mixed", "",
-               f"Prediction (fixed in `configs/task2/task2.yaml` before the run): {b3['prediction']}", "",
-               f"Extra persistent state: {b3['extra_state']}. Adjustment: {b3['state_adjustment']}. Attended positions / state "
-               f"dimensions: {b3['attended']}. Extra parameters: {b3['extra_params']} ({int(s3.params.iloc[0])} vs "
-               f"{int(sc.params.iloc[0])}, +{100 * (s3.params.iloc[0] / sc.params.iloc[0] - 1):.2f}%). Development-selection rule: "
-               f"{b3['dev_selection']}.", "", md_table(bt, "{:.3f}"), ""]
+        bt.to_csv(out / f"{key}.csv", index=False)
+        extra = f" Adjustment: {b3['state_adjustment']}." if "state_adjustment" in b3 else ""
+        md += [f"### {title}: {b3['name']} vs {b3['comparator']} (K = 16, final-test sets, final update)", "",
+               f"Description: {b3['description']}", "", f"Motivation: {b3['motivation']}", "",
+               f"Prediction: {b3['prediction']}", "",
+               f"Extra persistent state: {b3['extra_state']}.{extra} Attended positions / state dimensions: {b3['attended']}. "
+               f"Extra parameters: {b3['extra_params']} ({int(s3.params.iloc[0])} vs {int(sc.params.iloc[0])}, "
+               f"{100 * (s3.params.iloc[0] / sc.params.iloc[0] - 1):+.2f}%). Development-selection rule: {b3['dev_selection']}.", "",
+               *( [f"Status: {b3['status']}", ""] if "status" in b3 else []), md_table(bt, "{:.3f}"), ""]
     # ---- theory vs measured resources
     rt = {r["mechanism"]: r for r in read_jsonl(root / "b" / "runtime.jsonl")} if (root / "b" / "runtime.jsonl").exists() else {}
     trow = []
@@ -445,7 +452,8 @@ def agg_b(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
             if not sub:
                 continue
             mech, reg = sub[0]["mechanism"], sub[0]["regime_train"]
-            col, style = MECH_COL[mech], "-" if reg == "mixed" else "--"
+            col, style = MECH_COL[mech], {"mixed": "-", "near": "--"}.get(reg, "-.")
+            reg = "near" if reg == "near" else "mixed"
             tr = [pd.DataFrame([c for c in m["curve"] if c["kind"] == "train"]) for m in sub]
             u = tr[0]["update"].values
             L = np.array([t.loss.values for t in tr])
@@ -465,7 +473,7 @@ def agg_b(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
         for h, l in zip(*a.get_legend_handles_labels()):
             handles.setdefault(l, h)
     fig.legend(list(handles.values()), list(handles), fontsize=7, loc="lower center", ncol=5)
-    fig.suptitle("MQAR learning curves (mean over 3 seeds, band = min-max; solid = trained mixed, dashed = trained near; "
+    fig.suptitle("MQAR learning curves (mean over 3 seeds, band = min-max; solid = trained mixed, dashed = trained near, dash-dot = B3 curriculum; "
                  "dotted = 1/K, dash-dot = 1/64)", fontsize=9)
     fig.set_size_inches(11, 7)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
@@ -482,7 +490,7 @@ def agg_b(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
             trk = df[df.run == run].K_train.iloc[0]
             tr_reg = df[df.run == run].regime_train.iloc[0]
             y = [s[f"K{K} {reg}"].iloc[0] for K in (4, 8, 16)]
-            ax[j].plot([4, 8, 16], y, color=MECH_COL[mech], ls="-" if tr_reg == "mixed" else "--", marker="o", lw=1.4, label=run)
+            ax[j].plot([4, 8, 16], y, color=MECH_COL[mech], ls={"mixed": "-", "near": "--"}.get(tr_reg, "-."), marker="o", lw=1.4, label=run)
             ax[j].plot([trk], [s[f"K{trk} {reg}"].iloc[0]], marker="*", ms=11, color=MECH_COL[mech], ls="none")
         ax[j].set(title=f"{reg} test set", xlabel="number of pairs K (evaluation)", ylim=(-0.02, 1.02))
         _logx(ax[j], [4, 8, 16])
@@ -763,7 +771,7 @@ def main(parts=("a", "b", "c")):
               f"`results/{root.name}/`; regenerate with `python -m pa4.task2.aggregate a b`.", ""]
         if "a" in parts and (root / "a" / "bench.jsonl").exists():
             md += agg_a(root, out, figs)
-        if "b" in parts and (root / "b").exists():
+        if "b" in parts and (root / "b" / "theory.json").exists():
             md += agg_b(root, out, figs, cfg)
         (out / "summary_ab.md").write_text("\n".join(md) + "\n")
     if "c" in parts and (root / "c").exists():

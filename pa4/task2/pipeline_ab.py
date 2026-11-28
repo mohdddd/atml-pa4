@@ -43,7 +43,8 @@ def log(*a):
 
 def train_jobs(cfg):
     """Ordered: biggest K first, so the long-tail jobs do not start last."""
-    runs = sorted(cfg["part_b"]["runs"], key=lambda r: (-cfg["part_b"]["runs"][r][1], r))
+    runs = sorted((r for r in cfg["part_b"]["runs"] if r != cfg["part_b"]["b3"]["name"]),  # B3 runs in pipeline_c
+                  key=lambda r: (-cfg["part_b"]["runs"][r][1], r))
     return [(f"b_{r}_s{s}", r, s) for s in cfg["part_b"]["train"]["seeds"] for r in runs]
 
 

@@ -3,7 +3,8 @@
     python -m pa4.task2.pipeline_c run           # model download, one worker per GPU, aggregate + push
     python -m pa4.task2.pipeline_c worker --role 0|1
 
-Worker 1: C1 validation on 18 prompts (case 00 of every cell), then the odd-indexed prompts.
+Worker 1: C1 validation on 18 prompts (case 00 of every cell), then the odd-indexed prompts, then the three Part B
+B3 curriculum runs (chosen after the A+B run; prediction fixed in the config before this run).
 Worker 0: the even-indexed prompts, then the C5 encode/decode benchmark (alone on its GPU, sequential).
 Every prompt row (FP16 reference + all policies) is appended to results/task2/c/prompts_worker<r>.jsonl and
 pushed every 10 prompts; a rerun skips prompts already present. Deadline guard: 15 min.
@@ -112,6 +113,25 @@ def worker(role: int) -> int:
     push([out, d / "qualitative"], f"{tag}: C prompts worker {role} done")
     write_json(st / f"c_prompts_w{role}.done", {"finished": time.strftime("%Y-%m-%d %H:%M:%S"), "n": len(mine)})
     push([st / f"c_prompts_w{role}.done", root / f"run_info_c_worker{role}.json"], f"{tag}: C prompts worker {role} marker")
+    if role == 1:  # B3 curriculum intervention (Part B), chosen after the A+B run; same code path as every MQAR run
+        from pa4.task2 import mqar, part_b
+
+        b3 = cfg["part_b"]["b3"]["name"]
+        jobs = [(f"b_{b3}_s{s}", s) for s in cfg["part_b"]["train"]["seeds"] if not (st / f"b_{b3}_s{s}.done").exists()]
+        if jobs:
+            del model
+            torch.cuda.empty_cache() if dev.type == "cuda" else None
+            test_cells = mqar.frozen_cells("test", cfg["part_b"]["eval"]["test_per_cell"])
+            dev_cells = mqar.frozen_cells("development", cfg["part_b"]["eval"]["dev_per_cell"])
+            (root / "b").mkdir(exist_ok=True)
+            for job, seed in jobs:
+                if time.time() > deadline - GUARD_S:
+                    return 3
+                t0 = time.time()
+                log(f"=== {job} ===")
+                part_b.train_job(cfg, b3, seed, root / "b", dev, test_cells, dev_cells, deadline=deadline)
+                write_json(st / f"{job}.done", {"seconds": time.time() - t0, "finished": time.strftime("%Y-%m-%d %H:%M:%S"), "worker": role})
+                push([root / "b" / b3 / f"seed{seed}", st / f"{job}.done"], f"{tag}: {job}")
     if role == 0 and not (st / "c_bench.done").exists():
         if time.time() > deadline - GUARD_S:
             return 3
@@ -156,11 +176,11 @@ def run():
     try:
         from pa4.task2 import aggregate
 
-        aggregate.main(parts=("c",))
-        push([root / "summary", REPO / "figures" / root.name, root / "config_resolved_c.yaml"], f"{tag}: C summary and figures")
+        aggregate.main(parts=("a", "b", "c"))
+        push([root / "summary", REPO / "figures" / root.name, root / "config_resolved_c.yaml"], f"{tag}: summary and figures")
     except Exception:
         traceback.print_exc()
-    need = ["c1", "c_prompts_w0", "c_prompts_w1", "c_bench"]
+    need = ["c1", "c_prompts_w0", "c_prompts_w1", "c_bench"] + [f"b_{cfg['part_b']['b3']['name']}_s{s}" for s in cfg["part_b"]["train"]["seeds"]]
     done = all((root / "_status" / f"{m}.done").exists() for m in need)
     if done:
         write_json(root / "_status" / "c_all.done", {"finished": time.strftime("%Y-%m-%d %H:%M:%S")})

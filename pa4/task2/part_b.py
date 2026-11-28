@@ -88,11 +88,19 @@ def train_job(cfg, run: str, seed: int, outdir: Path, device, test_cells, dev_ce
     d = outdir / run / f"seed{seed}"
     d.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    stream = stream_for(cfg, K, regime, seed)
+    if regime == "curriculum":  # B3: near and mixed supplied training streams of this seed
+        stream = {r: stream_for(cfg, K, r, seed) for r in ("near", "mixed")}
+        toks = [stream["near"]["tokens"], stream["mixed"]["tokens"]]
+        first_last = {r: (str(stream[r]["first_id"]), str(stream[r]["last_id"])) for r in stream}
+    else:
+        stream = stream_for(cfg, K, regime, seed)
+        toks = [stream["tokens"]]
+        first_last = (str(stream["first_id"]), str(stream["last_id"]))
     gen_s = time.perf_counter() - t0
-    overlap = len({t.tobytes() for t in stream["tokens"]} & _test_hashes(test_cells))
+    th = _test_hashes(test_cells)
+    overlap = sum(len({t.tobytes() for t in tk} & th) for tk in toks)
     model, curve, res = mqar.train_run(run, mech, K, regime, seed, cfg, device, stream, dev_cells, log_cb=log, deadline=deadline)
-    res.update(stream_seconds=gen_s, stream_first_id=str(stream["first_id"]), stream_last_id=str(stream["last_id"]),
+    res.update(stream_seconds=gen_s, stream_ids=first_last,
                stream_test_sequence_overlap=overlap, mechanism=mech, K_train=K, regime_train=regime, seed=seed)
     write_jsonl(d / "curve.jsonl", curve)
     te = time.perf_counter()
@@ -115,7 +123,7 @@ def train_job(cfg, run: str, seed: int, outdir: Path, device, test_cells, dev_ce
     write_json(d / "resources.json", res)
     save_config(d / "config_resolved.yaml", {"run": run, "seed": seed, "mechanism": mech, "K": K, "regime": regime,
                                              "part_b": b, "seed_global": cfg["seed"]})
-    own = test[f"K{K}_mixed"]["acc"], test[f"K{K}_near"]["acc"], test[f"K{K}_far"]["acc"]
+    own = test[f"K{K}_mixed"]["acc"], test[f"K{K}_near"]["acc"], test[f"K{K}_far"]["acc"]  # noqa
     log(f"{run} seed {seed}: test K{K} mixed/near/far {own[0]:.3f}/{own[1]:.3f}/{own[2]:.3f}; "
         f"{res['ms_per_update_mean']:.1f} ms/update, {res['train_seconds']:.0f} s")
     return metrics

@@ -186,8 +186,9 @@ NOTEBOOKS["22_task2c_check.ipynb"] = [
     ("markdown", """# PA4 · Task 2 · Part C · quick check (~10-15 min, interactive)
 **GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`. Plain **Run All**, then stop the session.
 Downloads Qwen2.5-1.5B-Instruct at the locked revision, then runs Part C in miniature (`PA4_DRY_RUN=1`): C1 cache
-validation on 2 prompts (GPU 1), the 6 qualitative prompts with all policies (both GPUs), and the C5 encode/decode
-benchmark with 2 repetitions (GPU 0). Measures seconds per prompt for the full-run estimate. Results go to
+validation on 2 prompts (GPU 1), the 6 qualitative prompts with all policies (both GPUs), the C5 encode/decode
+benchmark with 2 repetitions (GPU 0), and one 1,000-update run of the Part B B3 curriculum intervention (GPU 1).
+Measures seconds per prompt for the full-run estimate. Results go to
 `results/task2_dryrun/` (never used in the report)."""),
     ("code", BOOTSTRAP),
     ("code", T2_RUN.format(dry=True, hours=1.0, mod="pipeline_c", part="c")),
@@ -197,8 +198,9 @@ NOTEBOOKS["23_task2c_full.ipynb"] = [
     ("markdown", """# PA4 · Task 2 · Part C · full run (unattended)
 **GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`.
 Start with **Save Version → Save & Run All (Commit)** and close the tab.
-GPU 1 runs the C1 cache validation (18 prompts) and then the odd-indexed prompts; GPU 0 runs the even-indexed
-prompts and then the C5 encode/decode benchmark (batch 1 and 8, 2,048 and 4,096 tokens, 10 repetitions).
+GPU 1 runs the C1 cache validation (18 prompts), the odd-indexed prompts and then the three Part B B3 curriculum
+runs (dense K=16, seeds 6304-6306, 4,500 updates); GPU 0 runs the even-indexed prompts and then the C5
+encode/decode benchmark (batch 1 and 8, 2,048 and 4,096 tokens, 10 repetitions).
 All 180 prompts are evaluated with the FP16 reference and every cache policy; rows are pushed to GitHub every 10
 prompts. The summary, figures and `c_all.done` are pushed at the end. If the session stops early, run this
 notebook again: finished prompts are skipped."""),
