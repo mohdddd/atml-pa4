@@ -1,0 +1,64 @@
+{
+  "compression_seconds": 431.4714611590007,
+  "compression_peak_allocated_gb": 6.77625036239624,
+  "diagnostic_seconds": 108.93380493200038,
+  "evaluation_seconds": 160.4969151639998,
+  "latency": {
+    "unit": "milliseconds",
+    "batch": 1,
+    "warmup": 2,
+    "reps": 5,
+    "attn_implementation": "sdpa",
+    "dtype": "float16",
+    "execution": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_512": {
+      "mean_ms": 111.47837440039439,
+      "std_ms": 6.95808366555006,
+      "median_ms": 114.60951200024283,
+      "min_ms": 99.66270699987945,
+      "reps": 5,
+      "peak_allocated_gb": 3.0416598320007324
+    },
+    "prefill_2048": {
+      "mean_ms": 482.6191309999558,
+      "std_ms": 2.2557560144753044,
+      "median_ms": 481.9132529992203,
+      "min_ms": 479.78255700036243,
+      "reps": 5,
+      "peak_allocated_gb": 3.4810023307800293
+    },
+    "decode_64": {
+      "mean_ms": 2259.9754587999996,
+      "std_ms": 39.71027470192243,
+      "median_ms": 2244.9948650000806,
+      "min_ms": 2223.516677000589,
+      "reps": 5,
+      "ms_per_token": 35.312116543749994,
+      "peak_allocated_gb": 3.0634822845458984
+    },
+    "weights_allocated_gb": 2.8950533866882324
+  },
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 837464798,
+    "achieved_sparsity": 0.36080938875794455,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 1838704060,
+    "sparse_bitmap_total_bytes": 2305741244,
+    "packed_eligible_bytes": 515485056,
+    "packed_metadata_bytes": 24309120,
+    "packed_total_bytes": 982522240,
+    "nominal_bits_per_eligible_weight": 2.999099639855942,
+    "effective_bits_per_eligible_weight": 3.147530105792317,
+    "bit_histogram": {
+      "2": 222560256,
+      "3": 977928192,
+      "4": 81788928,
+      "8": 27918336
+    },
+    "reported_storage_bytes": 982522240
+  },
+  "total_seconds": 739.9747417930002
+}
