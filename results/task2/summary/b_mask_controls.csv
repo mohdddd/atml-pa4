@@ -1,0 +1,16 @@
+K,model,run,near,far,mixed
+4,"dense, trained mixed, no mask",dense_K4_mixed,1.0,1.0,1.0
+4,"dense, trained mixed, W=64 mask at test only",dense_K4_mixed,1.0,0.016438802083333332,0.2609049479166667
+4,"dense, trained mixed, top-64 at test only",dense_K4_mixed,1.0,1.0,1.0
+4,"W=64 window, trained near",sw_K4_near,1.0,0.015380859375,0.2623697916666667
+8,"dense, trained mixed, no mask",dense_K8_mixed,0.9999593098958334,1.0,1.0
+8,"dense, trained mixed, W=64 mask at test only",dense_K8_mixed,0.9999593098958334,0.01611328125,0.2420654296875
+8,"dense, trained mixed, top-64 at test only",dense_K8_mixed,0.9999593098958334,0.9994303385416666,0.9998779296875
+8,"W=64 window, trained near",sw_K8_near,1.0,0.015096028645833334,0.2435302734375
+16,"dense, trained mixed, no mask",dense_K16_mixed,0.062337239583333336,0.06321207682291667,0.06349690755208333
+16,"dense, trained mixed, W=64 mask at test only",dense_K16_mixed,0.07883707682291667,0.014261881510416666,0.028910319010416668
+16,"dense, trained mixed, top-64 at test only",dense_K16_mixed,0.062357584635416664,0.06327311197916667,0.06309000651041667
+16,"W=64 window, trained near",sw_K16_near,1.0,0.015604654947916666,0.22371419270833334
+16,"W=64 window, trained mixed",sw_K16_mixed,0.06807454427083333,0.013509114583333334,0.04278564453125
+16,"dense, trained near",dense_K16_near,1.0,0.5024210611979166,0.6923828125
+16,"dense, trained near, W=64 mask at test only",dense_K16_near,1.0,0.015421549479166666,0.2239990234375
