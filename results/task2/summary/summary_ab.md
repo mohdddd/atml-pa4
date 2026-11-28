@@ -276,6 +276,7 @@ Chance: label space 1/64 = 0.0156; random choice among the K values present 1/K 
 | localdil_K4_mixed | local_dilated | 4 | mixed | 3 | 0.253 ± 0.006 | 0.248 ± 0.002 | 0.252 ± 0.003 | 1.502 | 1.504 | 15.74 | 437824 |
 | localdil_K16_mixed | local_dilated | 16 | mixed | 3 | 0.065 ± 0.000 | 0.063 ± 0.001 | 0.062 ± 0.002 | 3.416 | 3.418 | 15.77 | 437824 |
 | b3_delta_K16_mixed | delta | 16 | mixed | 3 | 0.062 ± 0.001 | 0.062 ± 0.001 | 0.061 ± 0.000 | 2.786 | 2.785 | 30.71 | 438856 |
+| b3_curriculum_K16_mixed | dense | 16 | curriculum | 3 | 1.000 ± 0.000 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.0002217 | 0.0002264 | 13.75 | 437824 |
 
 ### Near / far / mixed accuracy by number of pairs K (every model evaluated on all 9 test cells; seed mean)
 A model evaluated at a K it was not trained on is out of distribution for its training load.
@@ -296,6 +297,7 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | localdil_K4_mixed | 0.253 | 0.248 | 0.252 | 0.127 | 0.124 | 0.124 | 0.062 | 0.062 | 0.062 |
 | localdil_K16_mixed | 0.238 | 0.230 | 0.232 | 0.128 | 0.125 | 0.124 | 0.065 | 0.063 | 0.062 |
 | b3_delta_K16_mixed | 0.245 | 0.251 | 0.255 | 0.126 | 0.124 | 0.124 | 0.062 | 0.062 | 0.061 |
+| b3_curriculum_K16_mixed | 0.938 | 1.000 | 0.984 | 0.941 | 1.000 | 0.986 | 1.000 | 1.000 | 1.000 |
 
 ### Accuracy by distance bin and load (pooled near + far + mixed test sets of each K; seed mean)
 
@@ -323,6 +325,9 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | localdil_K4_mixed | 0.247 | 0.258 | 0.258 | 0.248 | 0.109 | 0.134 | 0.115 | 0.127 | 0.020 | 0.074 | 0.060 | 0.064 |
 | localdil_K16_mixed | 0.222 | 0.250 | 0.237 | 0.229 | 0.122 | 0.129 | 0.114 | 0.126 | 0.061 | 0.066 | 0.058 | 0.063 |
 | b3_delta_K16_mixed | 0.246 | 0.247 | 0.268 | 0.250 | 0.125 | 0.124 | 0.124 | 0.124 | 0.063 | 0.061 | 0.061 | 0.062 |
+| b3_curriculum_K16_mixed | 0.859 | 1.000 | 1.000 | 1.000 | 0.852 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| b3_curriculum_K16_mixed + test-time window64 | 0.859 | 1.000 | 0.031 | 0.016 | 0.852 | 1.000 | 0.031 | 0.016 | 1.000 | 1.000 | 0.029 | 0.016 |
+| b3_curriculum_K16_mixed + test-time topk64 | 0.859 | 1.000 | 1.000 | 1.000 | 0.852 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
 
 ### Train-time vs test-time mask controls (accuracy at K, seed mean)
 
@@ -344,7 +349,21 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | 16 | dense, trained near | dense_K16_near | 1.000 | 0.502 | 0.692 |
 | 16 | dense, trained near, W=64 mask at test only | dense_K16_near | 1.000 | 0.015 | 0.224 |
 
-### B3 intervention (reported): b3_curriculum_K16_mixed (not run yet)
+### B3 intervention (reported): b3_curriculum_K16_mixed vs dense_K16_mixed (K = 16, final-test sets, final update)
+
+Description: Near-to-mixed training curriculum for dense attention at K=16 (identical model, optimizer and 4,500 updates). Each batch of 32 holds n_near(u) = round(32 f(u)) examples from the supplied near-regime training stream and the rest from the mixed-regime stream (same seed-specific index ranges as the baselines, consumed in order): f(u) = 1 for u <= 2000, linear 1 -> 0 over 2000 < u <= 3500, 0 afterwards (the last 1,000 updates are pure mixed). Changes only the ratio of short-distance (reachable within 64 positions) to long-distance queries seen in training. Evaluated on the unchanged final-test sets.
+
+Motivation: Observed in the training curves of the full run: dense_K16_mixed stays at the 1/K plateau for all 4,500 updates in every seed (training loss ~2.82 ~ ln 16, dev mixed accuracy ~0.065), while the same dense model trained on near-only K=16 data leaves the plateau after ~1,000-2,000 updates (dev near 1.0). The failure at K=16 mixed is therefore one of optimisation, not of capacity; short-distance examples first should let the model form the retrieval circuit before long distances are introduced. Chosen from training loss and dev curves; no test result was used to choose the schedule.
+
+Prediction: Stated before the run (28 Nov 2026, 21:10 PKT): the curriculum model will leave the plateau and, at update 4,500, reach K=16 mixed-regime test accuracy above 0.9 in at least 2 of 3 seeds (dense_K16_mixed: ~0.06), with far-regime accuracy at most a few points below near-regime accuracy.
+
+Extra persistent state: none (same dense model; KV cache of all T positions). Attended positions / state dimensions: dense causal attention: i + 1 positions per query. Extra parameters: none (0 %) (437824 vs 437824, +0.00%). Development-selection rule: none: single schedule fixed before the run from the baseline curves; final checkpoint (update 4,500) reported.
+
+| seed | near b3_curriculum_K16_mixed | far b3_curriculum_K16_mixed | mixed b3_curriculum_K16_mixed | near dense_K16_mixed | far dense_K16_mixed | mixed dense_K16_mixed | mixed diff |
+|---|---|---|---|---|---|---|---|
+| 6304.000 | 1.000 | 1.000 | 1.000 | 0.060 | 0.063 | 0.063 | 0.937 |
+| 6305.000 | 1.000 | 1.000 | 1.000 | 0.063 | 0.062 | 0.061 | 0.939 |
+| 6306.000 | 1.000 | 1.000 | 1.000 | 0.064 | 0.064 | 0.066 | 0.934 |
 
 ### Retained earlier intervention design: b3_delta_K16_mixed vs linear_K16_mixed (K = 16, final-test sets, final update)
 
@@ -368,7 +387,7 @@ Status: Run in the A+B full run before the curriculum was chosen. Its comparator
 
 | mechanism | attended pairs / head (T=256) | mean accessible positions / query (1 layer) | state elements / layer | state bytes FP32 / layer | measured train ms/update (runs) | measured train step ms (same GPU) | measured inference fwd ms (same GPU) | peak alloc GB (training) |
 |---|---|---|---|---|---|---|---|---|
-| dense | 3.29e+04 | 128.5 | 65536 | 262144 | 13.41 | 14.1 | 4.31 | 0.369 |
+| dense | 3.29e+04 | 128.5 | 65536 | 262144 | 13.48 | 14.1 | 4.31 | 0.369 |
 | sliding | 1.437e+04 | 56.12 | 16128 | 64512 | 15.94 | 15.87 | 4.851 | 0.3691 |
 | local_dilated | 1.134e+04 | 44.31 | 40320 | 161280 | 15.76 | 15.7 | 4.927 | 0.3694 |
 | linear | 0 | 0 | 4224 | 16896 | 23.71 | 21.66 | 7.078 | 0.3689 |
