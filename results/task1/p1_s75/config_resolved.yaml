@@ -1,0 +1,183 @@
+seed: 6304
+model:
+  id: Qwen/Qwen2.5-1.5B
+  revision_key: model_base
+  dtype: float16
+  attn_implementation: sdpa
+  local_dir: null
+  revision: 8faed761d45a263340a0528343f099c05c9a4323
+eligible_projections:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+data:
+  calibration: c4_calibration_locked.jsonl.gz
+  development: c4_development_locked.jsonl.gz
+  wikitext2_test: wikitext2_test_windows_locked.jsonl.gz
+  c4_validation: c4_validation_windows_locked.jsonl.gz
+  hellaswag: hellaswag_val_locked.jsonl.gz
+  hellaswag_diag_n: 512
+eval:
+  ppl_batch: 8
+  hellaswag_batch: 32
+  hellaswag_version: lm-evaluation-harness hellaswag v1.0 formatting (re-implemented)
+  full_hellaswag:
+  - fp16
+  - p1_s50
+  - p2_s50
+  - p3_s50
+  - q1_b4
+  - q1_b3
+  - q2_b4
+  - q2_b3
+  - q3_int4
+  - q3_int3
+  bootstrap_resamples: 10000
+resources:
+  prefill_lengths:
+  - 512
+  - 2048
+  decode_prompt_len: 512
+  decode_tokens: 64
+  warmup: 2
+  reps: 5
+pruning:
+  sparsities:
+  - 0.25
+  - 0.5
+  - 0.75
+  per_row: true
+  wanda_stats: sequential
+  structured_24:
+    sparsity: 0.5
+    n: 2
+    m: 4
+p3:
+  targets:
+  - 0.5
+  - 0.75
+  unit: block
+  bounds:
+  - 0.1
+  - 0.85
+  sensitivity_candidates:
+    owl:
+      M:
+      - 3
+      - 5
+      - 7
+      - 10
+    isolated_block_error: {}
+  lambda:
+  - 0.04
+  - 0.08
+  - 0.12
+  rule: 'OWL linear rule: density_l = (1-S) + 2*lambda*(minmax(score_l) - mean); clip
+    to bounds, shift to hit S'
+  selection: min development-set NLL (32 x 512 C4-train sequences); frozen to selection.json
+    before test eval
+quantization:
+  bits_uniform:
+  - 8
+  - 4
+  - 3
+  group_size: 128
+  scheme: asymmetric
+  scale: (max - min) / (2^b - 1), clamped >= 1e-5, stored FP16 (quantization uses
+    the FP16 value)
+  zero_point: z = clamp(round(-min/s), 0, 2^b-1), integer, stored packed at b bits
+  rounding: round-half-to-even
+  clipping: none
+  padding: 'last group of a row may be shorter (none needed here: 1536 and 8960 are
+    multiples of 128)'
+  packing: dense little-endian bitstream per matrix (row-major), zero-padded to a
+    byte boundary; scales FP16; zeros packed at b bits
+  awq:
+    alpha_grid:
+    - 0.0
+    - 0.05
+    - 0.1
+    - 0.15
+    - 0.2
+    - 0.25
+    - 0.3
+    - 0.35
+    - 0.4
+    - 0.45
+    - 0.5
+    - 0.55
+    - 0.6
+    - 0.65
+    - 0.7
+    - 0.75
+    - 0.8
+    - 0.85
+    - 0.9
+    - 0.95
+    scale_rule: s = mean|x|^alpha, normalised by sqrt(max(s)*min(s)) (llm-awq auto_scale)
+    groups:
+    - linears:
+      - q_proj
+      - k_proj
+      - v_proj
+      fold_into: input_layernorm
+      inspect: self_attn
+    - linears:
+      - o_proj
+      fold_into: v_proj
+      inspect: o_proj
+      tie: kv_group
+    - linears:
+      - gate_proj
+      - up_proj
+      fold_into: post_attention_layernorm
+      inspect: mlp
+    - linears:
+      - down_proj
+      fold_into: up_proj
+      inspect: down_proj
+    calibration_inputs: fp16_model
+  sensitivity_bits:
+  - 2
+  - 3
+  - 4
+  - 8
+q3:
+  bits_allowed:
+  - 2
+  - 3
+  - 4
+  - 8
+  unit: projection
+  budgets:
+    q3_int4: q2_b4
+    q3_int3: q2_b3
+  sensitivity_candidates:
+    fisher_trace: 'HAWQ-V2-style: mean empirical-Fisher diagonal (per-sequence gradients
+      on the 128 calibration sequences) x ||W_hat_b - W||_F^2'
+    output_error: relative calibration output error ||(W_hat_b - W) X||^2 / ||W X||^2
+  rule: 'greedy knapsack: start at 2 bits everywhere, repeatedly apply the upgrade
+    with the largest sensitivity reduction per extra byte that still fits the budget'
+  selection: min development-set NLL; frozen to selection.json before test eval
+dry_run:
+  calib_n: 8
+  dev_n: 4
+  ppl_windows: 6
+  hellaswag_n: 16
+  hellaswag_diag_n: 8
+  alpha_grid:
+  - 0.0
+  - 0.5
+  - 0.9
+  owl_M:
+  - 5
+  lambda:
+  - 0.08
+  fisher_n: 4
+  reps: 2
+  warmup: 1
+is_dry_run: false
