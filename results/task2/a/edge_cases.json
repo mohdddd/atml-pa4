@@ -1,0 +1,401 @@
+{
+  "L": 1024,
+  "all_masked": [
+    {
+      "dtype": "float16",
+      "method": "dense",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.001342455591551328,
+        "mean_abs": 3.627578098963724e-05,
+        "rel_fro": 0.0004459167081292181,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float16",
+      "method": "tiled_autograd",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.0015352185823962472,
+        "mean_abs": 3.845223681390785e-05,
+        "rel_fro": 0.00047010741174252136,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float16",
+      "method": "tiled_recompute",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.0015352185823962472,
+        "mean_abs": 3.845223681390785e-05,
+        "rel_fro": 0.00047010741174252136,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float16",
+      "method": "sdpa_default_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.0006564961760775478,
+        "mean_abs": 1.9578589183165267e-05,
+        "rel_fro": 0.00024937347469430513,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float16",
+      "method": "sdpa_flash_boolmask",
+      "masked_rows": 16,
+      "status": "unsupported: No available kernel. Aborting execution."
+    },
+    {
+      "dtype": "float16",
+      "method": "sdpa_efficient_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.0006564961760775478,
+        "mean_abs": 1.9578589183165267e-05,
+        "rel_fro": 0.00024937347469430513,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float16",
+      "method": "sdpa_math_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 0.0006106694084486719,
+        "mean_abs": 1.3528580715579244e-05,
+        "rel_fro": 0.0002003224508164801,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float16",
+      "method": "sdpa_cudnn_boolmask",
+      "masked_rows": 16,
+      "status": "unsupported: No available kernel. Aborting execution."
+    },
+    {
+      "dtype": "float32",
+      "method": "dense",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 7.53964526922779e-07,
+        "mean_abs": 2.861062398158006e-08,
+        "rel_fro": 3.2460198156069994e-07,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float32",
+      "method": "tiled_autograd",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 7.703364400257762e-07,
+        "mean_abs": 2.236057756194462e-08,
+        "rel_fro": 2.63943478183929e-07,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float32",
+      "method": "tiled_recompute",
+      "masked_rows": 16,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 7.703364400257762e-07,
+        "mean_abs": 2.236057756194462e-08,
+        "rel_fro": 2.63943478183929e-07,
+        "finite": true
+      },
+      "grads_finite": true
+    },
+    {
+      "dtype": "float32",
+      "method": "sdpa_default_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 7.204065246568803e-07,
+        "mean_abs": 2.9131999614117643e-08,
+        "rel_fro": 3.309164686707518e-07,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float32",
+      "method": "sdpa_flash_boolmask",
+      "masked_rows": 16,
+      "status": "unsupported: No available kernel. Aborting execution."
+    },
+    {
+      "dtype": "float32",
+      "method": "sdpa_efficient_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 7.204065246568803e-07,
+        "mean_abs": 2.9131999614117643e-08,
+        "rel_fro": 3.309164686707518e-07,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float32",
+      "method": "sdpa_math_boolmask",
+      "masked_rows": 16,
+      "masked_rows_nan_fraction": 0.0,
+      "masked_rows_output_max_abs": 0.0,
+      "other_rows": {
+        "max_abs": 8.135691716981697e-07,
+        "mean_abs": 2.8966929143895388e-08,
+        "rel_fro": 3.2993862196615715e-07,
+        "finite": true
+      },
+      "status": "ok"
+    },
+    {
+      "dtype": "float32",
+      "method": "sdpa_cudnn_boolmask",
+      "masked_rows": 16,
+      "status": "unsupported: No available kernel. Aborting execution."
+    }
+  ],
+  "extreme": [
+    {
+      "dtype": "float16",
+      "scale": 30.0,
+      "method": "dense",
+      "status": "ok",
+      "out": {
+        "max_abs": 1.7255119988881658,
+        "mean_abs": 0.0011766091386215699,
+        "rel_fro": 0.019016123514963724,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 30.0,
+      "method": "tiled_autograd",
+      "status": "ok",
+      "out": {
+        "max_abs": 1.7255119988881658,
+        "mean_abs": 0.001176674793672556,
+        "rel_fro": 0.01901630760167692,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 30.0,
+      "method": "tiled_recompute",
+      "status": "ok",
+      "out": {
+        "max_abs": 1.7255119988881658,
+        "mean_abs": 0.001176674793672556,
+        "rel_fro": 0.01901630760167692,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 30.0,
+      "method": "sdpa",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.9709386900317978,
+        "mean_abs": 0.0004799136376263218,
+        "rel_fro": 0.008055607045030907,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float16",
+      "scale": 300.0,
+      "method": "dense",
+      "status": "ok",
+      "out": {
+        "max_abs": NaN,
+        "mean_abs": NaN,
+        "rel_fro": NaN,
+        "finite": false
+      },
+      "nan_fraction": 0.9989013671875
+    },
+    {
+      "dtype": "float16",
+      "scale": 300.0,
+      "method": "tiled_autograd",
+      "status": "ok",
+      "out": {
+        "max_abs": NaN,
+        "mean_abs": NaN,
+        "rel_fro": NaN,
+        "finite": false
+      },
+      "nan_fraction": 0.9989013671875
+    },
+    {
+      "dtype": "float16",
+      "scale": 300.0,
+      "method": "tiled_recompute",
+      "status": "ok",
+      "out": {
+        "max_abs": NaN,
+        "mean_abs": NaN,
+        "rel_fro": NaN,
+        "finite": false
+      },
+      "nan_fraction": 0.9989013671875
+    },
+    {
+      "dtype": "float16",
+      "scale": 300.0,
+      "method": "sdpa",
+      "status": "ok",
+      "out": {
+        "max_abs": 4.267575893132451,
+        "mean_abs": 0.0004027978438963921,
+        "rel_fro": 0.027369508304335696,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 30.0,
+      "method": "dense",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.0009035840105838799,
+        "mean_abs": 5.645805373414675e-07,
+        "rel_fro": 9.33634531344986e-06,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 30.0,
+      "method": "tiled_autograd",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.0009036436152286553,
+        "mean_abs": 5.646345033352215e-07,
+        "rel_fro": 9.336414248850317e-06,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 30.0,
+      "method": "tiled_recompute",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.0009036436152286553,
+        "mean_abs": 5.646345033352215e-07,
+        "rel_fro": 9.336414248850317e-06,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 30.0,
+      "method": "sdpa",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.0007683410715885186,
+        "mean_abs": 5.687274602902829e-07,
+        "rel_fro": 9.210926157329119e-06,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 300.0,
+      "method": "dense",
+      "status": "ok",
+      "out": {
+        "max_abs": 9.642375705487538e-05,
+        "mean_abs": 6.035871428230689e-09,
+        "rel_fro": 4.991396211164125e-07,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 300.0,
+      "method": "tiled_autograd",
+      "status": "ok",
+      "out": {
+        "max_abs": 9.642375705487538e-05,
+        "mean_abs": 6.035899849940119e-09,
+        "rel_fro": 4.990324768192609e-07,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 300.0,
+      "method": "tiled_recompute",
+      "status": "ok",
+      "out": {
+        "max_abs": 9.642375705487538e-05,
+        "mean_abs": 6.035899849940119e-09,
+        "rel_fro": 4.990324768192609e-07,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    },
+    {
+      "dtype": "float32",
+      "scale": 300.0,
+      "method": "sdpa",
+      "status": "ok",
+      "out": {
+        "max_abs": 0.0001433922171378832,
+        "mean_abs": 7.363315360783485e-09,
+        "rel_fro": 6.529316581870837e-07,
+        "finite": true
+      },
+      "nan_fraction": 0.0
+    }
+  ]
+}
