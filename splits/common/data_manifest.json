@@ -1,0 +1,91 @@
+{
+  "data_repo": "https://github.com/AbDu11aHHH/atml-pa4-datasets",
+  "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+  "data_repo_checksums": {
+    "returncode": 1,
+    "failed": [
+      "scripts/check_release_STAFF_LEGACY.py"
+    ]
+  },
+  "files": {
+    "public_locked/c4_calibration_locked.jsonl.gz": {
+      "sha256": "b4fb5a80287010a0156295da91174d52059c347a533cfbec094167243b8fd955",
+      "bytes": 122529,
+      "records": 128
+    },
+    "public_locked/c4_development_locked.jsonl.gz": {
+      "sha256": "9f9fa70a99a8c5915f38b5225450e8eff12cb261c1f8becf6d5f2e03812aa1c3",
+      "bytes": 31376,
+      "records": 32
+    },
+    "public_locked/c4_validation_windows_locked.jsonl.gz": {
+      "sha256": "b3a5d908c554aae0a1e72910ad009c340acddc0eb936235ec028b82286870f06",
+      "bytes": 97845,
+      "records": 177,
+      "scored_tokens": 50000,
+      "source_docs": 130
+    },
+    "public_locked/gsm8k_test_locked.jsonl.gz": {
+      "sha256": "7b9c69d4fddf98b44ae293a03d66df21cc706d329b6408d18cd0d70cbe5cb798",
+      "bytes": 15053,
+      "records": 60
+    },
+    "public_locked/gsm8k_train_locked.jsonl.gz": {
+      "sha256": "3d2a3f0e18e2ebe77b15b85d91fd60932ced435ab7a57f5a42e8c07c49af4da0",
+      "bytes": 119802,
+      "records": 500
+    },
+    "public_locked/hellaswag_val_locked.jsonl.gz": {
+      "sha256": "4697012979defc79ad71b02af09957a7036a38df4a3299132749a018da6e4c74",
+      "bytes": 755571,
+      "records": 2000
+    },
+    "public_locked/wikitext2_test_windows_locked.jsonl.gz": {
+      "sha256": "91f323dea8793f6d1476a0491e96e3018030cb943f17bb86d4ceb0d762e92d3b",
+      "bytes": 99381,
+      "records": 437,
+      "scored_tokens": 50000,
+      "source_docs": 436
+    },
+    "data_repo/data/mqar/mqar_test.jsonl.gz": {
+      "sha256": "84925dc5f2b7a7e0b042fc354e5ec34435002b829a90b35813accd005ad4b549",
+      "bytes": 3157342
+    },
+    "data_repo/data/mqar/mqar_development.jsonl.gz": {
+      "sha256": "b960a5c503956afdb77edb43c9c89003ca5cbed07cca3ca65fbc71d50be5d9fd",
+      "bytes": 791699
+    },
+    "data_repo/data/kv_retrieval/kv_retrieval_cases.jsonl.gz": {
+      "sha256": "6e2c12dae84805ed54666ff647a06e51d9412adde65729635ce07a0caa64fc13",
+      "bytes": 249586
+    },
+    "data_repo/data/short_form/short_train.jsonl": {
+      "sha256": "50eb7a8240bb1e8bd17eef6e4758d4309a0369d330608ef419df14cd8eda67e5",
+      "bytes": 50781
+    },
+    "data_repo/data/short_form/short_test.jsonl": {
+      "sha256": "2563b25d65f43b92a179a22dd2fd4621dfe209758927a6ee29022798ec4e6b5d",
+      "bytes": 10422
+    }
+  },
+  "source_revisions": {
+    "repos": {
+      "c4": "allenai/c4",
+      "wikitext": "Salesforce/wikitext",
+      "hellaswag": "Rowan/hellaswag",
+      "gsm8k": "openai/gsm8k",
+      "model_base": "Qwen/Qwen2.5-1.5B",
+      "model_target": "Qwen/Qwen2.5-1.5B-Instruct",
+      "model_draft": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    "revisions": {
+      "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+      "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+      "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+      "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  }
+}
