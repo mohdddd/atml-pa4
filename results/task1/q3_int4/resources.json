@@ -1,0 +1,64 @@
+{
+  "compression_seconds": 437.3731626919998,
+  "compression_peak_allocated_gb": 6.77625036239624,
+  "diagnostic_seconds": 109.01002397200045,
+  "evaluation_seconds": 163.52085236400035,
+  "latency": {
+    "unit": "milliseconds",
+    "batch": 1,
+    "warmup": 2,
+    "reps": 5,
+    "attn_implementation": "sdpa",
+    "dtype": "float16",
+    "execution": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_512": {
+      "mean_ms": 113.39930400008598,
+      "std_ms": 5.77135934705251,
+      "median_ms": 114.00894700000208,
+      "min_ms": 103.87958600040292,
+      "reps": 5,
+      "peak_allocated_gb": 3.0416598320007324
+    },
+    "prefill_2048": {
+      "mean_ms": 490.8542520000992,
+      "std_ms": 2.059841224891505,
+      "median_ms": 490.7814309999594,
+      "min_ms": 488.76863999976194,
+      "reps": 5,
+      "peak_allocated_gb": 3.4810023307800293
+    },
+    "decode_64": {
+      "mean_ms": 2262.3630448000768,
+      "std_ms": 30.585024898144255,
+      "median_ms": 2256.064768000215,
+      "min_ms": 2227.6595579996865,
+      "reps": 5,
+      "ms_per_token": 35.3494225750012,
+      "peak_allocated_gb": 3.0634822845458984
+    },
+    "weights_allocated_gb": 2.8950533866882324
+  },
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 1065623081,
+    "achieved_sparsity": 0.18666877685522454,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 2295020626,
+    "sparse_bitmap_total_bytes": 2762057810,
+    "packed_eligible_bytes": 680539008,
+    "packed_metadata_bytes": 25588608,
+    "packed_total_bytes": 1147576192,
+    "nominal_bits_per_eligible_weight": 3.999099639855942,
+    "effective_bits_per_eligible_weight": 4.155342605792317,
+    "bit_histogram": {
+      "2": 0,
+      "3": 318898176,
+      "4": 911867904,
+      "8": 79429632
+    },
+    "reported_storage_bytes": 1147576192
+  },
+  "total_seconds": 749.505926539
+}
