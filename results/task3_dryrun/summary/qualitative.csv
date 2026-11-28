@@ -1,0 +1,174 @@
+prompt_id,domain,source,text
+GSM8K-0000,math,target-only (adjacent to original g4),"To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. **Calculate the daily production of eggs:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Calculate the number of eggs Janet eats for breakfast:**
+   Janet eats 3 eggs"
+GSM8K-0000,math,"speculative original g4 (acc 0.84, 64 tok)","To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need to follow these steps:
+
+1. **Determine the total number of eggs laid by Janes' ducks in one day:**
+   \[
+   \text{Total eggs per day} = 16
+  "
+GSM8K-0000,math,"speculative off_s6304 g4 (acc 0.91, 64 tok)","To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need to follow these steps:
+
+1. **Determine the number of eggs laid per day:**
+   - Janet's ducks lay 16 eggs per day.
+
+2. **Calculate the number of eggs Janet eats for breakfast"
+GSM8K-0000,math,"speculative on_s6304 g4 (acc 0.89, 64 tok)","To determine how much Janet makes every day at the farmers' market from selling duck eggs, we need to follow these steps:
+
+1. Calculate the number of eggs laid by the ducks in a day.
+2. Calculate the number of eggs contributed by the salads (which is the number of eggs Janet eats for breakfast).
+3"
+GSM8K-0000,math,"standalone target (correct=True, 266 tok)","To determine how much Janet makes every day at the farmers' market, we need to follow these steps:
+
+1. Calculate the total number of eggs laid by Janet's ducks each day.
+2. Determine the number of eggs eaten and the number of eggs used to bake muffins.
+3. Calculate the number of eggs left for sale at the farmers' market.
+4. Determine the daily income from selling the eggs.
+
+First, let's find the total number of eggs laid each day:
+The ducks lay 16 eggs per day.
+
+Next, we need to account for the eggs that Janet eats for breakfast and the eggs used to bake muffins:
+- Janet eats 3 eggs for breakfast.
+- She uses 4 eggs for muffins.
+
+The number of eggs left for sale at the farmers' market is:
+\[ 16 - 3 - 4 = 9 \text{ eggs} \]
+
+Now, we calculate the daily income from selling the eggs at the farmers' market:
+Each egg is sold for $2, so the daily income is:
+\[ 9 \text{ eggs} \times 2 \text{ dollars per egg} = 18 \text{ dollars} \]
+
+Therefore, Janet makes \(\boxed{18}\) dollars every day at the farmers' market."
+GSM8K-0000,math,"standalone original (correct=True, 210 tok)","To determine how much Janet makes at the farmers' market every day, we need to account for her breakfast consumption, baking expenses, and selling the remaining eggs each day. Let's break it down step by step.
+
+First, we know that Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast. So, the number of eggs that lay in the day is:
+\[ 16 - 3 = 13 \]
+
+Next, Janet bakes 4 muffins per day. So, the number of eggs that are baked is:
+\[ 13 - 4 = 9 \]
+
+Now, we need to calculate the total number of eggs she sells daily. Since there are 9 eggs left, she sells each egg for $2. So, the total revenue from selling the eggs is:
+\[ 9 \times 2 = 18 \]
+
+Therefore, the amount of money Janet makes every day at the farmers' market is:
+\[ \boxed{18} \]"
+GSM8K-0000,math,"standalone off_s6304 (correct=False, 299 tok)","To determine how much Janet makes at the farmers' market each day, we need to account for her expenses for the eggs and her revenue from selling the eggs when she finds buyers.
+
+First, let's calculate the number of eggs the ducks lay in a day. Since the problem does not specify the number of ducks and the amount of time they lay eggs, we assume a realistic value for the number of eggs laid per day (which would be 16 eggs).
+
+Next, let's determine her earnings from selling the eggs. Since she prices each egg at $2 on the farmers' market, the total revenue from selling the eggs is:
+\[ 16 \text{ eggs/day} \times 2 \text{ dollars/egg} = 32 \text{ dollars/day} \]
+
+Now, let's consider her expenses. Janet eats three eggs (breakfast) and bakes four muffins (baking day), so we need to add these expenses to her primary earnings:
+\[ 3 \text{ eggs} + 4 \text{ muffins} = 7 \text{ eggs} \]
+
+The total earnings include her primary earnings from selling the eggs and subtract her expenses:
+\[ 32 \text{ dollars/day} - 7 \text{ dollars/day} = 25 \text{ dollars/day} \]
+
+Therefore, the amount Janet makes at the farmers' market each day is:
+\[ \boxed{25} \]"
+GSM8K-0000,math,"standalone on_s6304 (correct=False, 512 tok)","To determine how much Janet makes at the farmers' market each day, we need to consider the contributions from both her daily egg sales and her daily maintenance and baking expenses.
+
+Here's the breakdown:
+
+1. Daily egg consumption:
+- She eats 16 eggs per day
+- Hence, the remaining daily egg supply is \(16 - 16 = 0\) (since the total initial supply is 16 eggs).
+
+2. Daily maintenance expenses:
+- She eats three eggs for breakfast every morning
+  - Total maintenance and baking expenses for the day before she starts selling eggs: \(3 \text{ eggs/day} \times 14 \text{ days} = 42\) eggs.
+
+3. Daily baked muffins:  
+- She bakes muffins for her friends every day.
+  - Total muffins baked per day: 4.
+- Hence, muffins for sale per day: \(4 - 3 = 1\) (since she eats three for breakfast).
+
+4. Daily egg sales:
+- She sells the remainder leftover from daily egg sales.
+  - Eggs remaining: \(16 - x\) (where \(x\) is the number baked muffins).
+- Hence, selling the remaining eggs at $2 per unit: \(16 - x \times 2\).
+
+Now, let's calculate the totals:
+
+- Total daily egg sales: \(16 - 1 = 15\) eggs
+- Total daily maintenance expenses: \(42\) eggs
+- Total muffins baked per day: \(4\)
+
+Thus, her daily total income at the farmers' market can be calculated as:
+- Daily egg market income: \(15 \text{ eggs/day} = 15 \times 2 \text{ dollars/egg} = 30 \text{ dollars/day}\)
+- Daily muffin sale income: \(4 \text{ muffins per day} \times 4 \text{ dollars/muffin} = 16 \text{ dollars/day}\)
+- Daily fresh craft sale: Both for \(16\) eggs - \(= 16 \times 2 \text{ dollars} = 32 \text{ dollars/day}\)
+
+Thus, Janet's daily total at the farmers' market is the sum of these three incomes:
+- Daily total income at the farmers' market: \(30 \text{ dollars/day} + 16 \text{ dollars/day} + 32 \text{ dollars/day}"
+SHORT-familiar-0000,familiar,target-only (adjacent to original g4),May<|im_end|>
+SHORT-familiar-0000,familiar,"speculative original g4 (acc 1.00, 2 tok)",May<|im_end|>
+SHORT-familiar-0000,familiar,"speculative off_s6304 g4 (acc 1.00, 2 tok)",May<|im_end|>
+SHORT-familiar-0000,familiar,"speculative on_s6304 g4 (acc 1.00, 2 tok)",May<|im_end|>
+SHORT-familiar-0000,familiar,"standalone target (correct=True, 2 tok)",May
+SHORT-familiar-0000,familiar,"standalone original (correct=True, 2 tok)",May
+SHORT-familiar-0000,familiar,"standalone off_s6304 (correct=True, 2 tok)",May
+SHORT-familiar-0000,familiar,"standalone on_s6304 (correct=True, 2 tok)",May
+SHORT-shifted-0000,shifted,target-only (adjacent to original g4),October<|im_end|>
+SHORT-shifted-0000,shifted,"speculative original g4 (acc 1.00, 2 tok)",October<|im_end|>
+SHORT-shifted-0000,shifted,"speculative off_s6304 g4 (acc 1.00, 2 tok)",October<|im_end|>
+SHORT-shifted-0000,shifted,"speculative on_s6304 g4 (acc 1.00, 2 tok)",October<|im_end|>
+SHORT-shifted-0000,shifted,"standalone target (correct=True, 2 tok)",October
+SHORT-shifted-0000,shifted,"standalone original (correct=True, 2 tok)",October
+SHORT-shifted-0000,shifted,"standalone off_s6304 (correct=True, 2 tok)",October
+SHORT-shifted-0000,shifted,"standalone on_s6304 (correct=True, 2 tok)",October
+GSM8K-0000,math,standalone original (correct=True; gold 18),"To determine how much Janet makes at the farmers' market every day, we need to account for her breakfast consumption, baking expenses, and selling the remaining eggs each day. Let's break it down step by step.
+
+First, we know that Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast. So, the number of eggs that lay in the day is:
+\[ 16 - 3 = 13 \]
+
+Next, Janet bakes 4 muffins per day. So, the number of eggs that are baked is:
+\[ 13 - 4 = 9 \]
+
+Now, we need to calculate the total number of eggs she sells daily. Since there are 9 eggs left, she sells each egg for $2. So, the total revenue from selling the eggs is:
+\[ 9 \times 2 = 18 \]
+
+Therefore, the amount of money Janet makes every day at the farmers' market is:
+\[ \boxed{18} \]"
+GSM8K-0000,math,standalone on_s6304 (correct=False; gold 18),"To determine how much Janet makes at the farmers' market each day, we need to consider the contributions from both her daily egg sales and her daily maintenance and baking expenses.
+
+Here's the breakdown:
+
+1. Daily egg consumption:
+- She eats 16 eggs per day
+- Hence, the remaining daily egg supply is \(16 - 16 = 0\) (since the total initial supply is 16 eggs).
+
+2. Daily maintenance expenses:
+- She eats three eggs for breakfast every morning
+  - Total maintenance and baking expenses for the day before she starts selling eggs: \(3 \text{ eggs/day} \times 14 \text{ days} = 42\) eggs.
+
+3. Daily baked muffins:  
+- She bakes muffins for her friends every day.
+  - Total muffins baked per day: 4.
+- Hence, muffins for sale per day: \(4 - 3 = 1\) (since she eats three for breakfast).
+
+4. Daily egg sales:
+- She sells the remainder leftover from daily egg sales.
+  - Eggs remaining: \(16 - x\) (where \(x\) is the number baked muffins).
+- Hence, selling the remaining eggs at $2 per unit: \(16 - x \times 2\).
+
+Now, let's calculate the totals:
+
+- Total daily egg sales: \(16 - 1 = 15\) eggs
+- Total daily maintenance expenses: \(42\) eggs
+- Total muffins baked per day: \(4\)
+
+Thus, her daily total income at the farmers' market can be calculated as:
+- Daily egg market income: \(15 \text{ eggs/day} = 15 \times 2 \text{ dollars/egg} = 30 \text{ dollars/day}\)
+- Daily muffin sale income: \(4 \text{ muffins per day} \times 4 \text{ dollars/muffin} = 16 \text{ dollars/day}\)
+- Daily fresh craft sale: Both for \(16\) eggs - \(= 16 \times 2 \text{ dollars} = 32 \text{ dollars/day}\)
+
+Thus, Janet's daily total at the farmers' market is the sum of these three incomes:
+- Daily total income at the farmers' market: \(30 \text{ dollars/day} + 16 \text{ dollars/day} + 32 \text{ dollars/day}"

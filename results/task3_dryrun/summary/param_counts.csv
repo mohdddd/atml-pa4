@@ -1,0 +1,4 @@
+model,parameters,fraction_of_draft
+target Qwen2.5-1.5B-Instruct,1543714304,3.1247204719829433
+draft Qwen2.5-0.5B-Instruct,494032768,1.0
+"LoRA adapter (r 8, q/k/v/o)",1081344,0.0021888102774591666

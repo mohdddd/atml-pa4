@@ -1,0 +1,18 @@
+comparison,estimate,ci_low,ci_high,n_prompts,resamples
+off_s6304 - original (all 120),-0.125,-0.375,0.0,8,500
+off_s6305 - original (all 120),-0.125,-0.375,0.0,8,500
+on_s6304 - original (all 120),-0.125,-0.375,0.0,8,500
+on_s6305 - original (all 120),-0.125,-0.375,0.0,8,500
+target - original (all 120),0.125,0.0,0.375,8,500
+off_s6304 - original (math),-0.25,-0.75,0.0,4,500
+off_s6304 - original (familiar),0.0,0.0,0.0,2,500
+off_s6304 - original (shifted),0.0,0.0,0.0,2,500
+off_s6305 - original (math),-0.25,-0.75,0.0,4,500
+off_s6305 - original (familiar),0.0,0.0,0.0,2,500
+off_s6305 - original (shifted),0.0,0.0,0.0,2,500
+on_s6304 - original (math),-0.25,-0.75,0.0,4,500
+on_s6304 - original (familiar),0.0,0.0,0.0,2,500
+on_s6304 - original (shifted),0.0,0.0,0.0,2,500
+on_s6305 - original (math),-0.25,-0.75,0.0,4,500
+on_s6305 - original (familiar),0.0,0.0,0.0,2,500
+on_s6305 - original (shifted),0.0,0.0,0.0,2,500
