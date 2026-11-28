@@ -1,0 +1,28 @@
+{
+  "compression_seconds": 9.941840942999988,
+  "compression_peak_allocated_gb": 4.061641216278076,
+  "diagnostic_seconds": 12.49613766899995,
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 432915987,
+    "achieved_sparsity": 0.6695791452872653,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 1029606438,
+    "sparse_bitmap_total_bytes": 1496643622,
+    "packed_eligible_bytes": 350579712,
+    "packed_metadata_bytes": 23030784,
+    "packed_total_bytes": 817616896,
+    "nominal_bits_per_eligible_weight": 2.0,
+    "effective_bits_per_eligible_weight": 2.140625,
+    "bit_histogram": {
+      "2": 1310195712,
+      "3": 0,
+      "4": 0,
+      "8": 0
+    },
+    "reported_storage_bytes": 817616896
+  },
+  "total_seconds": 24.638113177000037
+}
