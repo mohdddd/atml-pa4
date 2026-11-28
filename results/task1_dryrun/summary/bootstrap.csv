@@ -1,0 +1,17 @@
+comparison,metric,units,n_units,resampled,estimate,ci_low,ci_high
+p3_s50 - p2_s50,wikitext2 ppl,perplexity,6,windows,-2.385547644990254,-4.082042282367766,-1.7013125575089738
+p3_s50 - p2_s50,c4_validation ppl,perplexity,6,windows,-0.3402632981134275,-0.8245864101800535,-0.0176709158609043
+p3_s50 - p2_s50,hellaswag acc,percentage points,16,examples,-6.25,-18.75,0.0
+p3_s50 - p2_s50,hellaswag acc_norm,percentage points,16,examples,6.25,0.0,18.75
+p3_s75 - p2_s75,wikitext2 ppl,perplexity,6,windows,-1035.1793165474576,-1230.9640211423823,-435.0992663316475
+p3_s75 - p2_s75,c4_validation ppl,perplexity,6,windows,-627.876555621497,-938.7248111676206,-446.41786161310444
+p3_s75 - p2_s75,hellaswag acc,percentage points,8,examples,0.0,0.0,0.0
+p3_s75 - p2_s75,hellaswag acc_norm,percentage points,8,examples,12.5,0.0,37.5
+q3_int4 - q2_b4,wikitext2 ppl,perplexity,6,windows,0.14409434814835187,-0.04661399270307243,0.944422337050252
+q3_int4 - q2_b4,c4_validation ppl,perplexity,6,windows,-0.08205753203785626,-0.3135080758973597,0.09466423095967613
+q3_int4 - q2_b4,hellaswag acc,percentage points,16,examples,0.0,0.0,0.0
+q3_int4 - q2_b4,hellaswag acc_norm,percentage points,16,examples,0.0,0.0,0.0
+q3_int3 - q2_b3,wikitext2 ppl,perplexity,6,windows,3.1941737216088413,0.9455924900050015,6.551717941081154
+q3_int3 - q2_b3,c4_validation ppl,perplexity,6,windows,4.8166123142970605,3.564711219228626,6.586432485431807
+q3_int3 - q2_b3,hellaswag acc,percentage points,16,examples,-6.25,-18.75,0.0
+q3_int3 - q2_b3,hellaswag acc_norm,percentage points,16,examples,-6.25,-18.75,0.0
