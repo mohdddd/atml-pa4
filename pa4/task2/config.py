@@ -58,7 +58,7 @@ def load() -> dict:
         b["eval"].update(test_per_cell=8, dev_per_cell=8, batch=64)
         b["sweep_T"] = [256, 512]
         c = cfg["part_c"]
-        c.update(n_prompts=4, bootstrap=100)
+        c.update(n_prompts=int(os.environ.get("PA4_T2_TINY_PROMPTS", "4")), bootstrap=100)
         c["bench"].update(reps=2, warmup=1, batches=[1, 2], lengths=[128, 256])
     cfg["part_c"]["local_model_dir"] = os.environ.get("PA4_T2_MODEL_DIR")
     cfg["part_c"]["revision"] = model_revision(cfg)

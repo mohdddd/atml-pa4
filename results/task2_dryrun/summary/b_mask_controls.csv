@@ -1,0 +1,8 @@
+K,model,run,near,far,mixed
+4,"dense, trained mixed, no mask",dense_K4_mixed,0.25,0.21875,0.24609375
+4,"dense, trained mixed, W=64 mask at test only",dense_K4_mixed,0.25,0.0234375,0.08203125
+4,"dense, trained mixed, top-64 at test only",dense_K4_mixed,0.25,0.22265625,0.24609375
+16,"dense, trained mixed, no mask",dense_K16_mixed,0.046875,0.0439453125,0.0419921875
+16,"dense, trained mixed, W=64 mask at test only",dense_K16_mixed,0.048828125,0.0234375,0.0224609375
+16,"dense, trained mixed, top-64 at test only",dense_K16_mixed,0.046875,0.0439453125,0.0419921875
+16,"W=64 window, trained near",sw_K16_near,0.0751953125,0.0185546875,0.0341796875
