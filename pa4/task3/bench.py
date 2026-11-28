@@ -106,7 +106,7 @@ def microbench(cfg, models: dict, tok, train: list, dev) -> list[dict]:
 
 
 # ============================================================================= paired benchmark
-def _run_pair(kind_first: str, T, Dr, prompt, max_new, gamma, seed, eos, dev, ignore_eos, rows: dict):
+def _run_pair(kind_first: str, T, Dr, prompt, max_new, gamma, seed, eos, dev, ignore_eos, rows: dict, tok=None):
     for kind in ([kind_first, "target_only" if kind_first == "spec" else "spec"]):
         static = _mem_reset(dev)
         tm = sd.Timers(dev)
@@ -127,6 +127,8 @@ def _run_pair(kind_first: str, T, Dr, prompt, max_new, gamma, seed, eos, dev, ig
             s["round_kinds"] = [x["kind"][0] for x in r.rounds]
             s["round_accepted"] = [x["accepted"] for x in r.rounds]
             s["round_g"] = [x["g"] for x in r.rounds]
+        if tok is not None:
+            s["text"] = tok.decode(r.tokens, skip_special_tokens=False)
         rows[kind] = s
         rows[f"{kind}_order"] = 0 if kind == kind_first else 1
 
@@ -169,7 +171,7 @@ def run_benchmark(cfg, name: str, conditions: list, target, tok, prompts: list, 
                 continue
             first = "spec" if (pi + ci + rep) % 2 == 0 else "target_only"
             rows = {}
-            _run_pair(first, T, runners[dn], prompt, max_new, g, seed, eos, dev, ignore_eos, rows)
+            _run_pair(first, T, runners[dn], prompt, max_new, g, seed, eos, dev, ignore_eos, rows, tok)
             new_rows.append({"bench": name, "rep": rep, "prompt_id": p["id"], "j": p["j"], "domain": p["domain"],
                              "draft": dn, "gamma": g, "seed": seed, "order_index": ci, "first": first, "prompt_len": len(prompt),
                              "max_new": max_new, "ignore_eos": ignore_eos, "weight_bytes_target": wb["target"],

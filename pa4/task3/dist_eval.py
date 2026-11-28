@@ -74,7 +74,10 @@ def evaluate_banks(cfg, banks: dict, teacher, drafts: dict, tok, prompts: list, 
                 trows.append({"bank": bname, "prompt_id": r["prompt_id"], "j": r["j"], "domain": r["domain"], "position": p,
                               "bin": pos_bin(p), "next_token": seq[p - 1], "teacher_top3": tt.indices[k].tolist(),
                               "teacher_top3_p": [round(float(z), 5) for z in tt.values[k]],
-                              "teacher_logp_next": float(lpx[p - 1])})
+                              "teacher_logp_next": float(lpx[p - 1]),
+                              "prefix_tail_text": tok.decode(seq[max(0, p - 13):p - 1]),
+                              "next_token_text": tok.decode([seq[p - 1]]),
+                              "teacher_top3_text": [tok.decode([z]) for z in tt.indices[k].tolist()]})
             pit_o = None
             for dname, dm in drafts.items():
                 lq = _logp(dm, ids, L, dev)
@@ -95,7 +98,9 @@ def evaluate_banks(cfg, banks: dict, teacher, drafts: dict, tok, prompts: list, 
                                  "bin": pos_bin(p), "draft": dname, "fkl": vals[k, 0], "rkl": vals[k, 1], "tv": vals[k, 2],
                                  "exp_acc": 1 - vals[k, 2], "greedy_agree": int(vals[k, 3] == vals[k, 4]),
                                  "p_argmax": int(vals[k, 3]), "q_argmax": int(vals[k, 4]), "p_of_q_argmax": vals[k, 5],
-                                 "q_of_p_argmax": vals[k, 6], "q_of_next": vals[k, 7], "draft_top3": q3[k]})
+                                 "q_of_p_argmax": vals[k, 6], "q_of_next": vals[k, 7], "draft_top3": q3[k],
+                                 "draft_top3_p": [round(float(z), 5) for z in qt.values[k]],
+                                 "draft_top3_text": [tok.decode([z]) for z in q3[k]]})
             for t in range(L):
                 pits.append({"bank": bname, "prompt_id": r["prompt_id"], "domain": r["domain"], "t": t + 1, "token": seq[t],
                              "pit_teacher": float(pitT[t]), "pit_original": float(pit_o[t]) if pit_o is not None else None,
