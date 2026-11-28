@@ -1,0 +1,72 @@
+{
+  "T": 256,
+  "window": 64,
+  "receptive_field_two_layer_window": 126,
+  "per_mechanism": {
+    "dense": {
+      "pairs_per_head": 32896,
+      "mean_positions_per_query": 128.5,
+      "max_positions_per_query": 256,
+      "state": {
+        "elements": 65536,
+        "what": "full KV cache"
+      },
+      "state_bytes_fp32_per_layer": 262144,
+      "state_bytes_fp16_per_layer": 131072
+    },
+    "sliding": {
+      "pairs_per_head": 14368,
+      "mean_positions_per_query": 56.125,
+      "max_positions_per_query": 64,
+      "state": {
+        "elements": 16128,
+        "what": "last W-1 positions' K, V"
+      },
+      "state_bytes_fp32_per_layer": 64512,
+      "state_bytes_fp16_per_layer": 32256
+    },
+    "local_dilated": {
+      "pairs_per_head": 11344.0,
+      "pairs_local_head": 14368,
+      "pairs_dilated_head": 8320,
+      "mean_positions_per_query": 44.3125,
+      "max_positions_per_query": 64,
+      "state": {
+        "elements": 40320,
+        "what": "local heads: last 63 positions; dilated heads: last 252 positions (offsets up to 252)"
+      },
+      "state_bytes_fp32_per_layer": 161280,
+      "state_bytes_fp16_per_layer": 80640
+    },
+    "linear": {
+      "pairs_per_head": 0,
+      "mean_positions_per_query": 0.0,
+      "max_positions_per_query": 0,
+      "note": "no attended positions; reads a fixed-size state",
+      "state": {
+        "elements": 4224,
+        "what": "S (d x d) + z (d) per head"
+      },
+      "state_bytes_fp32_per_layer": 16896,
+      "state_bytes_fp16_per_layer": 8448
+    },
+    "delta": {
+      "pairs_per_head": 0,
+      "mean_positions_per_query": 0.0,
+      "max_positions_per_query": 0,
+      "note": "no attended positions; reads a fixed-size state",
+      "state": {
+        "elements": 4224,
+        "what": "S (d_v x (d+1)) per head"
+      },
+      "state_bytes_fp32_per_layer": 16896,
+      "state_bytes_fp16_per_layer": 8448
+    },
+    "topk64_testtime": {
+      "pairs_per_head": 14368,
+      "mean_positions_per_query": 56.125,
+      "max_positions_per_query": 64,
+      "note": "selection needs all causal scores (T(T+1)/2 per head)"
+    }
+  }
+}
