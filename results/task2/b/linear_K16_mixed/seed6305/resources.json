@@ -1,0 +1,20 @@
+{
+  "train_seconds": 114.34791798499987,
+  "dev_eval_seconds": 2.4633836670000164,
+  "updates": 4500,
+  "ms_per_update_mean": 25.410648441111082,
+  "ms_per_update_sampled_median": 22.98725100001775,
+  "trainable_params": 437824,
+  "peak_allocated_gb": 0.36899471282958984,
+  "peak_reserved_gb": 2.384765625,
+  "stream_seconds": 0.14063849099989056,
+  "stream_first_id": "train-mixed-K16-144000",
+  "stream_last_id": "train-mixed-K16-287999",
+  "stream_test_sequence_overlap": 0,
+  "mechanism": "linear",
+  "K_train": 16,
+  "regime_train": "mixed",
+  "seed": 6305,
+  "test_eval_seconds": 1.6908813599998211,
+  "checkpoint_mb": 1.6725006103515625
+}
