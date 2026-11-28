@@ -1,0 +1,64 @@
+{
+  "compression_seconds": 11.221070268000062,
+  "compression_peak_allocated_gb": 4.715518474578857,
+  "diagnostic_seconds": 12.560299519999944,
+  "evaluation_seconds": 1.5939717690000634,
+  "latency": {
+    "unit": "milliseconds",
+    "batch": 1,
+    "warmup": 1,
+    "reps": 2,
+    "attn_implementation": "sdpa",
+    "dtype": "float16",
+    "execution": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_512": {
+      "mean_ms": 105.07664350001278,
+      "std_ms": 3.559545130998348,
+      "median_ms": 105.07664350001278,
+      "min_ms": 102.55966499994429,
+      "reps": 2,
+      "peak_allocated_gb": 3.0416598320007324
+    },
+    "prefill_2048": {
+      "mean_ms": 444.16892000003827,
+      "std_ms": 3.0951676016467786,
+      "median_ms": 444.16892000003827,
+      "min_ms": 441.98030600000493,
+      "reps": 2,
+      "peak_allocated_gb": 3.4810023307800293
+    },
+    "decode_64": {
+      "mean_ms": 2396.2486299999455,
+      "std_ms": 38.578881897051794,
+      "median_ms": 2396.2486299999455,
+      "min_ms": 2368.969240999945,
+      "reps": 2,
+      "ms_per_token": 37.44138484374915,
+      "peak_allocated_gb": 3.0634822845458984
+    },
+    "weights_allocated_gb": 2.8950533866882324
+  },
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 1056971927,
+    "achieved_sparsity": 0.19327172473603704,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 2277718318,
+    "sparse_bitmap_total_bytes": 2744755502,
+    "packed_eligible_bytes": 680638080,
+    "packed_metadata_bytes": 25589376,
+    "packed_total_bytes": 1147675264,
+    "nominal_bits_per_eligible_weight": 3.9996998799519807,
+    "effective_bits_per_eligible_weight": 4.155947535264105,
+    "bit_histogram": {
+      "2": 2359296,
+      "3": 291373056,
+      "4": 942538752,
+      "8": 73924608
+    },
+    "reported_storage_bytes": 1147675264
+  },
+  "total_seconds": 36.84592382400001
+}
