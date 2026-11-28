@@ -7,7 +7,7 @@ efficient attention and KV-cache memory (Task 2), draft-model distillation for s
 |---|---|---|
 | Data: fixed public selections (`scripts/fetch_data.py`) | done | `splits/common/` |
 | 1 — Pruning and quantization of Qwen2.5-1.5B | done (full run, all 22 conditions) | `results/task1/`, `figures/task1/`, `docs/task1_notes.md` |
-| 2 — Attention and context memory | in progress | |
+| 2 — Attention and context memory | pending | |
 | 3 — Draft distillation and speculative decoding | not started | |
 
 ## Layout
