@@ -107,6 +107,7 @@ class Worker:
         self._target = self._orig = None
         self.jobs = job_table(self.cfg)
         self.uploads = []
+        self.load_s = {}
 
     # ---------------------------------------------------------------- queue
     def done(self, j):
@@ -183,12 +184,13 @@ class Worker:
     def target(self):
         if self._target is None:
             self._target, s = M.load_model(self.cfg, "target", self.dev)
-            self.load_s = {"target": s}
+            self.load_s["target"] = s
         return self._target
 
     def original(self):
         if self._orig is None:
             self._orig, s = M.load_model(self.cfg, "draft", self.dev)
+            self.load_s["original"] = s
         return self._orig
 
     def adapter_state(self, run):
@@ -227,7 +229,7 @@ class Worker:
                              "params": M.param_counts(self.target()), "generation_config_defaults_not_used": self.target().generation_config.to_dict()},
                      draft={"repo": cfg["model_repos"]["draft"], "revision": cfg["model_revisions"]["draft"],
                             "params": M.param_counts(self.original()), "generation_config_defaults_not_used": self.original().generation_config.to_dict()},
-                     dtype="float16", vocab={"target_logits": self.target().config.vocab_size, "draft_logits": self.original().config.vocab_size,
+                     model_load_seconds=self.load_s, dtype="float16", vocab={"target_logits": self.target().config.vocab_size, "draft_logits": self.original().config.vocab_size,
                                              "tokenizer": len(tok)})
             p = root / "checks" / "real_model_checks.json"
             write_json(p, r)
