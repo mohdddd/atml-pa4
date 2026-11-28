@@ -519,8 +519,9 @@ def agg_bench(C: Ctx) -> list[str]:
     ax.invert_yaxis()
     ax.set_xlabel("ms per output token (64-token cap, EOS-aware)")
     ax.set_title("Per-token time decomposition (target-only: target forward / sampling)", fontsize=9)
-    ax.legend(ncol=6, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.12 - 1.2 / (0.32 * len(sub) + 1.4)))
-    fig.tight_layout()
+    h, l_ = ax.get_legend_handles_labels()
+    fig.legend(h, l_, ncol=6, fontsize=7, loc="lower center")
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(C.figs / "bench_time_decomposition.png", bbox_inches="tight")
     plt.close(fig)
     # measured vs projected speedup
