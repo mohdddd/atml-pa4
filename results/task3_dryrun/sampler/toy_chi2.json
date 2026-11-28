@@ -1,0 +1,309 @@
+{
+  "n_sequences": 100000,
+  "seed_base": 6304,
+  "target": {
+    "init": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "trans": [
+      [
+        [
+          0.6,
+          0.3,
+          0.1
+        ],
+        [
+          0.2,
+          0.5,
+          0.3
+        ],
+        [
+          0.3,
+          0.3,
+          0.4
+        ]
+      ],
+      [
+        [
+          0.2,
+          0.2,
+          0.6
+        ],
+        [
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.1,
+          0.6,
+          0.3
+        ]
+      ]
+    ]
+  },
+  "draft": {
+    "init": [
+      0.2,
+      0.3,
+      0.5
+    ],
+    "trans": [
+      [
+        [
+          0.3,
+          0.3,
+          0.4
+        ],
+        [
+          0.5,
+          0.2,
+          0.3
+        ],
+        [
+          0.3,
+          0.5,
+          0.2
+        ]
+      ],
+      [
+        [
+          0.45,
+          0.35,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.4
+        ]
+      ]
+    ]
+  },
+  "alpha_level": 0.01,
+  "runs": {
+    "target_only": {
+      "chi2": 25.45522222222221,
+      "df": 26,
+      "p_value": 0.4933400934893535,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 0,
+        "proposed": 0,
+        "examined": 0,
+        "accepted": 0,
+        "bonus": 0,
+        "residual": 0,
+        "one_token": 0
+      },
+      "seconds": 12.403297185897827,
+      "seed": 6304,
+      "rejected_at_0.01": false,
+      "max_abs_freq_error": 0.0016300000000000203
+    },
+    "spec_gamma1": {
+      "chi2": 18.00682685185183,
+      "df": 26,
+      "p_value": 0.8755249097887818,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 208951,
+        "proposed": 130087,
+        "examined": 130087,
+        "accepted": 91049,
+        "bonus": 91049,
+        "residual": 39038,
+        "one_token": 78864
+      },
+      "seconds": 34.422306060791016,
+      "seed": 7304,
+      "rejected_at_0.01": false,
+      "max_abs_freq_error": 0.0017199999999999993
+    },
+    "spec_gamma2": {
+      "chi2": 18.11824166666668,
+      "df": 26,
+      "p_value": 0.8714292057343027,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 158096,
+        "proposed": 230047,
+        "examined": 200000,
+        "accepted": 141904,
+        "bonus": 71951,
+        "residual": 58096,
+        "one_token": 28049
+      },
+      "seconds": 38.02787733078003,
+      "seed": 8304,
+      "rejected_at_0.01": false,
+      "max_abs_freq_error": 0.0015900000000000011
+    },
+    "spec_gamma4": {
+      "chi2": 30.530508333333344,
+      "df": 26,
+      "p_value": 0.24621818568462436,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 158310,
+        "proposed": 230086,
+        "examined": 200000,
+        "accepted": 141690,
+        "bonus": 71776,
+        "residual": 58310,
+        "one_token": 28224
+      },
+      "seconds": 38.42624759674072,
+      "seed": 9304,
+      "rejected_at_0.01": false,
+      "max_abs_freq_error": 0.0022199999999999998
+    },
+    "wrong_gamma1": {
+      "chi2": 9577.195855555554,
+      "df": 26,
+      "p_value": 0.0,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 208346,
+        "proposed": 129854,
+        "examined": 129854,
+        "accepted": 91654,
+        "bonus": 91654,
+        "residual": 38200,
+        "one_token": 78492
+      },
+      "seconds": 33.53421235084534,
+      "seed": 10304,
+      "rejected_at_0.01": true,
+      "max_abs_freq_error": 0.0643
+    },
+    "wrong_gamma2": {
+      "chi2": 17051.65262870371,
+      "df": 26,
+      "p_value": 0.0,
+      "min_expected": 500.0000000000001,
+      "n": 100000,
+      "stats": {
+        "rounds": 157520,
+        "proposed": 230224,
+        "examined": 200000,
+        "accepted": 142480,
+        "bonus": 72704,
+        "residual": 57520,
+        "one_token": 27296
+      },
+      "seconds": 36.74201679229736,
+      "seed": 11304,
+      "rejected_at_0.01": true,
+      "max_abs_freq_error": 0.07911
+    }
+  },
+  "pass": true,
+  "wrong_one_step_law": [
+    0.35,
+    0.39,
+    0.26
+  ],
+  "mechanics": {
+    "one_token_round": {
+      "pass": true,
+      "rounds": [
+        {
+          "g": 0,
+          "examined": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "kind": "target"
+        }
+      ]
+    },
+    "full_acceptance_bonus": {
+      "pass": true,
+      "cases": [
+        {
+          "budget": 3,
+          "gamma": 2,
+          "rounds": [
+            {
+              "g": 2,
+              "examined": 2,
+              "accepted": 2,
+              "emitted": 3,
+              "kind": "bonus"
+            }
+          ]
+        },
+        {
+          "budget": 3,
+          "gamma": 4,
+          "rounds": [
+            {
+              "g": 2,
+              "examined": 2,
+              "accepted": 2,
+              "emitted": 3,
+              "kind": "bonus"
+            }
+          ]
+        },
+        {
+          "budget": 2,
+          "gamma": 1,
+          "rounds": [
+            {
+              "g": 1,
+              "examined": 1,
+              "accepted": 1,
+              "emitted": 2,
+              "kind": "bonus"
+            }
+          ]
+        },
+        {
+          "budget": 3,
+          "gamma": 1,
+          "rounds": [
+            {
+              "g": 1,
+              "examined": 1,
+              "accepted": 1,
+              "emitted": 2,
+              "kind": "bonus"
+            },
+            {
+              "g": 0,
+              "examined": 0,
+              "accepted": 0,
+              "emitted": 1,
+              "kind": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "variable_proposal_length": {
+      "pass": true
+    },
+    "eos": {
+      "pass": true,
+      "eos_paths_seen": [
+        "bonus",
+        "eos_accepted",
+        "residual",
+        "target"
+      ]
+    }
+  }
+}

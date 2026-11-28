@@ -1,0 +1,13 @@
+{
+  "n_prompts": 920,
+  "chat_text_mismatch": [],
+  "chat_ids_mismatch": [],
+  "plain_encode_mismatch": [],
+  "len_target_tok": 151665,
+  "len_draft_tok": 151665,
+  "eos_target": "<|im_end|>",
+  "eos_draft": "<|im_end|>",
+  "special_tokens_equal": true,
+  "example_chat_text": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nBella bought stamps at the post office. Some of the stamps had a snowflake design, some had a truck design, and some had a rose design. Bella bought 11 snowflake stamps. She bought 9 more truck stamps than snowflake stamps, and 13 fewer rose stamps than truck stamps. How many stamps did Bella buy in all?<|im_end|>\n<|im_start|>assistant\n",
+  "pass": true
+}

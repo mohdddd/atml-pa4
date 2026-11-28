@@ -1,0 +1,27 @@
+{
+  "n_train_math": 500,
+  "n_train_short": 300,
+  "n_test_math": 60,
+  "n_test_familiar": 30,
+  "n_test_shifted": 30,
+  "test_prompts_in_training": 0,
+  "train_templates": [
+    "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer.",
+    "Read this report date: <A> <N>, <N>. Return only the month.",
+    "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  ],
+  "familiar_templates": [
+    "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer.",
+    "Read this report date: <A> <N>, <N>. Return only the month.",
+    "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  ],
+  "shifted_templates": [
+    "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only.",
+    "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else.",
+    "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  ],
+  "familiar_equals_training_templates": true,
+  "shifted_templates_in_training": 0,
+  "test_ids_unique": true,
+  "pass": true
+}
