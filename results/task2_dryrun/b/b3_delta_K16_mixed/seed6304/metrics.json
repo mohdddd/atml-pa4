@@ -1,0 +1,157 @@
+{
+  "run": "b3_delta_K16_mixed",
+  "seed": 6304,
+  "mechanism": "delta",
+  "K_train": 16,
+  "regime_train": "mixed",
+  "final_update": 1000,
+  "test": {
+    "K4_far": {
+      "K": 4,
+      "regime": "far",
+      "acc": 0.078125,
+      "loss": 3.8161730766296387,
+      "n_queries": 256,
+      "n_sequences": 64
+    },
+    "K4_mixed": {
+      "K": 4,
+      "regime": "mixed",
+      "acc": 0.07421875,
+      "loss": 3.782547950744629,
+      "n_queries": 256,
+      "n_sequences": 64
+    },
+    "K4_near": {
+      "K": 4,
+      "regime": "near",
+      "acc": 0.08984375,
+      "loss": 3.775965690612793,
+      "n_queries": 256,
+      "n_sequences": 64
+    },
+    "K8_far": {
+      "K": 8,
+      "regime": "far",
+      "acc": 0.07421875,
+      "loss": 3.820098400115967,
+      "n_queries": 512,
+      "n_sequences": 64
+    },
+    "K8_mixed": {
+      "K": 8,
+      "regime": "mixed",
+      "acc": 0.083984375,
+      "loss": 3.785769462585449,
+      "n_queries": 512,
+      "n_sequences": 64
+    },
+    "K8_near": {
+      "K": 8,
+      "regime": "near",
+      "acc": 0.087890625,
+      "loss": 3.8068275451660156,
+      "n_queries": 512,
+      "n_sequences": 64
+    },
+    "K16_far": {
+      "K": 16,
+      "regime": "far",
+      "acc": 0.060546875,
+      "loss": 3.8863556385040283,
+      "n_queries": 1024,
+      "n_sequences": 64
+    },
+    "K16_mixed": {
+      "K": 16,
+      "regime": "mixed",
+      "acc": 0.05859375,
+      "loss": 3.883969306945801,
+      "n_queries": 1024,
+      "n_sequences": 64
+    },
+    "K16_near": {
+      "K": 16,
+      "regime": "near",
+      "acc": 0.060546875,
+      "loss": 3.89985990524292,
+      "n_queries": 1024,
+      "n_sequences": 64
+    }
+  },
+  "dev": {
+    "K4_far": {
+      "K": 4,
+      "regime": "far",
+      "acc": 0.1328125,
+      "loss": 3.77191162109375,
+      "n_queries": 128,
+      "n_sequences": 32
+    },
+    "K4_mixed": {
+      "K": 4,
+      "regime": "mixed",
+      "acc": 0.078125,
+      "loss": 3.814283847808838,
+      "n_queries": 128,
+      "n_sequences": 32
+    },
+    "K4_near": {
+      "K": 4,
+      "regime": "near",
+      "acc": 0.109375,
+      "loss": 3.758744955062866,
+      "n_queries": 128,
+      "n_sequences": 32
+    },
+    "K8_far": {
+      "K": 8,
+      "regime": "far",
+      "acc": 0.0703125,
+      "loss": 3.8528852462768555,
+      "n_queries": 256,
+      "n_sequences": 32
+    },
+    "K8_mixed": {
+      "K": 8,
+      "regime": "mixed",
+      "acc": 0.06640625,
+      "loss": 3.813836097717285,
+      "n_queries": 256,
+      "n_sequences": 32
+    },
+    "K8_near": {
+      "K": 8,
+      "regime": "near",
+      "acc": 0.08984375,
+      "loss": 3.8366475105285645,
+      "n_queries": 256,
+      "n_sequences": 32
+    },
+    "K16_far": {
+      "K": 16,
+      "regime": "far",
+      "acc": 0.0703125,
+      "loss": 3.8893446922302246,
+      "n_queries": 512,
+      "n_sequences": 32
+    },
+    "K16_mixed": {
+      "K": 16,
+      "regime": "mixed",
+      "acc": 0.0546875,
+      "loss": 3.8492298126220703,
+      "n_queries": 512,
+      "n_sequences": 32
+    },
+    "K16_near": {
+      "K": 16,
+      "regime": "near",
+      "acc": 0.05859375,
+      "loss": 3.861492872238159,
+      "n_queries": 512,
+      "n_sequences": 32
+    }
+  },
+  "test_time_masks": {}
+}
