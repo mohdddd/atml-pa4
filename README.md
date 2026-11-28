@@ -7,7 +7,7 @@ efficient attention and KV-cache memory (Task 2), draft-model distillation for s
 |---|---|---|
 | Data: fixed public selections (`scripts/fetch_data.py`) | done | `splits/common/` |
 | 1 — Pruning and quantization of Qwen2.5-1.5B | done (full run, all 22 conditions) | `results/task1/`, `figures/task1/`, `docs/task1_notes.md` |
-| 2 — Attention and context memory | pending | |
+| 2 — Attention and context memory | full runs in progress | `results/task2/`, `figures/task2/`, `docs/task2_notes.md` |
 | 3 — Draft distillation and speculative decoding | not started | |
 
 ## Layout
@@ -15,7 +15,9 @@ efficient attention and KV-cache memory (Task 2), draft-model distillation for s
 pa4/common/            paths, git sync from Kaggle, seeds, logging, environment report
 pa4/task1/             Task 1 package: config, data, modeling, prune, quant (incl. AWQ-style scaling), alloc,
                        fisher, diagnostics, evaluate, resources, pipeline, aggregate
-configs/task1/         every setting used for reported numbers (resolved copies next to each result folder)
+pa4/task2/             Task 2 package: attention (Part A operators), part_a, mqar_ops / mqar / part_b (MQAR),
+                       kvcache / part_c (KV cache), pipeline_ab, pipeline_c, aggregate, estimate
+configs/task1/, configs/task2/  every setting used for reported numbers (resolved copies next to each result folder)
 splits/common/         locked public selections from the course data repo + HF revision lock + manifest
 results/task1/<cond>/  metrics.json, resources.json, diag.json, extra.json, ppl_*.jsonl.gz, hellaswag.jsonl.gz
 results/task1/summary/ summary.md + CSVs (conditions, bootstrap, per-projection / block errors, candidates)
@@ -52,6 +54,10 @@ Contents read/write on this repo) and `HF_TOKEN`. The bootstrap cell clones this
 | `01_fetch_data.ipynb` | `setup_data.py --public`, push `splits/common/` (CPU) | ~2 min |
 | `10_task1_check.ipynb` | environment report + Task 1 pipeline in miniature (`results/task1_dryrun/`, not reported) | ~15 min |
 | `11_task1_full.ipynb` | Task 1 full run (Save & Run All); resumable: finished conditions are skipped | ~1 h 55 min |
+| `20_task2ab_check.ipynb` | Task 2 Parts A + B in miniature (`results/task2_dryrun/`, not reported) | ~15 min |
+| `21_task2ab_full.ipynb` | Task 2 Parts A + B full run; resumable (finished jobs skipped) | ~1-1.5 h |
+| `22_task2c_check.ipynb` | Task 2 Part C in miniature (`results/task2_dryrun/`, not reported) | ~10-15 min |
+| `23_task2c_full.ipynb` | Task 2 Part C full run; resumable (finished prompts skipped) | ~45-60 min |
 
 ## Task 1 — Model compression (pruning and quantization)
 
@@ -97,6 +103,60 @@ INT4/INT3 variants, first 512 IDs otherwise; latency at batch 1 with 2 warm-ups 
 
 **Known gaps / caveats:** see `docs/task1_notes.md` §5.
 
+## Task 2 — Attention and context memory
+
+**Reproduce:** `kaggle/21_task2ab_full.ipynb` = `python -m pa4.task2.pipeline_ab run` (MQAR data checks, then
+worker 0 runs Part A, the Part B forward sweep and runtime table alone on its GPU, and both workers share the 42 MQAR
+training runs) and `kaggle/23_task2c_full.ipynb` = `python -m pa4.task2.pipeline_c run` (C1 checks + odd prompts on
+GPU 1, even prompts + C5 benchmark on GPU 0). Tables and figures: `python -m pa4.task2.aggregate a b c` (CPU, reads
+only saved files). Unit tests: `python -m pytest tests/test_task2_core.py -q` (~5 s, CPU; tiny random models).
+Local CPU dry run: `PA4_T2_TINY=1 PA4_NO_PUSH=1 python -m pa4.task2.pipeline_ab run`, and for Part C
+`python scripts/make_tiny_local_t2.py /tmp/t && PA4_T2_TINY=1 PA4_T2_MODEL_DIR=/tmp/t PA4_NO_PUSH=1 python -m pa4.task2.pipeline_c run`.
+
+| Output | Content |
+|---|---|
+| `results/task2/summary/summary_ab.md`, `summary_c.md` | every table of Parts A, B, C (with the CSVs next to them) |
+| `results/task2/a/` | `correctness.jsonl`, `tiles.jsonl`, `causality.json`, `edge_cases.json`, `bench.jsonl`, `backends.json` |
+| `results/task2/b/<run>/seed<s>/` | `curve.jsonl` (train every 10 updates, dev at 500…4500), `metrics.json` (all 9 test cells, test-time masks), `resources.json`, `test_per_query*.parquet`, `final.safetensors` (FP32, ~1.8 MB) |
+| `results/task2/b/` | `data_check.json`, `theory.json`, `sweep.jsonl`, `runtime.jsonl` |
+| `results/task2/c/` | `prompts_worker{0,1}.jsonl` (one row per prompt: FP16 reference + every policy), `c1_checks.jsonl`, `bench.jsonl`, `qualitative/*.json` |
+| `figures/task2/*.png` | error / latency / memory vs length; learning curves, accuracy by load, distance × load heatmap, forward sweep; accuracy breakdowns, encode/decode benchmark, selection masks |
+
+**Settings** (`configs/task2/task2.yaml`):
+- **A:** B=2, H=4, d=64, L ∈ {256…8192}, FP16 and FP32, N(0,1) inputs (seed 6304); 3 warm-ups + 10
+  CUDA-synchronised repetitions, forward-only and forward+backward separately; peak allocated/reserved memory; SDPA
+  backend from the profiler plus forced flash / efficient / math / cuDNN.
+- **B:** 2 pre-LN blocks, d=128, 4×32 heads, MLP 512, LayerNorm, GELU, learned embeddings ×√128 + sinusoidal
+  positions, vocab 256, 64-way value head; AdamW 8e-4, wd 0.01, batch 32, 4,500 updates, 200 warm-up then linear to
+  15%, clip 1.0, FP32; seeds 6304/6305/6306; supplied generator (T=256) for training, frozen dev/test files for
+  evaluation.
+- **C:** `Qwen/Qwen2.5-1.5B-Instruct` FP16 at revision `989aa798…`, SDPA, Qwen chat template (default system
+  prompt), greedy, ≤12 new tokens, answer = first standalone 5-digit run; per-prompt budget = serialized bytes of
+  uniform INT4 channel-K/token-V (group 64, FP16 scale + FP16 offset, trailing L mod 64 tokens FP16) at the
+  pre-question compression point; 10,000 paired bootstrap resamples.
+
+**Choices the manual leaves open** (details and justification in `docs/task2_notes.md`):
+- A: dense FP16 = FP16 matmuls with FP32 mask/softmax; rows without any visible key output 0; two tiled backward
+  variants (plain autograd, labelled as storing all tile intermediates, and a hand-written recompute backward);
+  neither is a fused FlashAttention kernel.
+- B: 64-way value classifier (chance 1/64); seed-specific index ranges of the supplied training stream (identical
+  across architectures at a seed); every model evaluated on all 9 (K, regime) test cells; dev curves at the 6
+  checkpoints, test at update 4,500 only; GPT-2-style N(0, 0.02) init; embedding scale √d chosen from training loss
+  only in a CPU pilot (no dev/test data); training uses explicit dense boolean masks for window / dilated heads
+  (correctness implementation), structured O(T·64) versions are timed in the sweep; a test-time-only top-64
+  content-selected diagnostic on the dense models (not a required condition).
+- B3: delta-rule (selective) updates of the linear-attention state at K=16 mixed vs ELU+1 linear attention; state
+  elements matched exactly (33×32 per head with a constant-1 key feature replacing the 32-element normaliser);
+  +0.24% parameters; single pre-specified configuration, prediction recorded in the config before the run.
+- C: prefill context → question-aware scoring with the reference's suffix queries (forward pre-hooks, FP32 masked
+  attention on the cached rotary keys; SDPA kept for generation) → compress → suffix + decode on the compressed cache
+  (logical rotary positions, physical cache positions); selection per (layer, KV head), equal count, GQA group sum, no
+  pooling (simplified SnapKV-inspired policy, not full SnapKV); uint16 indices counted for question-aware and hybrid;
+  INT4 layouts quantize every complete 64-token block of new FP16 tokens before the next step; hybrid keeps new tokens
+  FP16; no development prompts (the manual fixes all retention parameters).
+
+**Known gaps / caveats:** see `docs/task2_notes.md`.
+
 ## Attribution of reused external code and methods
 | What | Source | Used in |
 |---|---|---|
@@ -105,5 +165,10 @@ INT4/INT3 variants, first 512 IDs otherwise; latency at batch 1 with 2 warm-ups 
 | OWL outlier ratio and layerwise sparsity formula (re-implemented) | Yin et al. 2024, github.com/luuyin/OWL (MIT) | `pa4/task1/prune.py`, `pa4/task1/alloc.py` |
 | AWQ scale rule, α grid and scale-group structure (re-implemented, simplified) | Lin et al. 2024, github.com/mit-han-lab/llm-awq (MIT) | `pa4/task1/quant.py` |
 | Fisher-trace mixed-precision sensitivity (idea) | Dong et al. 2020 (HAWQ-V2) | `pa4/task1/fisher.py`, `pa4/task1/alloc.py` |
-| Data selection scripts (run unmodified) | course data repository `atml-pa4-datasets` | `scripts/fetch_data.py` |
+| Online-softmax tiled attention and its recompute backward (algorithm, re-implemented in PyTorch) | Dao et al. 2022 (FlashAttention) | `pa4/task2/attention.py` |
+| Causal linear attention with ELU+1 features (re-implemented) | Katharopoulos et al. 2020 | `pa4/task2/mqar_ops.py` |
+| Delta-rule state update (idea; parallel form via a triangular solve, re-implemented) | Schlag et al. 2021; Yang et al. 2024 (DeltaNet) | `pa4/task2/mqar_ops.py` |
+| MQAR task definition | Arora et al. 2024 (Zoology); supplied generator run unmodified | `pa4/task2/mqar.py` |
+| Question-aware KV selection (simplified, SnapKV-inspired) and channel-K / token-V grouping (KIVI-style) | Li et al. 2024 (SnapKV); Liu et al. 2024 (KIVI) | `pa4/task2/part_c.py`, `pa4/task2/kvcache.py` |
+| Data selection scripts and MQAR generator / validator (run unmodified) | course data repository `atml-pa4-datasets` | `scripts/fetch_data.py`, `pa4/task2/part_b.py` |
 | Libraries | PyTorch, Hugging Face transformers / datasets / huggingface_hub, NumPy, pandas, SciPy, matplotlib | throughout |
