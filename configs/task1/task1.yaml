@@ -1,0 +1,96 @@
+# Task 1 - Model compression: pruning and quantization (manual Section 1).
+# Every setting used for reported numbers. A resolved copy is saved next to every result folder.
+seed: 6304
+model:
+  id: Qwen/Qwen2.5-1.5B            # base checkpoint, not -Instruct
+  revision_key: model_base          # commit SHA from splits/common/local_source_revisions.json
+  dtype: float16                    # unchanged FP16 weights; every condition starts from an independent copy
+  attn_implementation: sdpa
+eligible_projections: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+# embeddings, RMSNorm weights, q/k/v biases and the (tied) LM head stay FP16 and are counted once.
+
+data:                               # files from setup_data.py --public (data repo commit pinned in paths.py)
+  calibration: c4_calibration_locked.jsonl.gz        # 128 x 512 C4-train tokens: Wanda, AWQ, all probes
+  development: c4_development_locked.jsonl.gz        # 32 x 512 C4-train tokens: P3/Q3 selection only
+  wikitext2_test: wikitext2_test_windows_locked.jsonl.gz   # 50,000 scored tokens
+  c4_validation: c4_validation_windows_locked.jsonl.gz     # 50,000 scored tokens (disjoint from C4 train)
+  hellaswag: hellaswag_val_locked.jsonl.gz           # 2,000 fixed validation IDs; first 512 = diagnostic subset
+  hellaswag_diag_n: 512
+
+eval:
+  ppl_batch: 8                      # windows per forward pass (right-padded; padding never scored)
+  hellaswag_batch: 32               # (context + ending) sequences per forward pass
+  hellaswag_version: "lm-evaluation-harness hellaswag v1.0 formatting (re-implemented)"
+  full_hellaswag: [fp16, p1_s50, p2_s50, p3_s50, q1_b4, q1_b3, q2_b4, q2_b3, q3_int4, q3_int3]
+  bootstrap_resamples: 10000        # paired 95% percentile intervals (seed 6304)
+
+resources:
+  prefill_lengths: [512, 2048]      # batch 1, fixed seeded token ids
+  decode_prompt_len: 512
+  decode_tokens: 64                 # greedy, fixed 64 steps (EOS ignored), KV cache
+  warmup: 2
+  reps: 5                           # >= 5 warmed-up, CUDA-synchronised repetitions
+
+pruning:
+  sparsities: [0.25, 0.50, 0.75]    # P1 magnitude, P2 Wanda: unstructured, per output row
+  per_row: true                     # each output row loses exactly round(s * d_in) weights
+  wanda_stats: sequential           # ||X_j||_2 from calibration inputs reaching the block through the
+                                    # already-pruned earlier blocks (as in the Wanda reference code)
+  structured_24: {sparsity: 0.50, n: 2, m: 4}   # keep 2 highest Wanda scores per 4 contiguous inputs
+
+p3:                                 # nonuniform Wanda pruning
+  targets: [0.50, 0.75]             # matched to P1/P2 by total zeroed eligible weights (exact)
+  unit: block                       # one sparsity per Transformer block (all 7 projections)
+  bounds: [0.10, 0.85]              # every allocation unit
+  sensitivity_candidates:
+    owl:                            # OWL (Yin et al. 2024): layerwise outlier ratio of Wanda scores
+      M: [3, 5, 7, 10]              # outlier = score > M * mean(score of the block)
+    isolated_block_error: {}        # calibration probe: rel. block-output error when only this block is
+                                    # Wanda-pruned at the target sparsity (log-scaled before min-max)
+  lambda: [0.04, 0.08, 0.12]        # allocation range: s_l in [S - lambda, S + lambda] before bounds/rescale
+  rule: "OWL linear rule: density_l = (1-S) + 2*lambda*(minmax(score_l) - mean); clip to bounds, shift to hit S"
+  selection: min development-set NLL (32 x 512 C4-train sequences); frozen to selection.json before test eval
+
+quantization:
+  bits_uniform: [8, 4, 3]           # Q1 RTN and Q2 AWQ-style
+  group_size: 128                   # along input columns
+  scheme: asymmetric                # w_hat = s * (clip(round(w/s) + z, 0, 2^b-1) - z)
+  scale: "(max - min) / (2^b - 1), clamped >= 1e-5, stored FP16 (quantization uses the FP16 value)"
+  zero_point: "z = clamp(round(-min/s), 0, 2^b-1), integer, stored packed at b bits"
+  rounding: round-half-to-even      # torch.round
+  clipping: none                    # no clip search (kept identical across Q1/Q2/Q3)
+  padding: "last group of a row may be shorter (none needed here: 1536 and 8960 are multiples of 128)"
+  packing: "dense little-endian bitstream per matrix (row-major), zero-padded to a byte boundary; scales FP16; zeros packed at b bits"
+  awq:
+    alpha_grid: [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
+    scale_rule: "s = mean|x|^alpha, normalised by sqrt(max(s)*min(s)) (llm-awq auto_scale)"
+    groups:                         # (linears sharing an input) -> where 1/s is folded; output inspected
+      - {linears: [q_proj, k_proj, v_proj], fold_into: input_layernorm, inspect: self_attn}
+      - {linears: [o_proj], fold_into: v_proj, inspect: o_proj, tie: kv_group}   # GQA: one scale per KV channel
+      - {linears: [gate_proj, up_proj], fold_into: post_attention_layernorm, inspect: mlp}
+      - {linears: [down_proj], fold_into: up_proj, inspect: down_proj}
+    calibration_inputs: fp16_model  # llm-awq: activations of the unquantized (scaled) model
+  sensitivity_bits: [2, 3, 4, 8]    # Q2-style quantization at each width for the Q3 probes (INT2 = probe only)
+
+q3:
+  bits_allowed: [2, 3, 4, 8]
+  unit: projection                  # 28 blocks x 7 projections
+  budgets: {q3_int4: q2_b4, q3_int3: q2_b3}   # total packed bytes incl. metadata + FP16 params must not exceed
+  sensitivity_candidates:
+    fisher_trace: "HAWQ-V2-style: mean empirical-Fisher diagonal (per-sequence gradients on the 128 calibration sequences) x ||W_hat_b - W||_F^2"
+    output_error: "relative calibration output error ||(W_hat_b - W) X||^2 / ||W X||^2"
+  rule: "greedy knapsack: start at 2 bits everywhere, repeatedly apply the upgrade with the largest sensitivity reduction per extra byte that still fits the budget"
+  selection: min development-set NLL; frozen to selection.json before test eval
+
+dry_run:                            # PA4_DRY_RUN=1 -> results/task1_dryrun (never reported)
+  calib_n: 8
+  dev_n: 4
+  ppl_windows: 6
+  hellaswag_n: 16
+  hellaswag_diag_n: 8
+  alpha_grid: [0.0, 0.5, 0.9]
+  owl_M: [5]
+  lambda: [0.08]
+  fisher_n: 4
+  reps: 2
+  warmup: 1

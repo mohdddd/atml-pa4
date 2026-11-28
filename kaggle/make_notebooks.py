@@ -1,0 +1,149 @@
+"""Generates the Kaggle driver notebooks in kaggle/ from plain-Python cell sources.
+
+Every notebook starts with the same BOOTSTRAP cell (secrets -> git credentials -> clone this repo and the
+course data repo into /tmp -> pip install). Edit here, then run:  python kaggle/make_notebooks.py
+"""
+import json
+from pathlib import Path
+
+GH_OWNER = "mohdddd"
+GH_REPO = "atml-pa4"
+DATA_REPO_URL = "https://github.com/AbDu11aHHH/atml-pa4-datasets"
+DATA_REPO_COMMIT = "6a0a9ec9da7ef3d313ee3036cfec493886723644"
+
+BOOTSTRAP = f'''# ==== PA4 bootstrap (identical in every notebook) ====
+# Needs: Internet ON, secrets GH_TOKEN (+ HF_TOKEN) attached.
+import os, subprocess, sys, time
+os.environ.setdefault("PA4_SESSION_START", str(time.time()))   # Kaggle sessions end 12 h after start
+from kaggle_secrets import UserSecretsClient
+
+GH_OWNER, GH_REPO = "{GH_OWNER}", "{GH_REPO}"
+REPO_DIR = "/tmp/" + GH_REPO          # outside /kaggle/working -> never saved to notebook output
+DATA_DIR = "/tmp/atml-pa4-datasets"   # course data repository, pinned commit
+BRANCH = "main"
+
+_s = UserSecretsClient()
+_gh = _s.get_secret("GH_TOKEN")
+try:
+    os.environ["HF_TOKEN"] = _s.get_secret("HF_TOKEN")
+except Exception:
+    print("HF_TOKEN secret not attached (public models/datasets still download)")
+os.environ.setdefault("HF_HOME", "/tmp/hf_home")   # big caches stay out of /kaggle/working
+
+cred = os.path.expanduser("~/.git-credentials")
+with open(cred, "w") as f:
+    f.write(f"https://{{GH_OWNER}}:{{_gh}}@github.com\\n")
+os.chmod(cred, 0o600)
+del _gh
+for k, v in [("credential.helper", "store"), ("user.name", GH_OWNER),
+             ("user.email", "203875678+mohdddd@users.noreply.github.com"), ("pull.rebase", "true")]:
+    subprocess.run(["git", "config", "--global", k, v], check=True)
+os.environ["GIT_TERMINAL_PROMPT"] = "0"
+
+if os.path.isdir(REPO_DIR):
+    subprocess.run(["git", "-C", REPO_DIR, "fetch", "origin", BRANCH], check=True)
+    subprocess.run(["git", "-C", REPO_DIR, "reset", "--hard", "origin/" + BRANCH], check=True)
+else:
+    subprocess.run(["git", "clone", "-b", BRANCH, f"https://github.com/{{GH_OWNER}}/{{GH_REPO}}.git", REPO_DIR], check=True)
+if not os.path.isdir(DATA_DIR):
+    subprocess.run(["git", "clone", "-q", "{DATA_REPO_URL}", DATA_DIR], check=True)
+subprocess.run(["git", "-C", DATA_DIR, "checkout", "-q", "{DATA_REPO_COMMIT}"], check=True)
+os.environ["PA4_REPO"], os.environ["PA4_DATA_REPO"] = REPO_DIR, DATA_DIR
+os.chdir(REPO_DIR)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".", "--no-deps"], check=True)
+if REPO_DIR not in sys.path:
+    sys.path.insert(0, REPO_DIR)
+print(subprocess.run(["git", "log", "-1", "--oneline"], capture_output=True, text=True).stdout)
+!nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv 2>/dev/null || echo "no GPU (CPU session)"
+'''
+
+
+def nb(cells, gpu=True):
+    out = []
+    for kind, src in cells:
+        c = {"cell_type": kind, "metadata": {}, "source": src.strip("\n").splitlines(keepends=True)}
+        if kind == "code":
+            c.update(execution_count=None, outputs=[])
+        out.append(c)
+    kaggle = {"isInternetEnabled": True, "isGpuEnabled": gpu}
+    if gpu:
+        kaggle["accelerator"] = "nvidiaTeslaT4"
+    return {
+        "cells": out,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python"},
+            "kaggle": kaggle,
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+
+
+NOTEBOOKS = {}
+GPU = {}
+
+NOTEBOOKS["01_fetch_data.ipynb"] = [
+    ("markdown", """# PA4 · 01 · Prepare the fixed public data selections (CPU only, ~10-20 min)
+Settings: **Accelerator = None** (uses no GPU quota), **Internet = On**, secrets `GH_TOKEN` (+ `HF_TOKEN`).
+Plain **Run All** is fine. Runs the course data repo's `scripts/setup_data.py --public` (C4 calibration /
+development, WikiText-2 and C4 validation windows, HellaSwag and GSM8K rows), its checks, and pushes the locked
+selections and the Hugging Face revision lock to `splits/common/`."""),
+    ("code", BOOTSTRAP),
+    ("code", "!python scripts/fetch_data.py"),
+    ("code", '''from pa4.common.gitsync import push
+push(["splits/common"], "data: locked public selections and source revisions")
+!ls -la splits/common/public_locked'''),
+]
+GPU["01_fetch_data.ipynb"] = False
+
+RUN = '''import os, time
+DRY_RUN = {dry}
+os.environ["PA4_DRY_RUN"] = "1" if DRY_RUN else "0"
+# stop starting new work before Kaggle's 12 h limit (counted from session start)
+os.environ["PA4_DEADLINE"] = str(float(os.environ["PA4_SESSION_START"]) + {hours} * 3600)
+print("deadline in %.2f h" % ((float(os.environ["PA4_DEADLINE"]) - time.time()) / 3600))
+!python -m pa4.task{k}.pipeline run 2>&1 | tee -a /kaggle/working/task{k}_pipeline.log'''
+
+TASK1_STATUS = '''# What finished (also pushed to GitHub under results/{res}/), timings and the summary
+import json, glob
+!ls results/{res}/_status/
+for f in sorted(glob.glob("results/{res}/_status/*.done")):
+    d = json.load(open(f)); print(os.path.basename(f), "%.0f s" % d.get("seconds", 0))
+!head -c 6000 results/{res}/summary/summary.md
+!tail -n 3 /kaggle/working/task1_logs/*.log'''
+
+NOTEBOOKS["10_task1_check.ipynb"] = [
+    ("markdown", """# PA4 · Task 1 · quick check (~15-25 min, interactive)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`. Plain **Run All**, then stop the session.
+Saves the GPU environment report, then runs the whole Task 1 pipeline in miniature (`PA4_DRY_RUN=1`: 8
+calibration sequences, a few evaluation windows / HellaSwag items, 3-point AWQ grid, 2 timing repetitions) on
+both GPUs, so errors surface before the long run and the full-run time can be estimated. Results go to
+`results/task1_dryrun/` (never used in the report)."""),
+    ("code", BOOTSTRAP),
+    ("code", '''!python scripts/env_report.py kaggle_t4
+from pa4.common.gitsync import push
+push(["results/env"], "env: Kaggle T4 environment report")'''),
+    ("code", RUN.format(dry=True, hours=1.0, k=1)),
+    ("code", TASK1_STATUS.format(res="task1_dryrun")),
+]
+NOTEBOOKS["11_task1_full.ipynb"] = [
+    ("markdown", """# PA4 · Task 1 · full run (unattended, ~3-4 h)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`.
+Start with **Save Version → Save & Run All (Commit)** and close the tab.
+GPU 0 runs the FP16 baseline and all pruning conditions (P1, P2, 2:4, P3 incl. its development-set
+selection); GPU 1 runs all quantization conditions (Q1, Q2, the INT2 sensitivity pass, Fisher traces, Q3 incl.
+its development-set selection). Every condition is evaluated, timed and pushed to GitHub as it finishes; the
+summary tables/figures and the done marker `results/task1/_status/all.done` are pushed at the end.
+If the session stops early, run this notebook again: finished conditions are skipped."""),
+    ("code", BOOTSTRAP),
+    ("code", RUN.format(dry=False, hours=11.4, k=1)),
+    ("code", TASK1_STATUS.format(res="task1")),
+]
+
+if __name__ == "__main__":
+    here = Path(__file__).parent
+    for name, cells in NOTEBOOKS.items():
+        (here / name).write_text(json.dumps(nb(cells, gpu=GPU.get(name, True)), indent=1))
+        print("wrote", here / name)

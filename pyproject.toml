@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pa4"
+version = "0.1.0"
+description = "ATML (EE-5102/CS-6304) Fall 2026 - Programming Assignment 4"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["pa4*"]
