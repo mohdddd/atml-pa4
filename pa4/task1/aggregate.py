@@ -442,6 +442,44 @@ def main():
                 continue
             q = lambda k: _fmt(r[k] / b0[k], 3) if r.get(k) is not None and b0.get(k) else "—"
             L.append(f"| {r['condition']} | {q('reported_storage_MB')} | {q('prefill_2048_ms')} | {q('decode_64_ms')} | {q('peak_prefill2048_GB')} |")
+    # matched-budget checks
+    L += ["", "## Matched-budget checks"]
+    for S, p2, p3 in (("0.5", "p2_s50", "p3_s50"), ("0.75", "p2_s75", "p3_s75")):
+        if R.get(p2) and R.get(p3):
+            z2 = R[p2]["res"]["storage"]["eligible_weights"] - R[p2]["res"]["storage"]["eligible_nonzeros"]
+            z3 = R[p3]["res"]["storage"]["eligible_weights"] - R[p3]["res"]["storage"]["eligible_nonzeros"]
+            z1 = (R[f"p1_s{p2[-2:]}"]["res"]["storage"]["eligible_weights"] - R[f"p1_s{p2[-2:]}"]["res"]["storage"]["eligible_nonzeros"]) if R.get(f"p1_s{p2[-2:]}") else None
+            bl = R[p3]["extra"]["selection"]["block_sparsity"]
+            L.append(f"- sparsity {S}: zeroed eligible weights P1 {z1}, P2 {z2}, P3 {z3} (target {R[p3]['extra']['target_zeros']}); "
+                     f"P3 block sparsities in [{min(bl):.4f}, {max(bl):.4f}] (bounds 0.10-0.85); excluded parameters never pruned.")
+    for q3, q2 in (("q3_int4", "q2_b4"), ("q3_int3", "q2_b3")):
+        if R.get(q3) and R.get(q2):
+            a, b = R[q3]["res"]["storage"], R[q2]["res"]["storage"]
+            L.append(f"- {q3}: total packed {a['packed_total_bytes']:,} B (eligible {a['packed_eligible_bytes']:,} incl. metadata "
+                     f"{a['packed_metadata_bytes']:,}) <= {q2} {b['packed_total_bytes']:,} B: {a['packed_total_bytes'] <= b['packed_total_bytes']}; "
+                     f"bit histogram (weights) {a['bit_histogram']}.")
+    # does a calibration/development improvement carry over?
+    L += ["", "## Development-set criterion vs held-out outcome (adaptive minus uniform, same budget)",
+          "| comparison | Δ dev NLL | Δ calib NLL | Δ WT2 NLL | Δ C4 NLL | Δ HS acc_norm (pp) |", "|---|---|---|---|---|---|"]
+    for a, b in PAIRS:
+        if R.get(a) and R.get(b):
+            ma, mb = R[a]["metrics"], R[b]["metrics"]
+            hk = "hellaswag_full" if "hellaswag_full" in ma and "hellaswag_full" in mb else "hellaswag_diag"
+            L.append(f"| {a} - {b} | {ma['development']['mean_nll'] - mb['development']['mean_nll']:+.4f} | "
+                     f"{ma['calibration']['mean_nll'] - mb['calibration']['mean_nll']:+.4f} | {ma['wikitext2']['mean_nll'] - mb['wikitext2']['mean_nll']:+.4f} | "
+                     f"{ma['c4_validation']['mean_nll'] - mb['c4_validation']['mean_nll']:+.4f} | {100 * (ma[hk]['acc_norm'] - mb[hk]['acc_norm']):+.2f} ({hk[10:]}) |")
+    # theoretical (arithmetic / bytes) vs measured
+    if R.get("fp16") and "latency" in R["fp16"]["res"]:
+        L += ["", "## Theoretical reductions if sparse / low-bit kernels existed (not measured; every model above runs dense FP16)",
+              "| condition | eligible MACs kept (unstructured sparse kernel) | eligible weight bytes / FP16 | measured prefill-2048 time / FP16 |", "|---|---|---|---|"]
+        f0 = R["fp16"]["res"]["latency"]["prefill_2048"]["mean_ms"]
+        for c in ALL[1:]:
+            if not R.get(c) or "latency" not in R[c]["res"]:
+                continue
+            st = R[c]["res"]["storage"]
+            macs = st["eligible_nonzeros"] / st["eligible_weights"] if c[0] == "p" else 1.0
+            wb = (st["sparse_bitmap_eligible_bytes"] if c[0] == "p" else st["packed_eligible_bytes"]) / st["dense_fp16_eligible_bytes"]
+            L.append(f"| {c} | {macs:.3f} | {wb:.3f} | {R[c]['res']['latency']['prefill_2048']['mean_ms'] / f0:.3f} |")
     L += ["", "## Figures"] + [f"- figures/{figdir.name}/{m}" for m in made]
     L += ["", f"Qualitative HellaSwag cases: summary/qualitative.json ({len(qual)} cases; selection rule in pa4/task1/aggregate.py docstring)."]
     (out / "summary.md").write_text("\n".join(L) + "\n")
