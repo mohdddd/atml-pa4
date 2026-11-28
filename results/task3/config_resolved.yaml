@@ -1,0 +1,225 @@
+seed: 6304
+models:
+  target_key: model_target
+  draft_key: model_draft
+  dtype: float16
+  attn_implementation: sdpa
+format:
+  chat_template: default
+  eos_tokens:
+  - <|im_end|>
+  - <|endoftext|>
+sampling:
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  repetition_penalty: 1.0
+  vocabulary: full_logit_dim
+data:
+  gsm8k_train: splits/common/public_locked/gsm8k_train_locked.jsonl.gz
+  gsm8k_test: splits/common/public_locked/gsm8k_test_locked.jsonl.gz
+  short_train: data/short_form/short_train.jsonl
+  short_test: data/short_form/short_test.jsonl
+distill:
+  seeds:
+  - 6304
+  - 6305
+  methods:
+  - off_policy
+  - on_policy
+  quota:
+    math: 30000
+    short: 10000
+  caps:
+    math: 192
+    short: 32
+  tokens_per_update: 256
+  microbatch: 1
+  schedule: per_category_permutation_lowest_quota_fraction_first
+  split_responses_at_update_boundary: true
+  optimizer:
+    name: adamw
+    lr: 0.0003
+    weight_decay: 0.01
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+  lr_schedule: constant
+  grad_clip: 1.0
+  precision:
+    backbone: float16
+    adapters: float32
+    optimizer_states: float32
+    autocast: float16
+    grad_scaler: dynamic
+  lora:
+    r: 8
+    alpha: 16
+    dropout: 0.0
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    bias: none
+    init: peft_default_kaiming_A_zero_B
+    init_seed: training_seed
+  loss: forward_kl_teacher_to_student_full_vocab
+  scored_positions: every_response_token_including_eos
+  off_policy_pool: one_teacher_response_per_training_prompt_per_seed
+  pool_batch:
+    math: 50
+    short: 100
+  rollout_seed: 'seed*100000 + index (pool: prompt index 0-799; on-policy: 20000 +
+    presentation index)'
+  recovery_every_updates: 25
+banks:
+  max_new: 192
+  position_bins:
+  - - 1
+    - 16
+    - 8
+  - - 17
+    - 32
+    - 8
+  - - 33
+    - 64
+    - 16
+  - - 65
+    - 192
+    - 16
+  seed_teacher: 6304 + 10007*j
+  seed_original_draft: 6304 + 10007*j + 123
+  seed_spec: 6304 + 10007*j
+  seed_student: 6304 + 10007*j + 500 + k
+  spec_gamma: 4
+  batch_size: 30
+  names:
+  - teacher
+  - original_draft
+  - exact_spec_original_gamma4
+  - own_off_s6304
+  - own_off_s6305
+  - own_on_s6304
+  - own_on_s6305
+dist_eval:
+  drafts:
+  - original
+  - off_s6304
+  - off_s6305
+  - on_s6304
+  - on_s6305
+  short_bins:
+  - - 1
+    - 16
+  - - 17
+    - 32
+  - - 33
+    - 64
+  long_bin:
+  - 65
+  - 192
+  pit_seed: 6304
+  disagreement_examples: 3
+bench:
+  gammas:
+  - 2
+  - 4
+  reps: 2
+  max_new: 64
+  fixed64_math_prompts: 24
+  warmup_prompts: 2
+  seed: 6304 + 1000*rep + j
+  order: rotate_conditions_by_prompt_index_and_alternate_spec_target_only
+  unmerged_adapter: off_s6304
+  micro:
+    prompt_lengths:
+    - 64
+    - 256
+    - 512
+    - 1024
+    steps: 32
+    reps: 5
+    verify_tokens:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+standalone:
+  models:
+  - target
+  - original
+  - off_s6304
+  - off_s6305
+  - on_s6304
+  - on_s6305
+  caps:
+    math: 512
+    short: 32
+  reps: 2
+  seed: 7304 + 1000*rep + j
+  batch_size: 60
+stats:
+  bootstrap: 10000
+  bootstrap_seed: 6304
+dry_run:
+  quota:
+    math: 600
+    short: 200
+  train_prompts:
+    math: 40
+    short: 40
+  bank_prompts:
+  - 0
+  - 1
+  - 2
+  - 60
+  - 61
+  - 90
+  - 91
+  bench_prompts:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 60
+  - 61
+  - 90
+  - 91
+  fixed64_math_prompts: 2
+  standalone_prompts:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 60
+  - 61
+  - 90
+  - 91
+  standalone_reps: 1
+  micro:
+    prompt_lengths:
+    - 64
+    - 512
+    steps: 8
+    reps: 2
+  bootstrap: 500
+  recovery_every_updates: 2
+is_dry_run: false
+is_tiny_local: false
+subset:
+  train_prompts: null
+  bank_prompts: null
+  bench_prompts: null
+  standalone_prompts: null
+local_dirs:
+  target: null
+  draft: null
+model_repos:
+  target: Qwen/Qwen2.5-1.5B-Instruct
+  draft: Qwen/Qwen2.5-0.5B-Instruct
+model_revisions:
+  target: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  draft: 7ae557604adf67be50417f59c2c2f167def9a775
