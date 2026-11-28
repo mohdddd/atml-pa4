@@ -1,0 +1,194 @@
+[
+  {
+    "dtype": "float16",
+    "L": 256,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  },
+  {
+    "dtype": "float16",
+    "L": 1024,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  },
+  {
+    "dtype": "float16",
+    "L": 8192,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  },
+  {
+    "dtype": "float32",
+    "L": 256,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  },
+  {
+    "dtype": "float32",
+    "L": 1024,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  },
+  {
+    "dtype": "float32",
+    "L": 8192,
+    "dispatched": "efficient",
+    "forced": {
+      "sdpa_default": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_flash": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      },
+      "sdpa_efficient": {
+        "status": "ok",
+        "detected": "efficient",
+        "forward_backward": "ok"
+      },
+      "sdpa_math": {
+        "status": "ok",
+        "detected": "math",
+        "forward_backward": "ok"
+      },
+      "sdpa_cudnn": {
+        "status": "unsupported: No available kernel. Aborting execution.",
+        "detected": null,
+        "forward_backward": "not attempted (forward unsupported)"
+      }
+    }
+  }
+]
