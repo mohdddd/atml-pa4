@@ -1,0 +1,54 @@
+{
+  "compression_seconds": 9.905332155999986,
+  "compression_peak_allocated_gb": 3.7493104934692383,
+  "diagnostic_seconds": 13.645106478999992,
+  "evaluation_seconds": 1.4224111080000057,
+  "latency": {
+    "unit": "milliseconds",
+    "batch": 1,
+    "warmup": 1,
+    "reps": 2,
+    "attn_implementation": "sdpa",
+    "dtype": "float16",
+    "execution": "dense FP16 (no sparse / low-bit kernels)",
+    "prefill_512": {
+      "mean_ms": 104.02198050002198,
+      "std_ms": 7.733317860154744,
+      "median_ms": 104.02198050002198,
+      "min_ms": 98.55369900003552,
+      "reps": 2,
+      "peak_allocated_gb": 3.0337252616882324
+    },
+    "prefill_2048": {
+      "mean_ms": 479.8229324999852,
+      "std_ms": 1.6782479415748133,
+      "median_ms": 479.8229324999852,
+      "min_ms": 478.6362319999853,
+      "reps": 2,
+      "peak_allocated_gb": 3.4730677604675293
+    },
+    "decode_64": {
+      "mean_ms": 2317.7121055000216,
+      "std_ms": 0.4723041963462462,
+      "median_ms": 2317.7121055000216,
+      "min_ms": 2317.378136000002,
+      "reps": 2,
+      "ms_per_token": 36.21425164843784,
+      "peak_allocated_gb": 3.0555477142333984
+    },
+    "weights_allocated_gb": 2.8871188163757324
+  },
+  "storage": {
+    "eligible_weights": 1310195712,
+    "eligible_nonzeros": 327548928,
+    "achieved_sparsity": 0.75,
+    "uncompressed_param_bytes": 467037184,
+    "dense_fp16_eligible_bytes": 2620391424,
+    "dense_fp16_total_bytes": 3087428608,
+    "sparse_bitmap_eligible_bytes": 818872320,
+    "sparse_bitmap_total_bytes": 1285909504,
+    "nominal_bits_per_eligible_weight": 16.0,
+    "reported_storage_bytes": 1285909504
+  },
+  "total_seconds": 36.395456841
+}
