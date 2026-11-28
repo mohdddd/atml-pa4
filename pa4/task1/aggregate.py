@@ -287,12 +287,15 @@ def figures(R, root, figdir):
         for ax, bname in zip(axs[2:], ["q3_int4", "q3_int3"]):
             if bname not in qsel:
                 continue
+            from matplotlib.colors import BoundaryNorm, ListedColormap
             M = np.zeros((L, 7))
             for u, b in qsel[bname]["bits"].items():
                 l, p = u.split(".")
-                M[int(l), PROJS.index(p)] = b
-            im = ax.imshow(M.T, aspect="auto", cmap="magma", vmin=2, vmax=8)
-            fig.colorbar(im, ax=ax, ticks=[2, 3, 4, 8])
+                M[int(l), PROJS.index(p)] = [2, 3, 4, 8].index(b)
+            cm = ListedColormap(["#2b0b3f", "#3b8bc2", "#7ccf6b", "#f7e04b"])
+            im = ax.imshow(M.T, aspect="auto", cmap=cm, norm=BoundaryNorm([-0.5, 0.5, 1.5, 2.5, 3.5], 4))
+            cb = fig.colorbar(im, ax=ax, ticks=[0, 1, 2, 3])
+            cb.ax.set_yticklabels(["2 bit", "3 bit", "4 bit", "8 bit"])
             ax.set_title(f"{bname} bits ({qsel[bname]['measure']}; {qsel[bname]['used_eligible_bytes'] / 1e6:.1f}"
                          f" / {qsel[bname]['budget_eligible_bytes'] / 1e6:.1f} MB)", fontsize=9)
         for ax in axs:
@@ -307,17 +310,25 @@ def figures(R, root, figdir):
         for ax, (xk, yk, xl, yl) in zip(axs, [("calibration", "wikitext2", "calibration NLL (128 C4-train seqs)", "WikiText-2 NLL"),
                                               ("development", "c4_validation", "development NLL (32 C4-train seqs)", "C4 validation NLL"),
                                               ("development", "hellaswag_diag", "development NLL", "HellaSwag acc_norm (512, %)")]):
+            MK = {"fp16": "*", "p1": "o", "p2": "o", "p3": "o", "p2_24": "s", "q1": "D", "q2": "D", "q3": "D"}
+            seen = set()
             for c in cs:
                 x = R[c]["metrics"][xk]["mean_nll"]
                 y = R[c]["metrics"][yk]["mean_nll"] if "nll" in yl.lower() else 100 * R[c]["metrics"][yk]["acc_norm"]
-                ax.plot(x, y, "o", color=COLOR.get(method(c), "k"))
-                ax.annotate(c, (x, y), fontsize=6, xytext=(2, 2), textcoords="offset points")
-            ax.set_xlabel(xl); ax.set_ylabel(yl); ax.grid(alpha=0.3)
+                mth = method(c)
+                ax.plot(x, y, MK[mth], color=COLOR.get(mth, "k"), ms=6, alpha=0.85,
+                        label=None if mth in seen else LABEL[mth])
+                seen.add(mth)
+            ax.set_xscale("log")
+            if "nll" in yl.lower():
+                ax.set_yscale("log")
+            ax.set_xlabel(xl + " (log)"); ax.set_ylabel(yl); ax.grid(alpha=0.3, which="both")
+        axs[0].legend(fontsize=7)
         fig.tight_layout(); fig.savefig(figdir / "calibration_vs_heldout.png", dpi=150); plt.close(fig)
         made.append("calibration_vs_heldout.png")
 
     # 6) per-projection isolated output errors (mean over blocks)
-    fig, axs = plt.subplots(1, 2, figsize=(13, 4))
+    fig, axs = plt.subplots(1, 2, figsize=(13, 4.6))
     groups = [(axs[0], [("p1_s25", "P1 25%"), ("p2_s25", "P2 25%"), ("p1_s50", "P1 50%"), ("p2_s50", "P2 50%"), ("p1_s75", "P1 75%"), ("p2_s75", "P2 75%")]),
               (axs[1], [("q1_b8", "Q1 INT8"), ("q2_b8", "Q2 INT8"), ("q1_b4", "Q1 INT4"), ("q2_b4", "Q2 INT4"), ("q1_b3", "Q1 INT3"), ("q2_b3", "Q2 INT3")])]
     for ax, conds in groups:
@@ -327,7 +338,8 @@ def figures(R, root, figdir):
             e = [np.mean([r["rel_out_err"] for r in R[c]["diag"]["proj"] if r["proj"] == p]) for p in PROJS]
             ax.bar(np.arange(7) + (j - len(conds) / 2 + 0.5) * w, e, width=w, label=l, alpha=0.6 if c[1] == "1" else 1.0)
         ax.set_xticks(range(7)); ax.set_xticklabels(PROJS, fontsize=8); ax.set_yscale("log")
-        ax.set_ylabel("mean rel. output error on calibration inputs"); ax.legend(fontsize=7, ncol=3); ax.grid(alpha=0.3, axis="y")
+        ax.set_ylabel("mean rel. output error on calibration inputs"); ax.grid(alpha=0.3, axis="y")
+        ax.legend(fontsize=7, ncol=6, loc="upper center", bbox_to_anchor=(0.5, -0.1))
     axs[0].set_title("pruning: isolated per-projection error", fontsize=10); axs[1].set_title("quantization: isolated per-projection error", fontsize=10)
     fig.tight_layout(); fig.savefig(figdir / "per_projection_errors.png", dpi=150); plt.close(fig)
     made.append("per_projection_errors.png")

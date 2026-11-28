@@ -97,6 +97,41 @@ Scored tokens: WikiText-2 N=50000 (437 windows), C4 validation N=50000 (177 wind
 | q3_int4 | 0.372 | 1.076 | 0.910 | 1.002 |
 | q3_int3 | 0.318 | 1.058 | 0.909 | 1.002 |
 
+## Matched-budget checks
+- sparsity 0.5: zeroed eligible weights P1 655097856, P2 655097856, P3 655097856 (target 655097856); P3 block sparsities in [0.3863, 0.5463] (bounds 0.10-0.85); excluded parameters never pruned.
+- sparsity 0.75: zeroed eligible weights P1 982646784, P2 982646784, P3 982646784 (target 982646784); P3 block sparsities in [0.5680, 0.8080] (bounds 0.10-0.85); excluded parameters never pruned.
+- q3_int4: total packed 1,147,576,192 B (eligible 680,539,008 incl. metadata 25,588,608) <= q2_b4 1,147,724,800 B: True; bit histogram (weights) {'2': 0, '3': 318898176, '4': 911867904, '8': 79429632}.
+- q3_int3: total packed 982,522,240 B (eligible 515,485,056 incl. metadata 24,309,120) <= q2_b3 982,670,848 B: True; bit histogram (weights) {'2': 222560256, '3': 977928192, '4': 81788928, '8': 27918336}.
+
+## Development-set criterion vs held-out outcome (adaptive minus uniform, same budget)
+| comparison | Δ dev NLL | Δ calib NLL | Δ WT2 NLL | Δ C4 NLL | Δ HS acc_norm (pp) |
+|---|---|---|---|---|---|
+| p3_s50 - p2_s50 | -0.0238 | -0.0128 | -0.0442 | -0.0291 | -0.10 (full) |
+| p3_s75 - p2_s75 | -1.9823 | -2.0431 | -2.4168 | -2.0458 | +5.86 (diag) |
+| q3_int4 - q2_b4 | +0.0077 | +0.0084 | -0.0048 | +0.0040 | -1.60 (full) |
+| q3_int3 - q2_b3 | +0.0513 | +0.0655 | +0.0598 | +0.0579 | -3.15 (full) |
+
+## Theoretical reductions if sparse / low-bit kernels existed (not measured; every model above runs dense FP16)
+| condition | eligible MACs kept (unstructured sparse kernel) | eligible weight bytes / FP16 | measured prefill-2048 time / FP16 |
+|---|---|---|---|
+| p1_s25 | 0.750 | 0.812 | 0.967 |
+| p1_s50 | 0.500 | 0.562 | 0.957 |
+| p1_s75 | 0.250 | 0.312 | 0.928 |
+| p2_s25 | 0.750 | 0.812 | 0.975 |
+| p2_s50 | 0.500 | 0.562 | 0.950 |
+| p2_s75 | 0.250 | 0.312 | 0.922 |
+| p2_24 | 0.500 | 0.562 | 0.951 |
+| p3_s50 | 0.500 | 0.562 | 0.956 |
+| p3_s75 | 0.250 | 0.312 | 0.922 |
+| q1_b8 | 1.000 | 0.512 | 1.070 |
+| q1_b4 | 1.000 | 0.260 | 1.031 |
+| q1_b3 | 1.000 | 0.197 | 1.025 |
+| q2_b8 | 1.000 | 0.512 | 1.058 |
+| q2_b4 | 1.000 | 0.260 | 1.037 |
+| q2_b3 | 1.000 | 0.197 | 1.023 |
+| q3_int4 | 1.000 | 0.260 | 1.076 |
+| q3_int3 | 1.000 | 0.197 | 1.058 |
+
 ## Figures
 - figures/task1/pruning_quality_vs_sparsity.png
 - figures/task1/quant_quality_vs_bytes.png
