@@ -1,0 +1,60 @@
+{
+  "run": "off_s6305",
+  "method": "off_policy",
+  "seed": 6305,
+  "status": "done",
+  "updates": 4,
+  "skipped_updates": 1,
+  "scored_tokens": {
+    "math": 600,
+    "short": 200
+  },
+  "presentations": 18,
+  "quota_truncated_presentations": 2,
+  "split_presentations": 2,
+  "response_lengths": {
+    "math": {
+      "mean": 192.0,
+      "eos_fraction": 0.0,
+      "n": 4
+    },
+    "short": {
+      "mean": 14.642857142857142,
+      "eos_fraction": 0.7142857142857143,
+      "n": 14
+    }
+  },
+  "seconds": {
+    "teacher_generation": 12.341986179351805,
+    "student_rollout": 0.0,
+    "teacher_scoring": 0.8262184160004153,
+    "student_forward_backward": 2.8833326099997976,
+    "optimizer_step": 0.023783338000157528,
+    "recovery_checkpoint": 5.429255329999933,
+    "total_accounted": 21.50457587335211
+  },
+  "train_loop_wall_s_this_session": 9.202686071395874,
+  "student_load_s": 1.204216480255127,
+  "peak_alloc_gb": 5.006165504455566,
+  "peak_reserved_gb": 5.240234375,
+  "adapter_params": 1081344,
+  "student_params": {
+    "total_unique": 495114112,
+    "trainable": 1081344,
+    "tied_embeddings": true
+  },
+  "pool": {
+    "n_responses": 80,
+    "teacher_generation_seconds_total": 12.341986179351805,
+    "pool_file": "pool_s6305.jsonl",
+    "pool_tokens": {
+      "math": 7222,
+      "short": 574
+    },
+    "pool_eos_fraction": {
+      "math": 0.2,
+      "short": 0.775
+    }
+  },
+  "final_scale": 32768.0
+}
