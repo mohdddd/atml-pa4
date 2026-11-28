@@ -1,0 +1,48 @@
+{
+  "run": "on_s6305",
+  "method": "on_policy",
+  "seed": 6305,
+  "status": "done",
+  "updates": 4,
+  "skipped_updates": 0,
+  "scored_tokens": {
+    "math": 600,
+    "short": 200
+  },
+  "presentations": 18,
+  "quota_truncated_presentations": 2,
+  "split_presentations": 3,
+  "response_lengths": {
+    "math": {
+      "mean": 172.0,
+      "eos_fraction": 0.25,
+      "n": 4
+    },
+    "short": {
+      "mean": 15.0,
+      "eos_fraction": 0.7857142857142857,
+      "n": 14
+    }
+  },
+  "seconds": {
+    "teacher_generation": 0.0,
+    "student_rollout": 43.47687352400021,
+    "teacher_scoring": 0.8935828359998368,
+    "student_forward_backward": 3.1034934029997885,
+    "optimizer_step": 0.029727020999985143,
+    "recovery_checkpoint": 4.955017994999935,
+    "total_accounted": 52.45869477899976
+  },
+  "train_loop_wall_s_this_session": 52.50316667556763,
+  "student_load_s": 1.0280036926269531,
+  "peak_alloc_gb": 5.014979362487793,
+  "peak_reserved_gb": 5.14453125,
+  "adapter_params": 1081344,
+  "student_params": {
+    "total_unique": 495114112,
+    "trainable": 1081344,
+    "tied_embeddings": true
+  },
+  "pool": {},
+  "final_scale": 65536.0
+}
