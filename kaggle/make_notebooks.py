@@ -142,6 +142,46 @@ If the session stops early, run this notebook again: finished conditions are ski
     ("code", TASK1_STATUS.format(res="task1")),
 ]
 
+# ------------------------------------------------------------------ Task 2
+T2_RUN = """import os, time
+DRY_RUN = {dry}
+os.environ["PA4_DRY_RUN"] = "1" if DRY_RUN else "0"
+# stop starting new work before Kaggle's 12 h limit (counted from session start)
+os.environ["PA4_DEADLINE"] = str(float(os.environ["PA4_SESSION_START"]) + {hours} * 3600)
+print("deadline in %.2f h" % ((float(os.environ["PA4_DEADLINE"]) - time.time()) / 3600))
+!python -m pa4.task2.{mod} run 2>&1 | tee -a /kaggle/working/task2{part}_pipeline.log"""
+
+T2_STATUS = """# What finished (also pushed to GitHub under results/{res}/), timings, estimate, logs
+!ls results/{res}/_status/
+!python -m pa4.task2.estimate {part} {res}
+!head -c 5000 results/{res}/summary/summary_{part}.md 2>/dev/null || true
+!tail -n 25 /kaggle/working/task2_logs/{logs}*.log"""
+
+NOTEBOOKS["20_task2ab_check.ipynb"] = [
+    ("markdown", """# PA4 · Task 2 · Parts A + B · quick check (~15-20 min, interactive)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`. Plain **Run All**, then stop the session.
+Runs the MQAR data checks (supplied generator self-check + validator), then the whole A+B pipeline in miniature
+(`PA4_DRY_RUN=1`): Part A at L = 256 / 1024 / 8192 with 2 timed repetitions, the Part B forward sweep and
+runtime table (GPU 0), and 6 MQAR runs of 1,000 updates (both GPUs). Measures speed and memory for the full-run
+estimate. Results go to `results/task2_dryrun/` (never used in the report)."""),
+    ("code", BOOTSTRAP),
+    ("code", T2_RUN.format(dry=True, hours=1.0, mod="pipeline_ab", part="ab")),
+    ("code", T2_STATUS.format(res="task2_dryrun", part="ab", logs="ab_")),
+]
+NOTEBOOKS["21_task2ab_full.ipynb"] = [
+    ("markdown", """# PA4 · Task 2 · Parts A + B · full run (unattended)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`.
+Start with **Save Version → Save & Run All (Commit)** and close the tab.
+GPU 0 first runs Part A (all lengths, both dtypes, 10 timed repetitions), the Part B forward-only sweep and the
+runtime table alone and in sequence; then both GPUs train the 42 MQAR runs (14 configurations x 3 seeds) from one
+shared queue. Every finished job is pushed to GitHub with a done marker in `results/task2/_status/`; the summary
+and figures and `ab_all.done` are pushed at the end. If the session stops early, run this notebook again:
+finished jobs are skipped."""),
+    ("code", BOOTSTRAP),
+    ("code", T2_RUN.format(dry=False, hours=11.4, mod="pipeline_ab", part="ab")),
+    ("code", T2_STATUS.format(res="task2", part="ab", logs="ab_")),
+]
+
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name, cells in NOTEBOOKS.items():

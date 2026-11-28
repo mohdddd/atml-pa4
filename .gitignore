@@ -43,6 +43,8 @@ atml-pa4-datasets/
 !results/**/*.jsonl.gz
 !results/**/*.csv
 !results/**/*.parquet
+# Task 2 MQAR final checkpoints (~1.8 MB each, FP32) are small enough to keep with the results
+!results/task2/b/**/final.safetensors
 !splits/**/*.jsonl.gz
 !splits/**/*.json
 
@@ -55,3 +57,4 @@ atml-pa4-datasets/
 _scratch/
 _work/
 _input/
+results/task2_tinylocal/
