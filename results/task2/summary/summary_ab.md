@@ -361,9 +361,9 @@ Extra persistent state: none (same dense model; KV cache of all T positions). At
 
 | seed | near b3_curriculum_K16_mixed | far b3_curriculum_K16_mixed | mixed b3_curriculum_K16_mixed | near dense_K16_mixed | far dense_K16_mixed | mixed dense_K16_mixed | mixed diff |
 |---|---|---|---|---|---|---|---|
-| 6304.000 | 1.000 | 1.000 | 1.000 | 0.060 | 0.063 | 0.063 | 0.937 |
-| 6305.000 | 1.000 | 1.000 | 1.000 | 0.063 | 0.062 | 0.061 | 0.939 |
-| 6306.000 | 1.000 | 1.000 | 1.000 | 0.064 | 0.064 | 0.066 | 0.934 |
+| 6304 | 1.000 | 1.000 | 1.000 | 0.060 | 0.063 | 0.063 | 0.937 |
+| 6305 | 1.000 | 1.000 | 1.000 | 0.063 | 0.062 | 0.061 | 0.939 |
+| 6306 | 1.000 | 1.000 | 1.000 | 0.064 | 0.064 | 0.066 | 0.934 |
 
 ### Retained earlier intervention design: b3_delta_K16_mixed vs linear_K16_mixed (K = 16, final-test sets, final update)
 
@@ -379,9 +379,9 @@ Status: Run in the A+B full run before the curriculum was chosen. Its comparator
 
 | seed | near b3_delta_K16_mixed | far b3_delta_K16_mixed | mixed b3_delta_K16_mixed | near linear_K16_mixed | far linear_K16_mixed | mixed linear_K16_mixed | mixed diff |
 |---|---|---|---|---|---|---|---|
-| 6304.000 | 0.061 | 0.063 | 0.061 | 0.063 | 0.062 | 0.060 | 0.001 |
-| 6305.000 | 0.063 | 0.060 | 0.061 | 0.063 | 0.064 | 0.061 | -0.000 |
-| 6306.000 | 0.062 | 0.062 | 0.061 | 0.061 | 0.060 | 0.061 | -0.000 |
+| 6304 | 0.061 | 0.063 | 0.061 | 0.063 | 0.062 | 0.060 | 0.001 |
+| 6305 | 0.063 | 0.060 | 0.061 | 0.063 | 0.064 | 0.061 | -0.000 |
+| 6306 | 0.062 | 0.062 | 0.061 | 0.061 | 0.060 | 0.061 | -0.000 |
 
 ### Theoretical vs measured cost (T = 256, B = 32 for measured; training uses dense boolean masks for the window / dilated patterns, so their measured cost is NOT that of a sparse kernel)
 

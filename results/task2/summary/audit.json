@@ -1,0 +1,226 @@
+{
+ "n_checks": 44,
+ "n_pass": 44,
+ "checks": [
+  {
+   "check": "A: bench covers 6 lengths x 2 dtypes x 8 methods",
+   "pass": true,
+   "detail": "96"
+  },
+  {
+   "check": "A: 10 timed reps (+3 warm-up) for every supported forward",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "A: forward and forward+backward timed separately",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "A: peak allocated + reserved recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "A: unsupported / OOM conditions logged explicitly",
+   "pass": true,
+   "detail": "['not attempted (forward unsupported)', 'ok', 'oom', 'unsupported: No available kernel. Aborting execution.']"
+  },
+  {
+   "check": "A: SDPA backend recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "A: output+gradient errors vs FP32 dense at every length/dtype (grads where feasible)",
+   "pass": true,
+   "detail": "[(256, 'fwdbwd'), (512, 'fwdbwd'), (1024, 'fwdbwd'), (2048, 'fwdbwd'), (4096, 'fwdbwd'), (8192, 'fwd')]"
+  },
+  {
+   "check": "A2: tiled verified across tile sizes and dtypes",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "check": "A1: causality (future perturbation leaves past rows unchanged)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "A1: all-masked rows and extreme scores examined",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: supplied generator invariant checks passed before training",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: far distances not a fixed offset (incl. non-multiples of 4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: near distances < 64",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: all 15 configurations x 3 seeds complete (9 test cells x 1,024, dev curves at 500..4500, final checkpoint, per-query file)",
+   "pass": true,
+   "detail": "15 configs"
+  },
+  {
+   "check": "B: source position, query position, answer and distance saved per query",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: B3 params within 5% of baseline",
+   "pass": true,
+   "detail": "curriculum +0.00 %, delta +0.24 %"
+  },
+  {
+   "check": "B: B3 prediction / extra state / attended / dev-selection recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: theoretical pair counts and state bytes at T=256",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: forward-only sweep at T in {256, 1024, 4096, 8192}, dense-mask choices labelled",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "B: runtime per mechanism on one GPU",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure b_learning_curves.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure b_accuracy_by_load.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure b_distance_load_heatmap.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure b_forward_sweep.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure a_error_vs_length.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure a_latency_vs_length.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure a_memory_vs_length.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure c_accuracy_breakdowns.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure c_encode_decode_bench.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figure c_selection_masks.png",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: all 180 supplied prompts evaluated once",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: every compressed policy within the case-specific INT4 budget",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: INT4 channel-K/token-V bytes equal the manual's formula (= budget)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: realised fraction of FP16 bytes per prompt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: accuracy, reference-answer NLL, post-prefill KL, times, peak memory per policy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: evidence retention for eviction + hybrid",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: K and V reconstruction errors for quantized layouts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: actual encoded lengths kept",
+   "pass": true,
+   "detail": "2605-5243"
+  },
+  {
+   "check": "C1: split vs full logits, 100% retention == generate, finite, rotary positions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C1: keep-all identical to FP16 on all prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C5: encode/decode benchmark at B 1/8 x L 2048/4096, >= 10 reps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C5: paired bootstrap >= 2,000 resamples",
+   "pass": true,
+   "detail": "10000"
+  },
+  {
+   "check": "C: aligned generations with evidence spans and selection masks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "C: model revision / dtype / attention backend recorded",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

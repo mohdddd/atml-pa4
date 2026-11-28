@@ -7,7 +7,7 @@ efficient attention and KV-cache memory (Task 2), draft-model distillation for s
 |---|---|---|
 | Data: fixed public selections (`scripts/fetch_data.py`) | done | `splits/common/` |
 | 1 — Pruning and quantization of Qwen2.5-1.5B | done (full run, all 22 conditions) | `results/task1/`, `figures/task1/`, `docs/task1_notes.md` |
-| 2 — Attention and context memory | full runs in progress | `results/task2/`, `figures/task2/`, `docs/task2_notes.md` |
+| 2 — Attention and context memory | done (A: 96 benchmark conditions; B: 45 MQAR runs; C: 180 prompts × 6 cache policies; audit 44/44) | `results/task2/`, `figures/task2/`, `docs/task2_notes.md` |
 | 3 — Draft distillation and speculative decoding | not started | |
 
 ## Layout
@@ -110,6 +110,7 @@ worker 0 runs Part A, the Part B forward sweep and runtime table alone on its GP
 training runs) and `kaggle/23_task2c_full.ipynb` = `python -m pa4.task2.pipeline_c run` (C1 checks + odd prompts on
 GPU 1, even prompts + C5 benchmark on GPU 0). Tables and figures: `python -m pa4.task2.aggregate a b c` (CPU, reads
 only saved files). Unit tests: `python -m pytest tests/test_task2_core.py -q` (~5 s, CPU; tiny random models).
+Audit against the manual from the result files: `python scripts/task2_audit.py` (→ `results/task2/summary/audit.json`).
 Local CPU dry run: `PA4_T2_TINY=1 PA4_NO_PUSH=1 python -m pa4.task2.pipeline_ab run`, and for Part C
 `python scripts/make_tiny_local_t2.py /tmp/t && PA4_T2_TINY=1 PA4_T2_MODEL_DIR=/tmp/t PA4_NO_PUSH=1 python -m pa4.task2.pipeline_c run`.
 
@@ -145,9 +146,11 @@ Local CPU dry run: `PA4_T2_TINY=1 PA4_NO_PUSH=1 python -m pa4.task2.pipeline_ab 
   only in a CPU pilot (no dev/test data); training uses explicit dense boolean masks for window / dilated heads
   (correctness implementation), structured O(T·64) versions are timed in the sweep; a test-time-only top-64
   content-selected diagnostic on the dense models (not a required condition).
-- B3: delta-rule (selective) updates of the linear-attention state at K=16 mixed vs ELU+1 linear attention; state
-  elements matched exactly (33×32 per head with a constant-1 key feature replacing the 32-element normaliser);
-  +0.24% parameters; single pre-specified configuration, prediction recorded in the config before the run.
+- B3 (reported): a near→mixed training curriculum for dense attention at K=16 (batches all-near until update 2,000,
+  linear to all-mixed by 3,500, pure mixed afterwards), 0 extra parameters; chosen after the A+B results from the
+  training / dev curves (dense K=16 mixed stuck at the 1/K plateau while near-only training learns), prediction fixed
+  in the config before its run (Part C notebooks, GPU 1). The first pre-registered design (delta-rule selective state
+  updates vs ELU+1, state matched exactly at 4,224 elements, +0.24 % parameters) is retained as an unsuccessful design.
 - C: prefill context → question-aware scoring with the reference's suffix queries (forward pre-hooks, FP32 masked
   attention on the cached rotary keys; SDPA kept for generation) → compress → suffix + decode on the compressed cache
   (logical rotary positions, physical cache positions); selection per (layer, KV head), equal count, GQA group sum, no
@@ -155,7 +158,9 @@ Local CPU dry run: `PA4_T2_TINY=1 PA4_NO_PUSH=1 python -m pa4.task2.pipeline_ab 
   INT4 layouts quantize every complete 64-token block of new FP16 tokens before the next step; hybrid keeps new tokens
   FP16; no development prompts (the manual fixes all retention parameters).
 
-**Known gaps / caveats:** see `docs/task2_notes.md`.
+**Known gaps / caveats:** see `docs/task2_notes.md` §5 (Python tiled reference, gradient reference only up to
+L = 4096, B3 changed after the A+B results, training plateaus within the fixed budget, dense-mask training cost,
+encoded prompt lengths above the nominal targets, packed storage vs allocated memory).
 
 ## Attribution of reused external code and methods
 | What | Source | Used in |

@@ -1,4 +1,4 @@
-id,L ctx,split vs full max|dlogit|,split vs full argmax agree,keep-all == model.generate,keep-all post-prefill max|d|,all finite,evicted vs masked-full max|d|,evicted argmax agree,physical len,wrong (physical) positions max|d|
+id,L ctx,split vs full max abs dlogit,split vs full argmax agree,keep-all == model.generate,keep-all post-prefill max abs d,all finite,evicted vs masked-full max abs d,evicted argmax agree,physical len,wrong (physical) positions max abs d
 KV-2048-start-0-00,2633,0.08203125,1.0,True,0.0078125,True,0.095703125,1.0,960,14.873046875
 KV-2048-start-2-00,2639,0.09375,1.0,True,0.0078125,True,0.19140625,1.0,962,18.10546875
 KV-2048-start-8-00,2607,0.078125,1.0,True,0.00390625,True,0.0986328125,1.0,951,12.150390625

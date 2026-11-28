@@ -10,7 +10,7 @@ Every number below is read from files under `results/task2/c/`; regenerate with 
 
 Split = context prefill then suffix on the cache; keep-all = 100 % retention through the cache-editing path (gather + logical rotary positions + physical cache positions) followed by greedy decoding, compared token by token with `model.generate` (greedy, repetition_penalty 1.0); evicted vs masked-full = keep 8 sink + 64 recent + every 3rd position, compared with one full forward whose 4D mask hides the same keys from the suffix; the last column uses physical instead of original rotary positions (must differ).
 
-| id | L ctx | split vs full max|dlogit| | split vs full argmax agree | keep-all == model.generate | keep-all post-prefill max|d| | all finite | evicted vs masked-full max|d| | evicted argmax agree | physical len | wrong (physical) positions max|d| |
+| id | L ctx | split vs full max abs dlogit | split vs full argmax agree | keep-all == model.generate | keep-all post-prefill max abs d | all finite | evicted vs masked-full max abs d | evicted argmax agree | physical len | wrong (physical) positions max abs d |
 |---|---|---|---|---|---|---|---|---|---|---|
 | KV-2048-start-0-00 | 2633 | 0.08203 | 1 | True | 0.007812 | True | 0.0957 | 1 | 960 | 14.87 |
 | KV-2048-start-2-00 | 2639 | 0.09375 | 1 | True | 0.007812 | True | 0.1914 | 1 | 962 | 18.11 |
@@ -46,9 +46,9 @@ Keep-all policy on all 180 prompts: generations identical to FP16 on 180/180, ma
 
 ### C2-C5 matched INT4-budget table (budget = actual serialized bytes of uniform INT4 channel-K / token-V of each prompt's pre-question context cache; all 180 prompts)
 
-Accuracy = exact match of the extracted 5-digit code (greedy, <= 12 new tokens); acc | FP16 correct conditions on the unchanged model being right (unconditional accuracy keeps every prompt). NLLs are teacher-forced sums over the 5 code tokens; KL(P_FP16 || P_policy) over the full vocabulary, post-prefill = at the first answer position, teacher-forced = mean over the 5 gold-code positions. Evidence retained = fraction of gold-evidence tokens kept in FP16, averaged over layers x KV heads (evaluation only; never given to a policy).
+Accuracy = exact match of the extracted 5-digit code (greedy, <= 12 new tokens); acc given FP16 correct conditions on the unchanged model being right (unconditional accuracy keeps every prompt). NLLs are teacher-forced sums over the 5 code tokens; KL(P_FP16 || P_policy) over the full vocabulary, post-prefill = at the first answer position, teacher-forced = mean over the 5 gold-code positions. Evidence retained = fraction of gold-evidence tokens kept in FP16, averaged over layers x KV heads (evaluation only; never given to a policy).
 
-| policy | accuracy | acc | FP16 correct | gold-code NLL (sum, nats) | FP16-answer NLL | post-prefill KL | teacher-forced KL | evidence retained (FP16) | context bytes / FP16 (mean) | min | max | <= budget (all) | FP16 positions (mean) |
+| policy | accuracy | acc given FP16 correct | gold-code NLL (sum, nats) | FP16-answer NLL | post-prefill KL | teacher-forced KL | evidence retained (FP16) | context bytes / FP16 (mean) | min | max | <= budget (all) | FP16 positions (mean) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | FP16 reference | 1 | 1 | 0.00496 | 0.00496 | 0 | 0 |  | 1 | 1 | 1 | - |  |
 | sink+recent FP16 eviction | 0.3333 | 0.3333 | 9.163 | 9.163 | 2.098 | 1.83 | 0.3333 | 0.2869 | 0.2812 | 0.2977 | True | 1124 |
@@ -64,19 +64,19 @@ Accuracy = exact match of the extracted 5-digit code (greedy, <= 12 new tokens);
 |---|---|---|---|---|---|
 | sink+recent FP16 eviction - FP16 reference | accuracy (pp) | -66.667 | -73.333 | -60.000 | 180 |
 | sink+recent FP16 eviction - FP16 reference | gold NLL (nats) | 9.158 | 8.192 | 10.137 | 180 |
-| sink+recent FP16 eviction - FP16 | FP16 correct | accuracy (pp) | -66.667 | -73.333 | -60.000 | 180 |
+| sink+recent FP16 eviction - FP16, given FP16 correct | accuracy (pp) | -66.667 | -73.333 | -60.000 | 180 |
 | question-aware FP16 eviction - FP16 reference | accuracy (pp) | -1.667 | -3.889 | 0.000 | 180 |
 | question-aware FP16 eviction - FP16 reference | gold NLL (nats) | 0.033 | -0.000 | 0.079 | 180 |
-| question-aware FP16 eviction - FP16 | FP16 correct | accuracy (pp) | -1.667 | -3.889 | 0.000 | 180 |
+| question-aware FP16 eviction - FP16, given FP16 correct | accuracy (pp) | -1.667 | -3.889 | 0.000 | 180 |
 | INT4 token-wise K+V - FP16 reference | accuracy (pp) | -100.000 | -100.000 | -100.000 | 180 |
 | INT4 token-wise K+V - FP16 reference | gold NLL (nats) | 22.051 | 21.413 | 22.718 | 180 |
-| INT4 token-wise K+V - FP16 | FP16 correct | accuracy (pp) | -100.000 | -100.000 | -100.000 | 180 |
+| INT4 token-wise K+V - FP16, given FP16 correct | accuracy (pp) | -100.000 | -100.000 | -100.000 | 180 |
 | INT4 channel-K / token-V - FP16 reference | accuracy (pp) | 0.000 | 0.000 | 0.000 | 180 |
 | INT4 channel-K / token-V - FP16 reference | gold NLL (nats) | 0.003 | 0.002 | 0.005 | 180 |
-| INT4 channel-K / token-V - FP16 | FP16 correct | accuracy (pp) | 0.000 | 0.000 | 0.000 | 180 |
+| INT4 channel-K / token-V - FP16, given FP16 correct | accuracy (pp) | 0.000 | 0.000 | 0.000 | 180 |
 | hybrid FP16 + INT2 - FP16 reference | accuracy (pp) | -0.556 | -1.667 | 0.000 | 180 |
 | hybrid FP16 + INT2 - FP16 reference | gold NLL (nats) | 0.015 | 0.002 | 0.039 | 180 |
-| hybrid FP16 + INT2 - FP16 | FP16 correct | accuracy (pp) | -0.556 | -1.667 | 0.000 | 180 |
+| hybrid FP16 + INT2 - FP16, given FP16 correct | accuracy (pp) | -0.556 | -1.667 | 0.000 | 180 |
 | question-aware FP16 eviction - sink+recent FP16 eviction | accuracy (pp) | 65.000 | 57.778 | 71.667 | 180 |
 | question-aware FP16 eviction - sink+recent FP16 eviction | gold NLL (nats) | -9.125 | -10.101 | -8.161 | 180 |
 | INT4 channel-K / token-V - INT4 token-wise K+V | accuracy (pp) | 100.000 | 100.000 | 100.000 | 180 |
@@ -155,42 +155,42 @@ Pack = quantize + bit-pack the whole cache (28 layers); unpack = dequantize all 
 | KV-2048-end-2-00 | 99331 | FP16 reference | 99331 | 99331 | True |
 | KV-2048-end-2-00 | 99331 | sink+recent FP16 eviction | 99331 | 99331 | True |
 | KV-2048-end-2-00 | 99331 | question-aware FP16 eviction | 99331 | 99331 | True |
-| KV-2048-end-2-00 | 99331 | INT4 token-wise K+V | 8845 warehouse river river river airport | None | False |
+| KV-2048-end-2-00 | 99331 | INT4 token-wise K+V | 8845 warehouse river river river airport |  | False |
 | KV-2048-end-2-00 | 99331 | INT4 channel-K / token-V | 99331 | 99331 | True |
 | KV-2048-end-2-00 | 99331 | hybrid FP16 + INT2 | 99331 | 99331 | True |
 | KV-2048-end-2-00 | 99331 | 100% kept (edit path) | 99331 | 99331 | True |
 | KV-2048-middle-2-00 | 49115 | FP16 reference | 49115 | 49115 | True |
 | KV-2048-middle-2-00 | 49115 | sink+recent FP16 eviction | 12345 | 12345 | False |
 | KV-2048-middle-2-00 | 49115 | question-aware FP16 eviction | 49115 | 49115 | True |
-| KV-2048-middle-2-00 | 49115 | INT4 token-wise K+V |  river river     river  river  river  | None | False |
+| KV-2048-middle-2-00 | 49115 | INT4 token-wise K+V |  river river     river  river  river  |  | False |
 | KV-2048-middle-2-00 | 49115 | INT4 channel-K / token-V | 49115 | 49115 | True |
 | KV-2048-middle-2-00 | 49115 | hybrid FP16 + INT2 | 49115 | 49115 | True |
 | KV-2048-middle-2-00 | 49115 | 100% kept (edit path) | 49115 | 49115 | True |
 | KV-2048-start-2-00 | 68251 | FP16 reference | 68251 | 68251 | True |
 | KV-2048-start-2-00 | 68251 | sink+recent FP16 eviction | 12345 | 12345 | False |
 | KV-2048-start-2-00 | 68251 | question-aware FP16 eviction | 68251 | 68251 | True |
-| KV-2048-start-2-00 | 68251 | INT4 token-wise K+V |   warehouse  river river river  warehous | None | False |
+| KV-2048-start-2-00 | 68251 | INT4 token-wise K+V |   warehouse  river river river  warehous |  | False |
 | KV-2048-start-2-00 | 68251 | INT4 channel-K / token-V | 68251 | 68251 | True |
 | KV-2048-start-2-00 | 68251 | hybrid FP16 + INT2 | 68251 | 68251 | True |
 | KV-2048-start-2-00 | 68251 | 100% kept (edit path) | 68251 | 68251 | True |
 | KV-4096-end-2-00 | 26084 | FP16 reference | 26084 | 26084 | True |
 | KV-4096-end-2-00 | 26084 | sink+recent FP16 eviction | 26084 | 26084 | True |
 | KV-4096-end-2-00 | 26084 | question-aware FP16 eviction | 26084 | 26084 | True |
-| KV-4096-end-2-00 | 26084 | INT4 token-wise K+V |      warehouse warehouse river  river884 | None | False |
+| KV-4096-end-2-00 | 26084 | INT4 token-wise K+V |      warehouse warehouse river  river884 |  | False |
 | KV-4096-end-2-00 | 26084 | INT4 channel-K / token-V | 26084 | 26084 | True |
 | KV-4096-end-2-00 | 26084 | hybrid FP16 + INT2 | 26084 | 26084 | True |
 | KV-4096-end-2-00 | 26084 | 100% kept (edit path) | 26084 | 26084 | True |
 | KV-4096-middle-2-00 | 89891 | FP16 reference | 89891 | 89891 | True |
 | KV-4096-middle-2-00 | 89891 | sink+recent FP16 eviction | 12345 | 12345 | False |
 | KV-4096-middle-2-00 | 89891 | question-aware FP16 eviction | 89891 | 89891 | True |
-| KV-4096-middle-2-00 | 89891 | INT4 token-wise K+V |  warehouse  warehouse warehouse warehous | None | False |
+| KV-4096-middle-2-00 | 89891 | INT4 token-wise K+V |  warehouse  warehouse warehouse warehous |  | False |
 | KV-4096-middle-2-00 | 89891 | INT4 channel-K / token-V | 89891 | 89891 | True |
 | KV-4096-middle-2-00 | 89891 | hybrid FP16 + INT2 | 89891 | 89891 | True |
 | KV-4096-middle-2-00 | 89891 | 100% kept (edit path) | 89891 | 89891 | True |
 | KV-4096-start-2-00 | 17679 | FP16 reference | 17679 | 17679 | True |
 | KV-4096-start-2-00 | 17679 | sink+recent FP16 eviction | 12345 | 12345 | False |
 | KV-4096-start-2-00 | 17679 | question-aware FP16 eviction | 17679 | 17679 | True |
-| KV-4096-start-2-00 | 17679 | INT4 token-wise K+V |     river river  river  river 11 | None | False |
+| KV-4096-start-2-00 | 17679 | INT4 token-wise K+V |     river river  river  river 11 |  | False |
 | KV-4096-start-2-00 | 17679 | INT4 channel-K / token-V | 17679 | 17679 | True |
 | KV-4096-start-2-00 | 17679 | hybrid FP16 + INT2 | 17679 | 17679 | True |
 | KV-4096-start-2-00 | 17679 | 100% kept (edit path) | 17679 | 17679 | True |

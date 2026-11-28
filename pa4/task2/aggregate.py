@@ -384,7 +384,7 @@ def agg_b(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
         rr = []
         for seed in sorted(set(s3.seed) & set(sc.seed)):
             a_, b_ = s3[s3.seed == seed].iloc[0], sc[sc.seed == seed].iloc[0]
-            rr.append({"seed": seed, **{f"{reg} {b3['name']}": a_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
+            rr.append({"seed": str(int(seed)), **{f"{reg} {b3['name']}": a_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
                        **{f"{reg} {b3['comparator']}": b_[f"test_K16_{reg}_acc"] for reg in ("near", "far", "mixed")},
                        "mixed diff": a_["test_K16_mixed_acc"] - b_["test_K16_mixed_acc"]})
         bt = pd.DataFrame(rr)
@@ -558,15 +558,15 @@ def agg_c(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
     # ---- C1
     if (d / "c1_checks.jsonl").exists():
         c1 = read_jsonl(d / "c1_checks.jsonl")
-        t = pd.DataFrame([{"id": x["id"], "L ctx": x["context_tokens"], "split vs full max|dlogit|": x["split_vs_full"]["max_abs_logit_diff"],
+        t = pd.DataFrame([{"id": x["id"], "L ctx": x["context_tokens"], "split vs full max abs dlogit": x["split_vs_full"]["max_abs_logit_diff"],
                            "split vs full argmax agree": x["split_vs_full"]["argmax_agree"],
                            "keep-all == model.generate": x["keepall_vs_generate"]["identical"],
-                           "keep-all post-prefill max|d|": x["keepall_vs_generate"]["post_prefill_max_abs_diff"],
+                           "keep-all post-prefill max abs d": x["keepall_vs_generate"]["post_prefill_max_abs_diff"],
                            "all finite": x["split_vs_full"]["finite"] and x["keepall_vs_generate"]["finite"],
-                           "evicted vs masked-full max|d|": x["eviction_vs_masked_full"]["max_abs_logit_diff"],
+                           "evicted vs masked-full max abs d": x["eviction_vs_masked_full"]["max_abs_logit_diff"],
                            "evicted argmax agree": x["eviction_vs_masked_full"]["argmax_agree"],
                            "physical len": x["eviction_vs_masked_full"]["physical_cache_len"],
-                           "wrong (physical) positions max|d|": x["eviction_with_physical_positions_max_abs_diff"]} for x in c1])
+                           "wrong (physical) positions max abs d": x["eviction_with_physical_positions_max_abs_diff"]} for x in c1])
         t.to_csv(out / "c1_checks.csv", index=False)
         md += ["### C1 full-precision cache validation", "",
                "Split = context prefill then suffix on the cache; keep-all = 100 % retention through the cache-editing path "
@@ -582,7 +582,7 @@ def agg_c(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
     main = []
     for p in pols:
         row = {"policy": C_LABEL[p], "accuracy": df[f"{p}_correct"].mean(),
-               "acc | FP16 correct": df.loc[ref_ok, f"{p}_correct"].mean() if ref_ok.any() else np.nan,
+               "acc given FP16 correct": df.loc[ref_ok, f"{p}_correct"].mean() if ref_ok.any() else np.nan,
                "gold-code NLL (sum, nats)": df[f"{p}_nll_gold"].mean(), "FP16-answer NLL": df[f"{p}_nll_ref"].mean(),
                "post-prefill KL": df.get(f"{p}_kl_post_prefill", pd.Series([0.0])).mean() if p != "fp16" else 0.0,
                "teacher-forced KL": df[f"{p}_kl_teacher_forced_gold_mean"].mean() if p != "fp16" else 0.0,
@@ -595,7 +595,7 @@ def agg_c(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
     mdf.to_csv(out / "c_main.csv", index=False)
     md += ["### C2-C5 matched INT4-budget table (budget = actual serialized bytes of uniform INT4 channel-K / token-V of each "
            "prompt's pre-question context cache; all 180 prompts)", "",
-           "Accuracy = exact match of the extracted 5-digit code (greedy, <= 12 new tokens); acc | FP16 correct conditions on the "
+           "Accuracy = exact match of the extracted 5-digit code (greedy, <= 12 new tokens); acc given FP16 correct conditions on the "
            "unchanged model being right (unconditional accuracy keeps every prompt). NLLs are teacher-forced sums over the 5 code "
            "tokens; KL(P_FP16 || P_policy) over the full vocabulary, post-prefill = at the first answer position, teacher-forced = "
            "mean over the 5 gold-code positions. Evidence retained = fraction of gold-evidence tokens kept in FP16, averaged over "
@@ -614,7 +614,7 @@ def agg_c(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
         if ref_ok.sum() > 1 and b == "fp16":
             diff = (df.loc[ref_ok, f"{a}_correct"] - 1).values.astype(float)
             mean, lo, hi = boot_ci(diff, nb, cfg["seed"])
-            brow.append({"comparison": f"{C_LABEL[a]} - FP16 | FP16 correct", "metric": "accuracy (pp)", "diff": mean * 100,
+            brow.append({"comparison": f"{C_LABEL[a]} - FP16, given FP16 correct", "metric": "accuracy (pp)", "diff": mean * 100,
                          "95% CI low": lo * 100, "95% CI high": hi * 100, "n prompts": int(ref_ok.sum())})
     bt = pd.DataFrame(brow)
     bt.to_csv(out / "c_bootstrap.csv", index=False)
@@ -643,6 +643,9 @@ def agg_c(root: Path, out: Path, figs: Path, cfg: dict) -> list[str]:
         w = 0.8 / 6
         for i, p in enumerate(["fp16", *C_POL]):
             ax[j].bar(x + (i - 2.5) * w, s[C_LABEL[p]], width=w * 0.9, color=C_COL[p], label=C_LABEL[p])
+            for xi, v in zip(x, s[C_LABEL[p]]):
+                if v == 0:
+                    ax[j].text(xi + (i - 2.5) * w, 0.01, "0", ha="center", va="bottom", fontsize=6, color=INK)
         ax[j].set_xticks(x, [str(l) for l in levels])
         ax[j].set(title={"target_tokens": "nominal context length", "position": "gold evidence position", "distractors": "distractor records"}[fac],
                   ylim=(0, 1.05))
