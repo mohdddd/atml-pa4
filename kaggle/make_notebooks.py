@@ -199,8 +199,9 @@ NOTEBOOKS["23_task2c_full.ipynb"] = [
 **GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`.
 Start with **Save Version → Save & Run All (Commit)** and close the tab.
 GPU 1 runs the C1 cache validation (18 prompts), the odd-indexed prompts and then the three Part B B3 curriculum
-runs (dense K=16, seeds 6304-6306, 4,500 updates); GPU 0 runs the even-indexed prompts and then the C5
-encode/decode benchmark (batch 1 and 8, 2,048 and 4,096 tokens, 10 repetitions).
+runs (dense K=16, seeds 6304-6306, 4,500 updates); GPU 0 first runs the C5 encode/decode benchmark (batch 1 and 8,
+2,048 and 4,096 tokens, 10 repetitions) and then the even-indexed prompts. The B3 training streams are generated
+before any GPU work starts.
 All 180 prompts are evaluated with the FP16 reference and every cache policy; rows are pushed to GitHub every 10
 prompts. The summary, figures and `c_all.done` are pushed at the end. If the session stops early, run this
 notebook again: finished prompts are skipped."""),

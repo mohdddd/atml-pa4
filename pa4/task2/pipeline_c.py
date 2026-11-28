@@ -5,7 +5,8 @@
 
 Worker 1: C1 validation on 18 prompts (case 00 of every cell), then the odd-indexed prompts, then the three Part B
 B3 curriculum runs (chosen after the A+B run; prediction fixed in the config before this run).
-Worker 0: the even-indexed prompts, then the C5 encode/decode benchmark (alone on its GPU, sequential).
+Worker 0: the C5 encode/decode benchmark first (while worker 1 runs the light C1 checks), then the even prompts.
+The CPU-heavy B3 training-stream generation runs in the parent before the workers start, so it cannot disturb timings.
 Every prompt row (FP16 reference + all policies) is appended to results/task2/c/prompts_worker<r>.jsonl and
 pushed every 10 prompts; a rerun skips prompts already present. Deadline guard: 15 min.
 """
@@ -79,6 +80,16 @@ def worker(role: int) -> int:
         write_jsonl(d / "c1_checks.jsonl", rows)
         write_json(st / "c1.done", {"seconds": time.time() - t0, "finished": time.strftime("%Y-%m-%d %H:%M:%S")})
         push([d / "c1_checks.jsonl", st / "c1.done", root / f"run_info_c_worker{role}.json"], f"{tag}: C1 cache validation")
+    if role == 0 and not (st / "c_bench.done").exists():
+        if time.time() > deadline - GUARD_S:
+            return 3
+        t0 = time.time()
+        rows = part_c.benchmark(model, tok, cases, cfg)
+        write_jsonl(d / "bench.jsonl", rows)
+        write_json(st / "c_bench.done", {"seconds": time.time() - t0, "finished": time.strftime("%Y-%m-%d %H:%M:%S")})
+        push([d / "bench.jsonl", st / "c_bench.done"], f"{tag}: C5 encode/decode benchmark")
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
     ngpu = int(os.environ.get("PA4_T2_C_WORKERS", "2"))
     mine = [i for i in sel if i % ngpu == role] if ngpu > 1 else sel
     out = d / f"prompts_worker{role}.jsonl"
@@ -132,14 +143,6 @@ def worker(role: int) -> int:
                 part_b.train_job(cfg, b3, seed, root / "b", dev, test_cells, dev_cells, deadline=deadline)
                 write_json(st / f"{job}.done", {"seconds": time.time() - t0, "finished": time.strftime("%Y-%m-%d %H:%M:%S"), "worker": role})
                 push([root / "b" / b3 / f"seed{seed}", st / f"{job}.done"], f"{tag}: {job}")
-    if role == 0 and not (st / "c_bench.done").exists():
-        if time.time() > deadline - GUARD_S:
-            return 3
-        t0 = time.time()
-        rows = part_c.benchmark(model, tok, cases, cfg)
-        write_jsonl(d / "bench.jsonl", rows)
-        write_json(st / "c_bench.done", {"seconds": time.time() - t0, "finished": time.strftime("%Y-%m-%d %H:%M:%S")})
-        push([d / "bench.jsonl", st / "c_bench.done"], f"{tag}: C5 encode/decode benchmark")
     return 0
 
 
@@ -154,6 +157,14 @@ def run():
         from huggingface_hub import snapshot_download
 
         snapshot_download(cfg["part_c"]["repo"], revision=cfg["part_c"]["revision"])
+    # B3 training streams (supplied generator, CPU-heavy) are generated here, before any GPU timing starts
+    from pa4.task2 import part_b
+
+    t0 = time.time()
+    for seed in cfg["part_b"]["train"]["seeds"]:
+        for reg in ("near", "mixed"):
+            part_b.stream_for(cfg, cfg["part_b"]["runs"][cfg["part_b"]["b3"]["name"]][1], reg, seed)
+    log(f"B3 training streams ready ({time.time() - t0:.0f} s)")
     ngpu = torch.cuda.device_count()
     if ngpu >= 2:
         procs = []
