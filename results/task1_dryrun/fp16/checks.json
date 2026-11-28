@@ -1,0 +1,102 @@
+{
+  "param_accounting": {
+    "unique_params": 1543714304,
+    "eligible_weights": 1310195712,
+    "uncompressed_params": 233518592,
+    "uncompressed_by_kind": {
+      "embedding/lm_head": 233373696,
+      "bias": 57344,
+      "norm": 87552
+    },
+    "tied_embeddings": true,
+    "config_tie_word_embeddings": true,
+    "num_eligible_matrices": 196,
+    "num_layers": 28,
+    "eligible_shapes": [
+      [
+        "down_proj",
+        [
+          1536,
+          8960
+        ]
+      ],
+      [
+        "gate_proj",
+        [
+          8960,
+          1536
+        ]
+      ],
+      [
+        "k_proj",
+        [
+          256,
+          1536
+        ]
+      ],
+      [
+        "o_proj",
+        [
+          1536,
+          1536
+        ]
+      ],
+      [
+        "q_proj",
+        [
+          1536,
+          1536
+        ]
+      ],
+      [
+        "up_proj",
+        [
+          8960,
+          1536
+        ]
+      ],
+      [
+        "v_proj",
+        [
+          256,
+          1536
+        ]
+      ]
+    ]
+  },
+  "eligible_count_ok": true,
+  "eligible_names": [
+    "down_proj",
+    "gate_proj",
+    "k_proj",
+    "o_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj"
+  ],
+  "tied_counted_once": true,
+  "eligible_excludes": "embed_tokens, lm_head (tied), norms, biases",
+  "window0_hf_loss": 7.060100555419922,
+  "window0_our_mean_nll": 7.060100634892781,
+  "window0_full_targets": true,
+  "scored_tokens": {
+    "wikitext2": 612,
+    "c4_validation": 1941
+  },
+  "hellaswag_examples": 16,
+  "hellaswag_requests": 64,
+  "hellaswag_format_example": {
+    "context": "Clean and jerk: A lady walks to a barbell. She bends down and grabs the pole. The lady",
+    "continuations": [
+      " swings and lands in her arms.",
+      " pulls the barbell forward.",
+      " pulls a rope attached to the barbell.",
+      " stands and lifts the weight over her head."
+    ]
+  },
+  "uniform_zero_targets": {
+    "0.25": 327548928,
+    "0.5": 655097856,
+    "0.75": 982646784
+  }
+}
