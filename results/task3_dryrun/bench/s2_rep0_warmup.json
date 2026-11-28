@@ -1,0 +1,36 @@
+{
+ "warmup": [
+  {
+   "draft": "original",
+   "gamma": 2,
+   "k": 0,
+   "spec_s": 2.339333402999955,
+   "target_only_s": 2.2283648860000085
+  },
+  {
+   "draft": "original",
+   "gamma": 2,
+   "k": 1,
+   "spec_s": 2.286735298999929,
+   "target_only_s": 2.2994614490000913
+  },
+  {
+   "draft": "original",
+   "gamma": 4,
+   "k": 0,
+   "spec_s": 2.956277648999958,
+   "target_only_s": 2.2305657880000354
+  },
+  {
+   "draft": "original",
+   "gamma": 4,
+   "k": 1,
+   "spec_s": 2.310748817999979,
+   "target_only_s": 2.2531975849999526
+  }
+ ],
+ "weight_bytes": {
+  "target": 3087428608,
+  "original": 988065536
+ }
+}
