@@ -62,6 +62,7 @@ def load() -> dict:
         c["bench"].update(reps=2, warmup=1, batches=[1, 2], lengths=[128, 256])
     cfg["part_c"]["local_model_dir"] = os.environ.get("PA4_T2_MODEL_DIR")
     cfg["part_c"]["revision"] = model_revision(cfg)
+    cfg["part_c"]["repo"] = None if cfg["part_c"]["local_model_dir"] else model_repo(cfg)
     return cfg
 
 

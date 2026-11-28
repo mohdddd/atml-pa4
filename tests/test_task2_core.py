@@ -180,3 +180,123 @@ def test_frozen_mqar_invariants():
         for (K, reg), a in cells.items():
             assert a["tokens"].shape == (n, 256)
             mqar.validate_arrays(a, reg)
+
+
+# ----------------------------------------------------------------------------- Part C: packed KV cache
+from pa4.task2 import kvcache as kc
+
+
+@pytest.mark.parametrize("bits", [2, 4])
+def test_quantizer_roundtrip_bound(bits):
+    x = torch.randn(4, 3, 64).half()
+    c, s, o = kc.quantize(x, bits)
+    assert c.dtype == torch.uint8 and c.shape[-1] == 64 * bits // 8
+    err = (kc.dequantize(c, s, o, bits).float() - x.float()).abs()
+    assert (err <= s.float()[..., None] * 0.5 + 1e-3).all()  # half a step (+ FP16 output rounding)
+    const = torch.full((1, 64), 0.3).half()
+    c, s, o = kc.quantize(const, bits)
+    assert (kc.dequantize(c, s, o, bits) == const).all()  # zero range: exact
+
+
+@pytest.mark.parametrize("L", [64, 200, 1000, 4096])
+def test_int4_bytes_equal_manual_formula(L):
+    nl, H, d = 2, 2, 128
+    kv = [(torch.randn(1, H, L, d).half(), torch.randn(1, H, L, d).half()) for _ in range(nl)]
+    for kl in ("channel", "token"):
+        pc = kc.build_quant(kv, kl, "token", 4)
+        assert pc.nbytes()["total"] == kc.int_bytes(L, nl, H, d, 4)
+        assert pc.get_seq_length() == L
+    assert kc.fp16_bytes(L, nl, H, d) == sum(k.numel() * 2 + v.numel() * 2 for k, v in kv)
+
+
+def test_channel_vs_token_grouping_axes():
+    x = torch.zeros(1, 1, 64, 128).half()
+    x[0, 0, :, 5] = torch.linspace(-1, 1, 64).half()  # varies along tokens in one channel
+    p = kc.pack_tokens(x, "channel", 4)
+    assert p["scale"].shape == (1, 1, 1, 128) and p["scale"][0, 0, 0, 5] > 0 and p["scale"][0, 0, 0, 4] == 1  # per channel
+    p = kc.pack_tokens(x, "token", 4)
+    assert p["scale"].shape == (1, 1, 64, 2)  # per token, 2 groups of 64 channels
+    assert (kc.unpack_tokens(kc.pack_tokens(x, "token", 4)).shape == x.shape)
+
+
+def test_streaming_quantizes_complete_blocks_only():
+    kv = [(torch.randn(1, 2, 100, 128).half(), torch.randn(1, 2, 100, 128).half())]
+    layer = kc.build_quant(kv, "channel", "token", 4).layers[0]
+    assert layer.packed_tokens() == 64 and layer.keys.shape[-2] == 36
+    k, _ = layer.update(torch.randn(1, 2, 30, 128).half(), torch.randn(1, 2, 30, 128).half())
+    assert k.shape[-2] == 130 and layer.packed_tokens() == 64  # new tokens stay FP16 this step
+    k, _ = layer.update(torch.randn(1, 2, 1, 128).half(), torch.randn(1, 2, 1, 128).half())
+    assert layer.packed_tokens() == 128 and layer.keys.shape[-2] == 3 and k.shape[-2] == 131
+
+
+def test_qa_indices_safeguards_and_ties():
+    imp = torch.zeros(1, 2, 200)
+    imp[0, 0, 100] = 5.0
+    idx = kc.qa_indices(imp, 8 + 64 + 3, 8, 64)
+    assert idx.shape == (1, 2, 75)
+    s0 = set(idx[0, 0].tolist())
+    assert set(range(8)) <= s0 and set(range(136, 200)) <= s0 and 100 in s0
+    assert {8, 9} <= s0  # ties at 0 importance: lower positions first
+    assert (idx[0, 0].diff() > 0).all()
+
+
+def test_eviction_and_hybrid_within_budget():
+    nl, H, d = 28, 2, 128
+    for L in (2041, 2100, 4096, 4200):
+        B = kc.int_bytes(L, nl, H, d, 4)
+        n = kc.eviction_positions(B, nl, H, d, 0)
+        assert n * 4 * nl * H * d <= B < (n + 1) * 4 * nl * H * d
+        n2 = kc.hybrid_choose(B, L, nl, H, d, 2, 2, 72)
+        assert kc.hybrid_bytes(n2, L, nl, H, d, 2, 2) <= B
+        assert all(kc.hybrid_bytes(m, L, nl, H, d, 2, 2) > B for m in range(n2 + 1, L + 1))
+    L, nl = 700, 2
+    kv = [(torch.randn(1, H, L, d).half(), torch.randn(1, H, L, d).half()) for _ in range(nl)]
+    B = kc.int_bytes(L, nl, H, d, 4)
+    n = kc.hybrid_choose(B, L, nl, H, d, 2, 2, 72)
+    sel = kc.qa_indices(torch.rand(nl, H, L), n, 8, 64)
+    hy = kc.build_hybrid(kv, list(sel), 2)
+    assert hy.nbytes()["total"] == kc.hybrid_bytes(n, L, nl, H, d, 2, 2) <= B
+    assert hy.get_seq_length() == L
+
+
+def _tiny_qwen():
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+
+    cfg = Qwen2Config(vocab_size=97, hidden_size=256, intermediate_size=256, num_hidden_layers=2, num_attention_heads=2,
+                      num_key_value_heads=1, max_position_embeddings=4096, attn_implementation="sdpa")
+    torch.manual_seed(0)
+    return Qwen2ForCausalLM(cfg).float().eval()
+
+
+def test_cache_editing_preserves_positions():
+    from transformers.cache_utils import DynamicCache
+
+    from pa4.task2.part_c import fwd
+
+    m = _tiny_qwen()
+    ids = torch.randint(0, 97, (300,)).tolist()
+    L, s = 260, 40
+    with torch.no_grad():
+        cache = DynamicCache()
+        fwd(m, ids[:L], cache, 0, 0)
+        kv = [(l.keys.clone(), l.values.clone()) for l in cache.layers]
+        ref = fwd(m, ids[L:], cache, L, L, keep=s)
+        full = m(input_ids=torch.tensor([ids]), logits_to_keep=s).logits[0]
+        assert (ref - full).abs().max() < 1e-4  # split prefill == full forward
+        pc = kc.build_keepall(kv)
+        assert (fwd(m, ids[L:], pc, L, pc.get_seq_length(), keep=s) - ref).abs().max() < 1e-5
+        keep = torch.zeros(L, dtype=torch.bool)
+        keep[:8] = True
+        keep[-64:] = True
+        keep[::5] = True
+        idx = torch.nonzero(keep)[:, 0]
+        pe = kc.build_eviction(kv, [idx] * 2, store_index=False)
+        ev = fwd(m, ids[L:], pe, L, pe.get_seq_length(), keep=s)
+        n = len(ids)
+        mask = torch.tril(torch.ones(n, n, dtype=torch.bool))
+        mask[L:, :L] &= keep[None]
+        masked = m(input_ids=torch.tensor([ids]), attention_mask=mask[None, None], logits_to_keep=s).logits[0]
+        assert (ev - masked).abs().max() < 1e-4  # evicted cache == masking the same keys, original positions
+        pe2 = kc.build_eviction(kv, [idx] * 2, store_index=False)
+        bad = fwd(m, ids[L:], pe2, pe2.get_seq_length(), pe2.get_seq_length(), keep=s)
+        assert (bad - masked).abs().max() > 1e-3  # physical positions as rotary positions would be wrong
