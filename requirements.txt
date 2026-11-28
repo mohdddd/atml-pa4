@@ -14,3 +14,4 @@ scipy
 matplotlib
 tqdm
 psutil
+peft==0.17.1             # Task 3 LoRA students (pinned; recorded in results/task3/checks/real_model_checks.json)

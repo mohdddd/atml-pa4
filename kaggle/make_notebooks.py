@@ -210,6 +210,50 @@ notebook again: finished prompts are skipped."""),
     ("code", T2_STATUS.format(res="task2", part="c", logs="c_")),
 ]
 
+# ------------------------------------------------------------------ Task 3
+T3_STATUS = """# What finished (also pushed to GitHub under results/{res}/), checks, estimate, logs
+import json, glob, os
+!ls results/{res}/_status/
+for f in ["results/{res}/sampler/toy_chi2.json", "results/{res}/checks/real_model_checks.json",
+          "results/task3/checks/supplied_prefix_bank_script.json", "results/{res}/checks/tokenizer_check.json"]:
+    if os.path.exists(f):
+        d = json.load(open(f)); print(f, "pass:", d.get("pass"), "| returncode:", d.get("returncode"))
+for f in sorted(glob.glob("results/{res}/_status/*.failed")):
+    print("FAILED", f); print(open(f).read()[-1500:])
+!python -m pa4.task3.estimate results/{res}
+!head -c 4000 results/{res}/summary/summary.md 2>/dev/null || true
+!tail -n 15 /kaggle/working/task3_logs/worker*.log"""
+
+NOTEBOOKS["30_task3_check.ipynb"] = [
+    ("markdown", """# PA4 · Task 3 · quick check (~20 min, interactive)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`. Plain **Run All**, then stop the session.
+Downloads Qwen2.5-1.5B-Instruct and Qwen2.5-0.5B-Instruct at the locked revisions, runs the CPU checks (data,
+tokenizer / chat-template agreement, the 100,000-sequence toy chi-square sampler validation), probes the supplied
+prefix-bank script (2 prompts, unmodified), then the whole Task 3 pipeline in miniature (`PA4_DRY_RUN=1`):
+real-model sampler checks, microbenchmarks, 7-prompt banks, the 4 distillation runs with 800 scored tokens each,
+merges, own-student banks, distribution evaluation, standalone accuracy and a mini speculative benchmark on both
+GPUs. Prints a full-run time estimate. Results go to `results/task3_dryrun/` (never used in the report)."""),
+    ("code", BOOTSTRAP),
+    ("code", RUN.format(dry=True, hours=1.0, k=3)),
+    ("code", T3_STATUS.format(res="task3_dryrun")),
+]
+NOTEBOOKS["31_task3_full.ipynb"] = [
+    ("markdown", """# PA4 · Task 3 · full run (unattended, ~4 h)
+**GPU T4 x2**, Internet On, secrets `GH_TOKEN` + `HF_TOKEN`.
+Start with **Save Version → Save & Run All (Commit)** and close the tab.
+CPU checks and the toy chi-square validation first; then two GPU workers share one job queue: real-model sampler
+checks, Step 2 baseline (original draft, gamma 2 / 4, 2 repetitions, 120 prompts) and microbenchmarks, the teacher /
+original-draft / exact-speculative prefix banks, the four distillation runs (off/on-policy x seeds 6304/6305,
+40,000 teacher-scored tokens each), merges (HF Hub), own-student banks, the distribution comparison, standalone
+accuracy, and the Step 6 benchmark (repetition r on GPU r: 5 drafts x gamma 2 / 4, 120 prompts, counterbalanced, plus
+the fixed-64-token diagnostic and the unmerged-adapter timing). Every job is pushed to GitHub with a done marker in
+`results/task3/_status/`; the summary, figures and `all.done` are pushed at the end. If the session stops early, run
+this notebook again: finished jobs are skipped and training resumes from its recovery checkpoint."""),
+    ("code", BOOTSTRAP),
+    ("code", RUN.format(dry=False, hours=11.4, k=3)),
+    ("code", T3_STATUS.format(res="task3")),
+]
+
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name, cells in NOTEBOOKS.items():

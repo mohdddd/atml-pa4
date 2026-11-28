@@ -45,6 +45,8 @@ atml-pa4-datasets/
 !results/**/*.parquet
 # Task 2 MQAR final checkpoints (~1.8 MB each, FP32) are small enough to keep with the results
 !results/task2/b/**/final.safetensors
+# Task 3 LoRA adapters (FP32 tensors, ~4.3 MB each); merged FP16 drafts go to the HF Hub only
+!results/task3/train/**/adapter.pt
 !splits/**/*.jsonl.gz
 !splits/**/*.json
 
@@ -58,3 +60,4 @@ _scratch/
 _work/
 _input/
 results/task2_tinylocal/
+results/task3_tinylocal/

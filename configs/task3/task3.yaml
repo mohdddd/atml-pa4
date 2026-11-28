@@ -1,0 +1,114 @@
+# Task 3: policy distillation and exact speculative decoding. Every setting used for reported numbers.
+# Resolved copies are saved next to the results (results/task3/config_resolved.yaml, per-run config_resolved.yaml).
+seed: 6304
+
+models:
+  target_key: model_target        # Qwen/Qwen2.5-1.5B-Instruct, revision from splits/common/local_source_revisions.json
+  draft_key: model_draft          # Qwen/Qwen2.5-0.5B-Instruct (initial draft / student)
+  dtype: float16                  # T4 (sm_75): no BF16; both backbones FP16 and frozen
+  attn_implementation: sdpa
+
+format:
+  # one chat format for every condition: Qwen chat template, default system prompt, single user turn,
+  # add_generation_prompt=True (Qwen2.5 has no thinking mode). Same as the course prefix-bank script.
+  chat_template: default
+  eos_tokens: ["<|im_end|>", "<|endoftext|>"]   # generation stops at either; the EOS token is emitted and counted
+
+sampling:                         # every sampler (banks, pools, rollouts, speculative, target-only, accuracy)
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0                        # off
+  repetition_penalty: 1.0         # pure softmax; the models' generation_config defaults (T 0.7, top-p 0.8, top-k 20,
+                                  # repetition_penalty 1.1) are never used: our own sampler, no model.generate()
+  vocabulary: full_logit_dim      # p and q over the full common logit dimension (151,936 for both models)
+
+data:
+  gsm8k_train: splits/common/public_locked/gsm8k_train_locked.jsonl.gz   # 500 supplied training IDs
+  gsm8k_test: splits/common/public_locked/gsm8k_test_locked.jsonl.gz     # 60 supplied test IDs
+  short_train: data/short_form/short_train.jsonl                        # in the course data repo (300)
+  short_test: data/short_form/short_test.jsonl                          # 60 = 30 familiar + 30 shifted templates
+  # GSM8K prompt = the question text only (as the course bank script); test prompt ids GSM8K-<order:04d>
+
+distill:
+  seeds: [6304, 6305]
+  methods: [off_policy, on_policy]
+  quota: {math: 30000, short: 10000}      # teacher-scored response tokens per method per seed
+  caps: {math: 192, short: 32}            # response caps (new tokens)
+  tokens_per_update: 256                  # exactly 256 scored tokens per optimizer update; last update 40,000 - 156*256 = 64
+  microbatch: 1
+  # schedule (open choice): per category, a seeded permutation (numpy PCG64(training seed)) of the prompt IDs in file
+  # order, traversed cyclically (prompts reused after the category is exhausted). The next presentation comes from the
+  # category with the smaller fraction of its quota consumed (ties -> math). Off- and on-policy at the same seed use
+  # the same per-category prompt sequences.
+  schedule: per_category_permutation_lowest_quota_fraction_first   # math: PCG64(seed), short: PCG64(seed + 1)
+  # a response that crosses an update boundary is split: its first part goes into the current update, the rest into
+  # the next one (re-forwarded with the updated student). If a category quota ends mid-response, only the permitted
+  # prefix is scored (recorded as quota_truncated).
+  split_responses_at_update_boundary: true
+  optimizer: {name: adamw, lr: 3.0e-4, weight_decay: 0.01, betas: [0.9, 0.999], eps: 1.0e-8}
+  lr_schedule: constant                   # the manual specifies no warm-up or decay
+  grad_clip: 1.0                          # global norm, after GradScaler.unscale_
+  precision: {backbone: float16, adapters: float32, optimizer_states: float32, autocast: float16, grad_scaler: dynamic}
+  lora: {r: 8, alpha: 16, dropout: 0.0, target_modules: [q_proj, k_proj, v_proj, o_proj], bias: none,
+         init: peft_default_kaiming_A_zero_B, init_seed: training_seed}
+  loss: forward_kl_teacher_to_student_full_vocab    # sum_v p_T (log p_T - log q_S), summed over supervised prefixes,
+                                                    # divided by the supervised tokens of the update
+  scored_positions: every_response_token_including_eos
+  off_policy_pool: one_teacher_response_per_training_prompt_per_seed  # 800 frozen responses, cycled when re-presented
+  pool_batch: {math: 50, short: 100}
+  rollout_seed: "seed*100000 + index (pool: prompt index 0-799; on-policy: 20000 + presentation index)"
+  recovery_every_updates: 25
+
+banks:
+  # same prompts, chat template, seed formula, cap and position rule as the course script (setup_data.py
+  # --prefix-banks); generated with our own sampler at repetition_penalty 1.0 (see docs/task3_notes.md)
+  max_new: 192
+  position_bins: [[1, 16, 8], [17, 32, 8], [33, 64, 16], [65, 192, 16]]   # (lo, hi, n) -> random.Random(f'PA4-banks-v1:6304:{pid}:{bank}')
+  seed_teacher: "6304 + 10007*j"            # j = prompt index (60 GSM8K test, then 60 short-form test, file order)
+  seed_original_draft: "6304 + 10007*j + 123"
+  seed_spec: "6304 + 10007*j"               # matched to the teacher bank
+  seed_student: "6304 + 10007*j + 500 + k"  # k = 1..4 for off_s6304, off_s6305, on_s6304, on_s6305
+  spec_gamma: 4
+  batch_size: 30
+  names: [teacher, original_draft, exact_spec_original_gamma4, own_off_s6304, own_off_s6305, own_on_s6304, own_on_s6305]
+
+dist_eval:
+  drafts: [original, off_s6304, off_s6305, on_s6304, on_s6305]   # merged FP16 checkpoints (the deployed drafts)
+  short_bins: [[1, 16], [17, 32], [33, 64]]
+  long_bin: [65, 192]
+  pit_seed: 6304                             # randomised PIT for the target-vs-speculative consistency check
+  disagreement_examples: 3                    # per domain: largest |TV_off - TV_on| on the teacher bank (seed 6304)
+
+bench:
+  gammas: [2, 4]
+  reps: 2                                    # repetition r runs on GPU r; every paired comparison stays on one GPU
+  max_new: 64                                # primary EOS-aware speed benchmark
+  fixed64_math_prompts: 24                   # first 24 GSM8K test prompts, EOS ignored for timing only
+  warmup_prompts: 2                          # training prompts, per condition, before timing
+  seed: "6304 + 1000*rep + j"                # same seed for every draft / gamma and its adjacent target-only run
+  order: rotate_conditions_by_prompt_index_and_alternate_spec_target_only
+  unmerged_adapter: off_s6304               # timed separately (wrapper overhead), fixed-64 diagnostic prompts
+  micro: {prompt_lengths: [64, 256, 512, 1024], steps: 32, reps: 5, verify_tokens: [1, 2, 3, 4, 5]}
+
+standalone:
+  models: [target, original, off_s6304, off_s6305, on_s6304, on_s6305]
+  caps: {math: 512, short: 32}
+  reps: 2
+  seed: "7304 + 1000*rep + j"
+  batch_size: 60
+
+stats:
+  bootstrap: 10000                           # paired bootstrap over prompts, percentile 95 % CI
+  bootstrap_seed: 6304
+
+dry_run:                                    # PA4_DRY_RUN=1 -> results/task3_dryrun (pipeline check only)
+  quota: {math: 600, short: 200}
+  train_prompts: {math: 40, short: 40}
+  bank_prompts: [0, 1, 2, 60, 61, 90, 91]   # 3 GSM8K, 2 familiar, 2 shifted
+  bench_prompts: [0, 1, 2, 3, 60, 61, 90, 91]
+  fixed64_math_prompts: 2
+  standalone_prompts: [0, 1, 2, 3, 60, 61, 90, 91]
+  standalone_reps: 1
+  micro: {prompt_lengths: [64, 512], steps: 8, reps: 2}
+  bootstrap: 500
+  recovery_every_updates: 2
