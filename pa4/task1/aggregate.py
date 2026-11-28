@@ -85,7 +85,10 @@ def condition_rows(R):
             continue
         m, st, lat = r["metrics"], r["res"]["storage"], r["res"].get("latency", {})
         row = {"condition": c, "method": LABEL.get(method(c), c),
-               "achieved_sparsity": st["achieved_sparsity"],
+               # pruning: achieved eligible-weight sparsity; quantization: not a sparsity (fraction of weights
+               # that happen to dequantize to exactly 0 is kept separately)
+               "achieved_sparsity": st["achieved_sparsity"] if c[0] != "q" else 0.0,
+               "exact_zero_fraction": 1 - st["eligible_nonzeros"] / st["eligible_weights"],
                "nominal_bits": st.get("nominal_bits_per_eligible_weight"),
                "effective_bits_incl_metadata": st.get("effective_bits_per_eligible_weight"),
                "reported_storage_MB": st["reported_storage_bytes"] / 1e6,

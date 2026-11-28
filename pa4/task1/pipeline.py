@@ -397,6 +397,7 @@ def worker(queue: str):
         "env": env_report(), "model": ctx.cfg["model"], "load_seconds": ctx.load_s,
         "calibration_source_rows": ctx.calib_rows, "development_source_rows": ctx.dev_rows,
         "torch": torch.__version__, "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None})
+    push([ctx.root / f"run_info_{queue}.json"], f"task1: run info ({queue} worker)")
     deadline = float(os.environ.get("PA4_DEADLINE", "inf"))
     for name in QUEUES[queue]:
         if time.time() > deadline - 15 * 60:
