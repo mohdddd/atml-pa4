@@ -44,6 +44,7 @@ def _sync(dev):
 def _free_bytes(dev):
     if dev.type != "cuda":
         return 8 * 2**30
+    torch.cuda.empty_cache()  # cached-but-unused blocks count as free for this estimate
     free, total = torch.cuda.mem_get_info(dev)
     return free
 

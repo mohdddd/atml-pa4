@@ -7,7 +7,7 @@ Data
     isolated process (`python -s -E`, cwd /tmp); stream for (K, regime, seed) = indices
     [(seed - 6304) * N, (seed - 6303) * N), N = 144,000 = 32 x 4,500 (one fresh example per sequence slot, no reuse).
 Model (identical for every mechanism; only the attention operator changes)
-  learned token embedding (256 x 128) + fixed sinusoidal positions -> 2 pre-LN blocks
+  learned token embedding (256 x 128) x sqrt(128) + fixed sinusoidal positions -> 2 pre-LN blocks
   [x + Attn(LN(x)); x + MLP(LN(x)), MLP 128-512-128 GELU] -> final LN -> linear head to the 64 value classes.
   Loss: cross-entropy at the K marked query positions only (label = value ID - 128), mean over supervised queries.
 """
@@ -232,6 +232,7 @@ class MQARModel(nn.Module):
         self.ln_f = nn.LayerNorm(mc["d_model"])
         self.head = nn.Linear(mc["d_model"], cfg_b["n_values"])
         self.register_buffer("pe", sinusoidal(cfg_b["T"], mc["d_model"]), persistent=False)
+        self.emb_scale = math.sqrt(mc["d_model"]) if mc.get("emb_scale", "sqrt_d") == "sqrt_d" else 1.0
         self.apply(self._init)
 
     @staticmethod
@@ -248,7 +249,7 @@ class MQARModel(nn.Module):
     def forward(self, tok, qpos):
         T = tok.shape[1]
         pe = self.pe if self.pe.shape[0] == T else sinusoidal(T, self.pe.shape[1], tok.device)
-        x = self.emb(tok) + pe[None]
+        x = self.emb(tok) * self.emb_scale + pe[None]  # Vaswani et al.: embeddings x sqrt(d_model) + sinusoids
         for b in self.blocks:
             x = b(x)
         x = self.ln_f(x)

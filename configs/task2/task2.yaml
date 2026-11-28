@@ -37,6 +37,11 @@ part_b:
     activation: gelu         # choice
     bias: true               # choice: all linear layers have biases
     pos: sinusoidal          # fixed sinusoidal embeddings added to learned token embeddings
+    emb_scale: sqrt_d        # choice: token embeddings x sqrt(d_model) before adding the sinusoids (Vaswani et al. 2017).
+                             # Chosen before the full run from TRAINING loss only (600-update CPU pilot, dense K=4 mixed,
+                             # training stream of seed 6304): loss 1.82 with vs 3.73 without at update 600; with
+                             # N(0, 0.02) embeddings the unit-amplitude sinusoids otherwise swamp token identity.
+                             # No development or test data were used for this choice.
     final_norm: true
   train:
     optimizer: adamw
