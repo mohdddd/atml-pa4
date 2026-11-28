@@ -1,0 +1,3 @@
+id,L ctx,split vs full max|dlogit|,split vs full argmax agree,keep-all == model.generate,keep-all post-prefill max|d|,all finite,evicted vs masked-full max|d|,evicted argmax agree,physical len,wrong (physical) positions max|d|
+KV-2048-start-2-00,2639,0.09375,1.0,True,0.0078125,True,0.19140625,1.0,962,18.10546875
+KV-2048-middle-2-00,2635,0.1328125,1.0,True,0.0078125,True,0.09765625,1.0,960,14.03125

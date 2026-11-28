@@ -190,6 +190,7 @@ Chance: label space 1/64 = 0.0156; random choice among the K values present 1/K 
 | linear_K16_mixed | linear | 16 | mixed | 1 | 0.012 ± 0.000 | 0.019 ± 0.000 | 0.015 ± 0.000 | 4.162 | 4.16 | 21.61 | 437824 |
 | localdil_K16_mixed | local_dilated | 16 | mixed | 1 | 0.012 ± 0.000 | 0.019 ± 0.000 | 0.015 ± 0.000 | 4.162 | 4.16 | 16.04 | 437824 |
 | b3_delta_K16_mixed | delta | 16 | mixed | 1 | 0.061 ± 0.000 | 0.061 ± 0.000 | 0.059 ± 0.000 | 3.884 | 3.906 | 30.71 | 438856 |
+| b3_curriculum_K16_mixed | dense | 16 | curriculum | 1 | 0.069 ± 0.000 | 0.063 ± 0.000 | 0.056 ± 0.000 | 3.425 | 3.428 | 13.23 | 437824 |
 
 ### Near / far / mixed accuracy by number of pairs K (every model evaluated on all 9 test cells; seed mean)
 A model evaluated at a K it was not trained on is out of distribution for its training load.
@@ -202,6 +203,7 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | linear_K16_mixed | 0.016 | 0.020 | 0.000 | 0.021 | 0.020 | 0.010 | 0.012 | 0.019 | 0.015 |
 | localdil_K16_mixed | 0.016 | 0.020 | 0.000 | 0.021 | 0.020 | 0.010 | 0.012 | 0.019 | 0.015 |
 | b3_delta_K16_mixed | 0.090 | 0.078 | 0.074 | 0.088 | 0.074 | 0.084 | 0.061 | 0.061 | 0.059 |
+| b3_curriculum_K16_mixed | 0.234 | 0.250 | 0.238 | 0.135 | 0.131 | 0.119 | 0.069 | 0.063 | 0.056 |
 
 ### Accuracy by distance bin and load (pooled near + far + mixed test sets of each K; seed mean)
 
@@ -217,6 +219,9 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | linear_K16_mixed | 0.007 | 0.018 | 0.000 | 0.013 | 0.021 | 0.018 | 0.015 | 0.016 | 0.018 | 0.007 | 0.010 | 0.020 |
 | localdil_K16_mixed | 0.007 | 0.018 | 0.000 | 0.013 | 0.021 | 0.018 | 0.015 | 0.016 | 0.018 | 0.007 | 0.010 | 0.020 |
 | b3_delta_K16_mixed | 0.052 | 0.112 | 0.076 | 0.079 | 0.067 | 0.091 | 0.088 | 0.081 | 0.057 | 0.060 | 0.046 | 0.063 |
+| b3_curriculum_K16_mixed | 0.242 | 0.219 | 0.212 | 0.255 | 0.163 | 0.114 | 0.102 | 0.129 | 0.066 | 0.072 | 0.033 | 0.063 |
+| b3_curriculum_K16_mixed + test-time window64 | 0.242 | 0.213 | 0.045 | 0.013 | 0.163 | 0.114 | 0.022 | 0.016 | 0.066 | 0.089 | 0.016 | 0.015 |
+| b3_curriculum_K16_mixed + test-time topk64 | 0.242 | 0.219 | 0.212 | 0.253 | 0.163 | 0.114 | 0.102 | 0.132 | 0.066 | 0.072 | 0.033 | 0.061 |
 
 ### Train-time vs test-time mask controls (accuracy at K, seed mean)
 
@@ -230,13 +235,33 @@ A model evaluated at a K it was not trained on is out of distribution for its tr
 | 16 | dense, trained mixed, top-64 at test only | dense_K16_mixed | 0.047 | 0.044 | 0.042 |
 | 16 | W=64 window, trained near | sw_K16_near | 0.075 | 0.019 | 0.034 |
 
-### B3 intervention (delta-rule selective state updates) vs ELU+1 linear attention, K = 16 mixed
+### B3 intervention (reported): b3_curriculum_K16_mixed vs dense_K16_mixed (K = 16, final-test sets, final update)
 
-Prediction (fixed in `configs/task2/task2.yaml` before the run): Stated before any evaluation: at K=16 (mixed) the delta-rule model will reach higher mixed-regime test accuracy than the ELU+1 linear comparator (by more than the seed range of the comparator), with the gain present in both near and far bins since neither model has a distance limit; it will remain below dense softmax attention.
+Description: Near-to-mixed training curriculum for dense attention at K=16 (identical model, optimizer and 4,500 updates). Each batch of 32 holds n_near(u) = round(32 f(u)) examples from the supplied near-regime training stream and the rest from the mixed-regime stream (same seed-specific index ranges as the baselines, consumed in order): f(u) = 1 for u <= 2000, linear 1 -> 0 over 2000 < u <= 3500, 0 afterwards (the last 1,000 updates are pure mixed). Changes only the ratio of short-distance (reachable within 64 positions) to long-distance queries seen in training. Evaluated on the unchanged final-test sets.
+
+Motivation: Observed in the training curves of the full run: dense_K16_mixed stays at the 1/K plateau for all 4,500 updates in every seed (training loss ~2.82 ~ ln 16, dev mixed accuracy ~0.065), while the same dense model trained on near-only K=16 data leaves the plateau after ~1,000-2,000 updates (dev near 1.0). The failure at K=16 mixed is therefore one of optimisation, not of capacity; short-distance examples first should let the model form the retrieval circuit before long distances are introduced. Chosen from training loss and dev curves; no test result was used to choose the schedule.
+
+Prediction: Stated before the run (28 Nov 2026, 21:10 PKT): the curriculum model will leave the plateau and, at update 4,500, reach K=16 mixed-regime test accuracy above 0.9 in at least 2 of 3 seeds (dense_K16_mixed: ~0.06), with far-regime accuracy at most a few points below near-regime accuracy.
+
+Extra persistent state: none (same dense model; KV cache of all T positions). Attended positions / state dimensions: dense causal attention: i + 1 positions per query. Extra parameters: none (0 %) (437824 vs 437824, +0.00%). Development-selection rule: none: single schedule fixed before the run from the baseline curves; final checkpoint (update 4,500) reported.
+
+| seed | near b3_curriculum_K16_mixed | far b3_curriculum_K16_mixed | mixed b3_curriculum_K16_mixed | near dense_K16_mixed | far dense_K16_mixed | mixed dense_K16_mixed | mixed diff |
+|---|---|---|---|---|---|---|---|
+| 6304.000 | 0.069 | 0.063 | 0.056 | 0.047 | 0.044 | 0.042 | 0.014 |
+
+### Retained earlier intervention design: b3_delta_K16_mixed vs linear_K16_mixed (K = 16, final-test sets, final update)
+
+Description: Selective (delta-rule) updates to the compressed linear-attention state. Each head keeps a state S in R^{d_v x d_phi}; at every token S <- S + beta_t (v_t - S phi(k_t)) phi(k_t)^T, i.e. the state first reads what it currently stores for the key and overwrites only the difference, gated by beta_t = sigmoid(w_beta . x_t) (one scalar per head and token). Output o_t = S_t phi(q_t). phi(x) = [ELU(x)+1, 1] / ||.||_2 (the ELU+1 map of the comparator plus one constant feature, L2-normalised for a stable update). Trained with the exact parallel form (triangular solve); the recurrent form is used to verify equality.
+
+Motivation: Additive ELU+1 states superimpose all K key-value outer products in a 32 x 32 matrix, so retrieval of one of K=16 associations suffers interference (Zoology / Katharopoulos et al.). A delta-rule write removes the stale content for the current key before adding the new value.
+
+Prediction: Stated before any evaluation: at K=16 (mixed) the delta-rule model will reach higher mixed-regime test accuracy than the ELU+1 linear comparator (by more than the seed range of the comparator), with the gain present in both near and far bins since neither model has a distance limit; it will remain below dense softmax attention.
 
 Extra persistent state: none: per layer 4 heads x (33 x 32) = 4224 state elements, equal to ELU+1's 4 x (32 x 32 + 32) = 4224. Adjustment: feature dimension 32 -> 33 (constant feature) replaces the 32-element normaliser z; same FP32 precision. Attended positions / state dimensions: no attended positions; 33-dimensional key features, 32-dimensional values per head. Extra parameters: w_beta: d_model x n_heads + n_heads per layer (516 per layer) (438856 vs 437824, +0.24%). Development-selection rule: none: single pre-specified configuration, no hyperparameter search; final checkpoint (update 4,500) reported for every model.
 
-| seed | near B3 | far B3 | mixed B3 | near ELU+1 | far ELU+1 | mixed ELU+1 | mixed diff (B3 - ELU+1) |
+Status: Run in the A+B full run before the curriculum was chosen. Its comparator (linear_K16_mixed) and dense attention both stayed at the 1/K plateau at K=16 mixed, so the delta-rule result (also at chance) cannot separate the mechanism from the optimisation failure. Retained and reported as an unsuccessful design; the prediction was not confirmed.
+
+| seed | near b3_delta_K16_mixed | far b3_delta_K16_mixed | mixed b3_delta_K16_mixed | near linear_K16_mixed | far linear_K16_mixed | mixed linear_K16_mixed | mixed diff |
 |---|---|---|---|---|---|---|---|
 | 6304.000 | 0.061 | 0.061 | 0.059 | 0.012 | 0.019 | 0.015 | 0.044 |
 
@@ -244,7 +269,7 @@ Extra persistent state: none: per layer 4 heads x (33 x 32) = 4224 state element
 
 | mechanism | attended pairs / head (T=256) | mean accessible positions / query (1 layer) | state elements / layer | state bytes FP32 / layer | measured train ms/update (runs) | measured train step ms (same GPU) | measured inference fwd ms (same GPU) | peak alloc GB (training) |
 |---|---|---|---|---|---|---|---|---|
-| dense | 3.29e+04 | 128.5 | 65536 | 262144 | 13.59 | 16.78 | 4.082 | 0.1751 |
+| dense | 3.29e+04 | 128.5 | 65536 | 262144 | 13.47 | 16.78 | 4.082 | 0.1752 |
 | sliding | 1.437e+04 | 56.12 | 16128 | 64512 | 15.61 | 14.59 | 4.272 | 0.1758 |
 | local_dilated | 1.134e+04 | 44.31 | 40320 | 161280 | 16.04 | 14.8 | 4.482 | 0.1776 |
 | linear | 0 | 0 | 4224 | 16896 | 21.61 | 22.55 | 8.073 | 0.2496 |

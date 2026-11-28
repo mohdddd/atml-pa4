@@ -1,0 +1,43 @@
+id,gold,policy,output,pred,correct
+KV-2048-end-2-00,99331,FP16 reference,99331,99331,True
+KV-2048-end-2-00,99331,sink+recent FP16 eviction,99331,99331,True
+KV-2048-end-2-00,99331,question-aware FP16 eviction,99331,99331,True
+KV-2048-end-2-00,99331,INT4 token-wise K+V,8845 warehouse river river river airport,,False
+KV-2048-end-2-00,99331,INT4 channel-K / token-V,99331,99331,True
+KV-2048-end-2-00,99331,hybrid FP16 + INT2,99331,99331,True
+KV-2048-end-2-00,99331,100% kept (edit path),99331,99331,True
+KV-2048-middle-2-00,49115,FP16 reference,49115,49115,True
+KV-2048-middle-2-00,49115,sink+recent FP16 eviction,12345,12345,False
+KV-2048-middle-2-00,49115,question-aware FP16 eviction,49115,49115,True
+KV-2048-middle-2-00,49115,INT4 token-wise K+V, river river     river  river  river ,,False
+KV-2048-middle-2-00,49115,INT4 channel-K / token-V,49115,49115,True
+KV-2048-middle-2-00,49115,hybrid FP16 + INT2,49115,49115,True
+KV-2048-middle-2-00,49115,100% kept (edit path),49115,49115,True
+KV-2048-start-2-00,68251,FP16 reference,68251,68251,True
+KV-2048-start-2-00,68251,sink+recent FP16 eviction,12345,12345,False
+KV-2048-start-2-00,68251,question-aware FP16 eviction,68251,68251,True
+KV-2048-start-2-00,68251,INT4 token-wise K+V,  warehouse  river river river  warehous,,False
+KV-2048-start-2-00,68251,INT4 channel-K / token-V,68251,68251,True
+KV-2048-start-2-00,68251,hybrid FP16 + INT2,68251,68251,True
+KV-2048-start-2-00,68251,100% kept (edit path),68251,68251,True
+KV-4096-end-2-00,26084,FP16 reference,26084,26084,True
+KV-4096-end-2-00,26084,sink+recent FP16 eviction,26084,26084,True
+KV-4096-end-2-00,26084,question-aware FP16 eviction,26084,26084,True
+KV-4096-end-2-00,26084,INT4 token-wise K+V,     warehouse warehouse river  river884,,False
+KV-4096-end-2-00,26084,INT4 channel-K / token-V,26084,26084,True
+KV-4096-end-2-00,26084,hybrid FP16 + INT2,26084,26084,True
+KV-4096-end-2-00,26084,100% kept (edit path),26084,26084,True
+KV-4096-middle-2-00,89891,FP16 reference,89891,89891,True
+KV-4096-middle-2-00,89891,sink+recent FP16 eviction,12345,12345,False
+KV-4096-middle-2-00,89891,question-aware FP16 eviction,89891,89891,True
+KV-4096-middle-2-00,89891,INT4 token-wise K+V, warehouse  warehouse warehouse warehous,,False
+KV-4096-middle-2-00,89891,INT4 channel-K / token-V,89891,89891,True
+KV-4096-middle-2-00,89891,hybrid FP16 + INT2,89891,89891,True
+KV-4096-middle-2-00,89891,100% kept (edit path),89891,89891,True
+KV-4096-start-2-00,17679,FP16 reference,17679,17679,True
+KV-4096-start-2-00,17679,sink+recent FP16 eviction,12345,12345,False
+KV-4096-start-2-00,17679,question-aware FP16 eviction,17679,17679,True
+KV-4096-start-2-00,17679,INT4 token-wise K+V,    river river  river  river 11,,False
+KV-4096-start-2-00,17679,INT4 channel-K / token-V,17679,17679,True
+KV-4096-start-2-00,17679,hybrid FP16 + INT2,17679,17679,True
+KV-4096-start-2-00,17679,100% kept (edit path),17679,17679,True

@@ -119,3 +119,39 @@ b3_delta_K16_mixed,16,"[0,32)",0.056716417910447764,335,1
 b3_delta_K16_mixed,16,"[32,64)",0.05993340732519423,901,1
 b3_delta_K16_mixed,16,"[64,128)",0.0457516339869281,306,1
 b3_delta_K16_mixed,16,"[128,256)",0.06339869281045751,1530,1
+b3_curriculum_K16_mixed,4,"[0,32)",0.24183006535947713,153,1
+b3_curriculum_K16_mixed,4,"[32,64)",0.21893491124260356,169,1
+b3_curriculum_K16_mixed,4,"[64,128)",0.21212121212121213,66,1
+b3_curriculum_K16_mixed,4,"[128,256)",0.25526315789473686,380,1
+b3_curriculum_K16_mixed,8,"[0,32)",0.1625,240,1
+b3_curriculum_K16_mixed,8,"[32,64)",0.11428571428571428,385,1
+b3_curriculum_K16_mixed,8,"[64,128)",0.10218978102189781,137,1
+b3_curriculum_K16_mixed,8,"[128,256)",0.12919896640826872,774,1
+b3_curriculum_K16_mixed,16,"[0,32)",0.06567164179104477,335,1
+b3_curriculum_K16_mixed,16,"[32,64)",0.07214206437291898,901,1
+b3_curriculum_K16_mixed,16,"[64,128)",0.032679738562091505,306,1
+b3_curriculum_K16_mixed,16,"[128,256)",0.06274509803921569,1530,1
+b3_curriculum_K16_mixed + test-time window64,4,"[0,32)",0.24183006535947713,153,1
+b3_curriculum_K16_mixed + test-time window64,4,"[32,64)",0.21301775147928995,169,1
+b3_curriculum_K16_mixed + test-time window64,4,"[64,128)",0.045454545454545456,66,1
+b3_curriculum_K16_mixed + test-time window64,4,"[128,256)",0.013157894736842105,380,1
+b3_curriculum_K16_mixed + test-time window64,8,"[0,32)",0.1625,240,1
+b3_curriculum_K16_mixed + test-time window64,8,"[32,64)",0.11428571428571428,385,1
+b3_curriculum_K16_mixed + test-time window64,8,"[64,128)",0.021897810218978103,137,1
+b3_curriculum_K16_mixed + test-time window64,8,"[128,256)",0.015503875968992248,774,1
+b3_curriculum_K16_mixed + test-time window64,16,"[0,32)",0.06567164179104477,335,1
+b3_curriculum_K16_mixed + test-time window64,16,"[32,64)",0.08879023307436182,901,1
+b3_curriculum_K16_mixed + test-time window64,16,"[64,128)",0.016339869281045753,306,1
+b3_curriculum_K16_mixed + test-time window64,16,"[128,256)",0.015032679738562092,1530,1
+b3_curriculum_K16_mixed + test-time topk64,4,"[0,32)",0.24183006535947713,153,1
+b3_curriculum_K16_mixed + test-time topk64,4,"[32,64)",0.21893491124260356,169,1
+b3_curriculum_K16_mixed + test-time topk64,4,"[64,128)",0.21212121212121213,66,1
+b3_curriculum_K16_mixed + test-time topk64,4,"[128,256)",0.25263157894736843,380,1
+b3_curriculum_K16_mixed + test-time topk64,8,"[0,32)",0.1625,240,1
+b3_curriculum_K16_mixed + test-time topk64,8,"[32,64)",0.11428571428571428,385,1
+b3_curriculum_K16_mixed + test-time topk64,8,"[64,128)",0.10218978102189781,137,1
+b3_curriculum_K16_mixed + test-time topk64,8,"[128,256)",0.13178294573643412,774,1
+b3_curriculum_K16_mixed + test-time topk64,16,"[0,32)",0.06567164179104477,335,1
+b3_curriculum_K16_mixed + test-time topk64,16,"[32,64)",0.07214206437291898,901,1
+b3_curriculum_K16_mixed + test-time topk64,16,"[64,128)",0.032679738562091505,306,1
+b3_curriculum_K16_mixed + test-time topk64,16,"[128,256)",0.06143790849673202,1530,1

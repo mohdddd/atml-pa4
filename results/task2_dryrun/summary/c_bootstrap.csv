@@ -1,0 +1,26 @@
+comparison,metric,diff,95% CI low,95% CI high,n prompts
+sink+recent FP16 eviction - FP16 reference,accuracy (pp),-66.66666666666666,-100.0,-33.33333333333333,6
+sink+recent FP16 eviction - FP16 reference,gold NLL (nats),8.559204987851748,3.9044686938868836,13.114972449745984,6
+sink+recent FP16 eviction - FP16 | FP16 correct,accuracy (pp),-66.66666666666666,-100.0,-33.33333333333333,6
+question-aware FP16 eviction - FP16 reference,accuracy (pp),0.0,0.0,0.0,6
+question-aware FP16 eviction - FP16 reference,gold NLL (nats),-0.0018660824765296031,-0.004026985401045143,-0.000459294975977779,6
+question-aware FP16 eviction - FP16 | FP16 correct,accuracy (pp),0.0,0.0,0.0,6
+INT4 token-wise K+V - FP16 reference,accuracy (pp),-100.0,-100.0,-100.0,6
+INT4 token-wise K+V - FP16 reference,gold NLL (nats),21.713002039895702,19.175670102547155,24.550358835229417,6
+INT4 token-wise K+V - FP16 | FP16 correct,accuracy (pp),-100.0,-100.0,-100.0,6
+INT4 channel-K / token-V - FP16 reference,accuracy (pp),0.0,0.0,0.0,6
+INT4 channel-K / token-V - FP16 reference,gold NLL (nats),0.0024241816621118537,0.00011015304698958063,0.004731363161166276,6
+INT4 channel-K / token-V - FP16 | FP16 correct,accuracy (pp),0.0,0.0,0.0,6
+hybrid FP16 + INT2 - FP16 reference,accuracy (pp),0.0,0.0,0.0,6
+hybrid FP16 + INT2 - FP16 reference,gold NLL (nats),0.00018910013992960253,-0.000613718296517618,0.0010024896488175733,6
+hybrid FP16 + INT2 - FP16 | FP16 correct,accuracy (pp),0.0,0.0,0.0,6
+question-aware FP16 eviction - sink+recent FP16 eviction,accuracy (pp),66.66666666666666,33.33333333333333,100.0,6
+question-aware FP16 eviction - sink+recent FP16 eviction,gold NLL (nats),-8.561071070328277,-13.116821313053757,-3.9055085947620682,6
+INT4 channel-K / token-V - INT4 token-wise K+V,accuracy (pp),100.0,100.0,100.0,6
+INT4 channel-K / token-V - INT4 token-wise K+V,gold NLL (nats),-21.71057785823359,-24.548690865650375,-19.170821426814655,6
+hybrid FP16 + INT2 - question-aware FP16 eviction,accuracy (pp),0.0,0.0,0.0,6
+hybrid FP16 + INT2 - question-aware FP16 eviction,gold NLL (nats),0.0020551826164592057,0.0004530372440058272,0.0038062898255399585,6
+hybrid FP16 + INT2 - INT4 channel-K / token-V,accuracy (pp),0.0,0.0,0.0,6
+hybrid FP16 + INT2 - INT4 channel-K / token-V,gold NLL (nats),-0.002235081522182251,-0.004694449637706081,-7.191290715127163e-05,6
+hybrid FP16 + INT2 - sink+recent FP16 eviction,accuracy (pp),66.66666666666666,33.33333333333333,100.0,6
+hybrid FP16 + INT2 - sink+recent FP16 eviction,gold NLL (nats),-8.559015887711817,-13.114974821323994,-3.90347147337161,6
