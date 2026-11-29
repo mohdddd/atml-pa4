@@ -1,7 +1,7 @@
 # Installed on top of the Kaggle GPU image (torch/CUDA come from the image and are not reinstalled).
 # transformers / huggingface_hub are pinned by the manual's shared conventions (same pins as the
 # course data repository's requirements-public.txt). Exact resolved versions of everything else are
-# saved per session in results/env/ (pip freeze) and summarised in requirements-lock.txt.
+# saved per session in results/env/ (pip freeze) and pinned for the reported runs in requirements-lock.txt.
 transformers==4.57.1
 huggingface_hub==0.36.2
 datasets>=3,<5

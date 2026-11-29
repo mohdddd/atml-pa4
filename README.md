@@ -22,20 +22,23 @@ pa4/task3/             Task 3 package: specdec (exact speculative sampler, targe
                        pipeline, aggregate, estimate
 configs/task1/, configs/task2/, configs/task3/  every setting used for reported numbers (resolved copies next to each result folder)
 splits/common/         locked public selections from the course data repo + HF revision lock + manifest
+splits/task3/          Task 3 prompt IDs (800-prompt distillation pool, 120 held-out prompts, template families)
 results/task1/<cond>/  metrics.json, resources.json, diag.json, extra.json, ppl_*.jsonl.gz, hellaswag.jsonl.gz
 results/task1/summary/ summary.md + CSVs (conditions, bootstrap, per-projection / block errors, candidates)
 results/env/           Kaggle environment report and pip freeze
 figures/task1/         figures generated from saved results
 docs/                  per-task notes: settings, design choices, evidence map, caveats
 kaggle/                generated Kaggle notebooks (python kaggle/make_notebooks.py)
-scripts/               data preparation, environment report, tiny local test model
+scripts/               data preparation, environment report, tiny local test models, supplied bank-script probe,
+                       per-task audits against the manual (task1_audit.py, task2_audit.py, task3_audit.py)
 tests/                 unit tests (python -m pytest tests -q)
 ```
 
 ## Environment
 Kaggle GPU image (2× Tesla T4, Python 3.13, torch 2.11.0+cu130, CUDA 13.0) plus `requirements.txt`
-(`transformers==4.57.1`, `huggingface_hub==0.36.2` as required by the manual's shared conventions). The exact
-resolved environment of the runs is in `results/env/kaggle_t4_env.json` and `results/env/kaggle_t4_pip_freeze.txt`.
+(`transformers==4.57.1`, `huggingface_hub==0.36.2` as required by the manual's shared conventions; `peft==0.17.1` for
+Task 3). `requirements-lock.txt` pins the exact versions of every package used in the reported runs; the full resolved
+environment is in `results/env/kaggle_t4_env.json` and `results/env/kaggle_t4_pip_freeze.txt`.
 Model and dataset commits are locked in `splits/common/local_source_revisions.json`.
 
 ## Data
@@ -69,7 +72,8 @@ Contents read/write on this repo) and `HF_TOKEN`. The bootstrap cell clones this
 **Reproduce:** `kaggle/11_task1_full.ipynb`, i.e. `python -m pa4.task1.pipeline run` on a 2-GPU machine (queue
 `prune` on GPU 0, `quant` on GPU 1; or `python -m pa4.task1.pipeline worker --queue prune|quant`), then
 `python -m pa4.task1.pipeline aggregate` (CPU; rebuilds `results/task1/summary/` and `figures/task1/` from the
-saved files only, deterministically).
+saved files only, deterministically). Audit against the manual from the result files:
+`python scripts/task1_audit.py` (→ `results/task1/summary/audit.json`, 73 checks).
 
 | Output | Content |
 |---|---|

@@ -1,0 +1,371 @@
+{
+ "n_checks": 73,
+ "n_pass": 73,
+ "checks": [
+  {
+   "check": "model: Qwen/Qwen2.5-1.5B base, FP16, SDPA, revision recorded",
+   "pass": true,
+   "detail": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  {
+   "check": "environment: torch / transformers / CUDA device recorded",
+   "pass": true,
+   "detail": "('2.11.0+cu130', 'Tesla T4', '4.57.1')"
+  },
+  {
+   "check": "step 1: eligible matrices (7 per block x 28) and tied weights counted once",
+   "pass": true,
+   "detail": "1543714304"
+  },
+  {
+   "check": "step 1: perplexity scoring verified against HF loss; 50,000 scored tokens per suite",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 1: HellaSwag 2,000 examples x 4 endings, format recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calibration: 128 x 512 C4 manifest; development 32 sequences",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "all required conditions present (FP16, P1/P2 x 3, P3 x 2, Q1/Q2 x 3, Q3 x 2, 2:4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "both perplexity suites with N = 50,000 and mean NLL for every condition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "HellaSwag 2,000 for FP16, the three 50 % pruning methods and all INT4 / INT3 quantization variants",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "paired 512-example HellaSwag diagnostic for every condition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "acc and acc_norm reported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "per-example outputs saved (perplexity windows, HellaSwag candidate scores)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "resolved config saved next to every result",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p1_s25: achieved eligible sparsity 0.25",
+   "pass": true,
+   "detail": "0.25"
+  },
+  {
+   "check": "p1_s50: achieved eligible sparsity 0.5",
+   "pass": true,
+   "detail": "0.5"
+  },
+  {
+   "check": "p1_s75: achieved eligible sparsity 0.75",
+   "pass": true,
+   "detail": "0.75"
+  },
+  {
+   "check": "p2_s25: achieved eligible sparsity 0.25",
+   "pass": true,
+   "detail": "0.25"
+  },
+  {
+   "check": "p2_s50: achieved eligible sparsity 0.5",
+   "pass": true,
+   "detail": "0.5"
+  },
+  {
+   "check": "p2_s75: achieved eligible sparsity 0.75",
+   "pass": true,
+   "detail": "0.75"
+  },
+  {
+   "check": "p3_s50: achieved eligible sparsity 0.5",
+   "pass": true,
+   "detail": "0.5"
+  },
+  {
+   "check": "p3_s75: achieved eligible sparsity 0.75",
+   "pass": true,
+   "detail": "0.75"
+  },
+  {
+   "check": "p2_24: achieved eligible sparsity 0.5",
+   "pass": true,
+   "detail": "0.5"
+  },
+  {
+   "check": "p3_s50: zeroed eligible weights match P1/P2 exactly",
+   "pass": true,
+   "detail": "(655097856, 655097856)"
+  },
+  {
+   "check": "p3_s50: every allocation unit within [0.10, 0.85]",
+   "pass": true,
+   "detail": "(0.38627729874050565, 0.5462772987405057)"
+  },
+  {
+   "check": "p3_s50: selection made on calibration / development data only",
+   "pass": true,
+   "detail": "owl_M7"
+  },
+  {
+   "check": "p3_s75: zeroed eligible weights match P1/P2 exactly",
+   "pass": true,
+   "detail": "(982646784, 982646784)"
+  },
+  {
+   "check": "p3_s75: every allocation unit within [0.10, 0.85]",
+   "pass": true,
+   "detail": "(0.5680318875504184, 0.8080318875504184)"
+  },
+  {
+   "check": "p3_s75: selection made on calibration / development data only",
+   "pass": true,
+   "detail": "isolated_block_error"
+  },
+  {
+   "check": "P3 development candidates retained",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "layer-output error on calibration activations per condition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b8: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b4: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b3: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b8: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b4: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b3: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int4: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int3: packed bytes incl. metadata recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b8: AWQ full-precision rescaling preserves outputs before rounding; alpha grid recorded",
+   "pass": true,
+   "detail": "1.7586401099833893e-06"
+  },
+  {
+   "check": "q2_b4: AWQ full-precision rescaling preserves outputs before rounding; alpha grid recorded",
+   "pass": true,
+   "detail": "1.876511760201538e-06"
+  },
+  {
+   "check": "q2_b3: AWQ full-precision rescaling preserves outputs before rounding; alpha grid recorded",
+   "pass": true,
+   "detail": "1.8034481854556361e-06"
+  },
+  {
+   "check": "q3_int4: total packed bytes <= q2_b4 budget",
+   "pass": true,
+   "detail": "(1147576192, 1147724800)"
+  },
+  {
+   "check": "q3_int4: bits in {2,3,4,8}, exact assignment recorded for all 196 matrices",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int4: selected on the development set",
+   "pass": true,
+   "detail": "min development-set mean NLL over sensitivity measures (ties: name)"
+  },
+  {
+   "check": "q3_int3: total packed bytes <= q2_b3 budget",
+   "pass": true,
+   "detail": "(982522240, 982670848)"
+  },
+  {
+   "check": "q3_int3: bits in {2,3,4,8}, exact assignment recorded for all 196 matrices",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int3: selected on the development set",
+   "pass": true,
+   "detail": "min development-set mean NLL over sensitivity measures (ties: name)"
+  },
+  {
+   "check": "Q3 development candidates and sensitivity retained",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fp16: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p1_s25: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p1_s50: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p1_s75: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p2_s25: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p2_s50: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p2_s75: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p3_s50: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p3_s75: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b8: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b4: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q1_b3: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b8: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b4: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q2_b3: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int4: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "q3_int3: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "p2_24: prefill 512 / 2048 and 64-token decode, >= 5 warmed-up reps, ms, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "storage: dense FP16 and 1-bit-mask + 16-bit-nonzero sparse estimate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "compression / calibration time recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "paired 95 % bootstrap for P3 - P2 and Q3 - Q2 (windows for PPL, examples for HellaSwag)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "compact summary of all conditions with paired changes from FP16",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "qualitative fixed selection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figures: sensitivity / allocation maps, calibration vs held-out, quality vs sparsity / bytes",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "every job finished",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

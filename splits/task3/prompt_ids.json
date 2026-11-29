@@ -1,0 +1,5887 @@
+{
+ "description": "Task 3 prompt IDs: 800-prompt distillation pool (500 GSM8K train + 300 short-form train) and the 120 held-out prompts (index j = bank / benchmark order). Texts come from splits/common/public_locked/gsm8k_*_locked.jsonl.gz and the course data repo data/short_form/*.jsonl; template = answer/number/month/code-masked prompt pattern used for the familiar/shifted check.",
+ "train": [
+  {
+   "id": "GSM8K-train-0000",
+   "category": "math",
+   "index": 0,
+   "source_row_index": 20
+  },
+  {
+   "id": "GSM8K-train-0001",
+   "category": "math",
+   "index": 1,
+   "source_row_index": 31
+  },
+  {
+   "id": "GSM8K-train-0002",
+   "category": "math",
+   "index": 2,
+   "source_row_index": 45
+  },
+  {
+   "id": "GSM8K-train-0003",
+   "category": "math",
+   "index": 3,
+   "source_row_index": 47
+  },
+  {
+   "id": "GSM8K-train-0004",
+   "category": "math",
+   "index": 4,
+   "source_row_index": 66
+  },
+  {
+   "id": "GSM8K-train-0005",
+   "category": "math",
+   "index": 5,
+   "source_row_index": 101
+  },
+  {
+   "id": "GSM8K-train-0006",
+   "category": "math",
+   "index": 6,
+   "source_row_index": 103
+  },
+  {
+   "id": "GSM8K-train-0007",
+   "category": "math",
+   "index": 7,
+   "source_row_index": 105
+  },
+  {
+   "id": "GSM8K-train-0008",
+   "category": "math",
+   "index": 8,
+   "source_row_index": 129
+  },
+  {
+   "id": "GSM8K-train-0009",
+   "category": "math",
+   "index": 9,
+   "source_row_index": 147
+  },
+  {
+   "id": "GSM8K-train-0010",
+   "category": "math",
+   "index": 10,
+   "source_row_index": 148
+  },
+  {
+   "id": "GSM8K-train-0011",
+   "category": "math",
+   "index": 11,
+   "source_row_index": 159
+  },
+  {
+   "id": "GSM8K-train-0012",
+   "category": "math",
+   "index": 12,
+   "source_row_index": 164
+  },
+  {
+   "id": "GSM8K-train-0013",
+   "category": "math",
+   "index": 13,
+   "source_row_index": 179
+  },
+  {
+   "id": "GSM8K-train-0014",
+   "category": "math",
+   "index": 14,
+   "source_row_index": 212
+  },
+  {
+   "id": "GSM8K-train-0015",
+   "category": "math",
+   "index": 15,
+   "source_row_index": 218
+  },
+  {
+   "id": "GSM8K-train-0016",
+   "category": "math",
+   "index": 16,
+   "source_row_index": 223
+  },
+  {
+   "id": "GSM8K-train-0017",
+   "category": "math",
+   "index": 17,
+   "source_row_index": 281
+  },
+  {
+   "id": "GSM8K-train-0018",
+   "category": "math",
+   "index": 18,
+   "source_row_index": 283
+  },
+  {
+   "id": "GSM8K-train-0019",
+   "category": "math",
+   "index": 19,
+   "source_row_index": 284
+  },
+  {
+   "id": "GSM8K-train-0020",
+   "category": "math",
+   "index": 20,
+   "source_row_index": 305
+  },
+  {
+   "id": "GSM8K-train-0021",
+   "category": "math",
+   "index": 21,
+   "source_row_index": 311
+  },
+  {
+   "id": "GSM8K-train-0022",
+   "category": "math",
+   "index": 22,
+   "source_row_index": 315
+  },
+  {
+   "id": "GSM8K-train-0023",
+   "category": "math",
+   "index": 23,
+   "source_row_index": 373
+  },
+  {
+   "id": "GSM8K-train-0024",
+   "category": "math",
+   "index": 24,
+   "source_row_index": 384
+  },
+  {
+   "id": "GSM8K-train-0025",
+   "category": "math",
+   "index": 25,
+   "source_row_index": 415
+  },
+  {
+   "id": "GSM8K-train-0026",
+   "category": "math",
+   "index": 26,
+   "source_row_index": 421
+  },
+  {
+   "id": "GSM8K-train-0027",
+   "category": "math",
+   "index": 27,
+   "source_row_index": 437
+  },
+  {
+   "id": "GSM8K-train-0028",
+   "category": "math",
+   "index": 28,
+   "source_row_index": 465
+  },
+  {
+   "id": "GSM8K-train-0029",
+   "category": "math",
+   "index": 29,
+   "source_row_index": 495
+  },
+  {
+   "id": "GSM8K-train-0030",
+   "category": "math",
+   "index": 30,
+   "source_row_index": 500
+  },
+  {
+   "id": "GSM8K-train-0031",
+   "category": "math",
+   "index": 31,
+   "source_row_index": 527
+  },
+  {
+   "id": "GSM8K-train-0032",
+   "category": "math",
+   "index": 32,
+   "source_row_index": 537
+  },
+  {
+   "id": "GSM8K-train-0033",
+   "category": "math",
+   "index": 33,
+   "source_row_index": 550
+  },
+  {
+   "id": "GSM8K-train-0034",
+   "category": "math",
+   "index": 34,
+   "source_row_index": 553
+  },
+  {
+   "id": "GSM8K-train-0035",
+   "category": "math",
+   "index": 35,
+   "source_row_index": 559
+  },
+  {
+   "id": "GSM8K-train-0036",
+   "category": "math",
+   "index": 36,
+   "source_row_index": 561
+  },
+  {
+   "id": "GSM8K-train-0037",
+   "category": "math",
+   "index": 37,
+   "source_row_index": 583
+  },
+  {
+   "id": "GSM8K-train-0038",
+   "category": "math",
+   "index": 38,
+   "source_row_index": 585
+  },
+  {
+   "id": "GSM8K-train-0039",
+   "category": "math",
+   "index": 39,
+   "source_row_index": 586
+  },
+  {
+   "id": "GSM8K-train-0040",
+   "category": "math",
+   "index": 40,
+   "source_row_index": 587
+  },
+  {
+   "id": "GSM8K-train-0041",
+   "category": "math",
+   "index": 41,
+   "source_row_index": 588
+  },
+  {
+   "id": "GSM8K-train-0042",
+   "category": "math",
+   "index": 42,
+   "source_row_index": 614
+  },
+  {
+   "id": "GSM8K-train-0043",
+   "category": "math",
+   "index": 43,
+   "source_row_index": 619
+  },
+  {
+   "id": "GSM8K-train-0044",
+   "category": "math",
+   "index": 44,
+   "source_row_index": 649
+  },
+  {
+   "id": "GSM8K-train-0045",
+   "category": "math",
+   "index": 45,
+   "source_row_index": 653
+  },
+  {
+   "id": "GSM8K-train-0046",
+   "category": "math",
+   "index": 46,
+   "source_row_index": 747
+  },
+  {
+   "id": "GSM8K-train-0047",
+   "category": "math",
+   "index": 47,
+   "source_row_index": 756
+  },
+  {
+   "id": "GSM8K-train-0048",
+   "category": "math",
+   "index": 48,
+   "source_row_index": 759
+  },
+  {
+   "id": "GSM8K-train-0049",
+   "category": "math",
+   "index": 49,
+   "source_row_index": 762
+  },
+  {
+   "id": "GSM8K-train-0050",
+   "category": "math",
+   "index": 50,
+   "source_row_index": 772
+  },
+  {
+   "id": "GSM8K-train-0051",
+   "category": "math",
+   "index": 51,
+   "source_row_index": 777
+  },
+  {
+   "id": "GSM8K-train-0052",
+   "category": "math",
+   "index": 52,
+   "source_row_index": 815
+  },
+  {
+   "id": "GSM8K-train-0053",
+   "category": "math",
+   "index": 53,
+   "source_row_index": 821
+  },
+  {
+   "id": "GSM8K-train-0054",
+   "category": "math",
+   "index": 54,
+   "source_row_index": 824
+  },
+  {
+   "id": "GSM8K-train-0055",
+   "category": "math",
+   "index": 55,
+   "source_row_index": 837
+  },
+  {
+   "id": "GSM8K-train-0056",
+   "category": "math",
+   "index": 56,
+   "source_row_index": 855
+  },
+  {
+   "id": "GSM8K-train-0057",
+   "category": "math",
+   "index": 57,
+   "source_row_index": 860
+  },
+  {
+   "id": "GSM8K-train-0058",
+   "category": "math",
+   "index": 58,
+   "source_row_index": 865
+  },
+  {
+   "id": "GSM8K-train-0059",
+   "category": "math",
+   "index": 59,
+   "source_row_index": 904
+  },
+  {
+   "id": "GSM8K-train-0060",
+   "category": "math",
+   "index": 60,
+   "source_row_index": 923
+  },
+  {
+   "id": "GSM8K-train-0061",
+   "category": "math",
+   "index": 61,
+   "source_row_index": 958
+  },
+  {
+   "id": "GSM8K-train-0062",
+   "category": "math",
+   "index": 62,
+   "source_row_index": 985
+  },
+  {
+   "id": "GSM8K-train-0063",
+   "category": "math",
+   "index": 63,
+   "source_row_index": 1026
+  },
+  {
+   "id": "GSM8K-train-0064",
+   "category": "math",
+   "index": 64,
+   "source_row_index": 1027
+  },
+  {
+   "id": "GSM8K-train-0065",
+   "category": "math",
+   "index": 65,
+   "source_row_index": 1028
+  },
+  {
+   "id": "GSM8K-train-0066",
+   "category": "math",
+   "index": 66,
+   "source_row_index": 1029
+  },
+  {
+   "id": "GSM8K-train-0067",
+   "category": "math",
+   "index": 67,
+   "source_row_index": 1034
+  },
+  {
+   "id": "GSM8K-train-0068",
+   "category": "math",
+   "index": 68,
+   "source_row_index": 1055
+  },
+  {
+   "id": "GSM8K-train-0069",
+   "category": "math",
+   "index": 69,
+   "source_row_index": 1059
+  },
+  {
+   "id": "GSM8K-train-0070",
+   "category": "math",
+   "index": 70,
+   "source_row_index": 1065
+  },
+  {
+   "id": "GSM8K-train-0071",
+   "category": "math",
+   "index": 71,
+   "source_row_index": 1068
+  },
+  {
+   "id": "GSM8K-train-0072",
+   "category": "math",
+   "index": 72,
+   "source_row_index": 1070
+  },
+  {
+   "id": "GSM8K-train-0073",
+   "category": "math",
+   "index": 73,
+   "source_row_index": 1082
+  },
+  {
+   "id": "GSM8K-train-0074",
+   "category": "math",
+   "index": 74,
+   "source_row_index": 1085
+  },
+  {
+   "id": "GSM8K-train-0075",
+   "category": "math",
+   "index": 75,
+   "source_row_index": 1089
+  },
+  {
+   "id": "GSM8K-train-0076",
+   "category": "math",
+   "index": 76,
+   "source_row_index": 1090
+  },
+  {
+   "id": "GSM8K-train-0077",
+   "category": "math",
+   "index": 77,
+   "source_row_index": 1093
+  },
+  {
+   "id": "GSM8K-train-0078",
+   "category": "math",
+   "index": 78,
+   "source_row_index": 1106
+  },
+  {
+   "id": "GSM8K-train-0079",
+   "category": "math",
+   "index": 79,
+   "source_row_index": 1110
+  },
+  {
+   "id": "GSM8K-train-0080",
+   "category": "math",
+   "index": 80,
+   "source_row_index": 1117
+  },
+  {
+   "id": "GSM8K-train-0081",
+   "category": "math",
+   "index": 81,
+   "source_row_index": 1130
+  },
+  {
+   "id": "GSM8K-train-0082",
+   "category": "math",
+   "index": 82,
+   "source_row_index": 1144
+  },
+  {
+   "id": "GSM8K-train-0083",
+   "category": "math",
+   "index": 83,
+   "source_row_index": 1175
+  },
+  {
+   "id": "GSM8K-train-0084",
+   "category": "math",
+   "index": 84,
+   "source_row_index": 1190
+  },
+  {
+   "id": "GSM8K-train-0085",
+   "category": "math",
+   "index": 85,
+   "source_row_index": 1193
+  },
+  {
+   "id": "GSM8K-train-0086",
+   "category": "math",
+   "index": 86,
+   "source_row_index": 1195
+  },
+  {
+   "id": "GSM8K-train-0087",
+   "category": "math",
+   "index": 87,
+   "source_row_index": 1200
+  },
+  {
+   "id": "GSM8K-train-0088",
+   "category": "math",
+   "index": 88,
+   "source_row_index": 1211
+  },
+  {
+   "id": "GSM8K-train-0089",
+   "category": "math",
+   "index": 89,
+   "source_row_index": 1214
+  },
+  {
+   "id": "GSM8K-train-0090",
+   "category": "math",
+   "index": 90,
+   "source_row_index": 1225
+  },
+  {
+   "id": "GSM8K-train-0091",
+   "category": "math",
+   "index": 91,
+   "source_row_index": 1247
+  },
+  {
+   "id": "GSM8K-train-0092",
+   "category": "math",
+   "index": 92,
+   "source_row_index": 1316
+  },
+  {
+   "id": "GSM8K-train-0093",
+   "category": "math",
+   "index": 93,
+   "source_row_index": 1350
+  },
+  {
+   "id": "GSM8K-train-0094",
+   "category": "math",
+   "index": 94,
+   "source_row_index": 1352
+  },
+  {
+   "id": "GSM8K-train-0095",
+   "category": "math",
+   "index": 95,
+   "source_row_index": 1369
+  },
+  {
+   "id": "GSM8K-train-0096",
+   "category": "math",
+   "index": 96,
+   "source_row_index": 1380
+  },
+  {
+   "id": "GSM8K-train-0097",
+   "category": "math",
+   "index": 97,
+   "source_row_index": 1388
+  },
+  {
+   "id": "GSM8K-train-0098",
+   "category": "math",
+   "index": 98,
+   "source_row_index": 1407
+  },
+  {
+   "id": "GSM8K-train-0099",
+   "category": "math",
+   "index": 99,
+   "source_row_index": 1410
+  },
+  {
+   "id": "GSM8K-train-0100",
+   "category": "math",
+   "index": 100,
+   "source_row_index": 1423
+  },
+  {
+   "id": "GSM8K-train-0101",
+   "category": "math",
+   "index": 101,
+   "source_row_index": 1440
+  },
+  {
+   "id": "GSM8K-train-0102",
+   "category": "math",
+   "index": 102,
+   "source_row_index": 1471
+  },
+  {
+   "id": "GSM8K-train-0103",
+   "category": "math",
+   "index": 103,
+   "source_row_index": 1486
+  },
+  {
+   "id": "GSM8K-train-0104",
+   "category": "math",
+   "index": 104,
+   "source_row_index": 1493
+  },
+  {
+   "id": "GSM8K-train-0105",
+   "category": "math",
+   "index": 105,
+   "source_row_index": 1505
+  },
+  {
+   "id": "GSM8K-train-0106",
+   "category": "math",
+   "index": 106,
+   "source_row_index": 1532
+  },
+  {
+   "id": "GSM8K-train-0107",
+   "category": "math",
+   "index": 107,
+   "source_row_index": 1538
+  },
+  {
+   "id": "GSM8K-train-0108",
+   "category": "math",
+   "index": 108,
+   "source_row_index": 1541
+  },
+  {
+   "id": "GSM8K-train-0109",
+   "category": "math",
+   "index": 109,
+   "source_row_index": 1561
+  },
+  {
+   "id": "GSM8K-train-0110",
+   "category": "math",
+   "index": 110,
+   "source_row_index": 1586
+  },
+  {
+   "id": "GSM8K-train-0111",
+   "category": "math",
+   "index": 111,
+   "source_row_index": 1602
+  },
+  {
+   "id": "GSM8K-train-0112",
+   "category": "math",
+   "index": 112,
+   "source_row_index": 1651
+  },
+  {
+   "id": "GSM8K-train-0113",
+   "category": "math",
+   "index": 113,
+   "source_row_index": 1653
+  },
+  {
+   "id": "GSM8K-train-0114",
+   "category": "math",
+   "index": 114,
+   "source_row_index": 1661
+  },
+  {
+   "id": "GSM8K-train-0115",
+   "category": "math",
+   "index": 115,
+   "source_row_index": 1702
+  },
+  {
+   "id": "GSM8K-train-0116",
+   "category": "math",
+   "index": 116,
+   "source_row_index": 1715
+  },
+  {
+   "id": "GSM8K-train-0117",
+   "category": "math",
+   "index": 117,
+   "source_row_index": 1720
+  },
+  {
+   "id": "GSM8K-train-0118",
+   "category": "math",
+   "index": 118,
+   "source_row_index": 1753
+  },
+  {
+   "id": "GSM8K-train-0119",
+   "category": "math",
+   "index": 119,
+   "source_row_index": 1784
+  },
+  {
+   "id": "GSM8K-train-0120",
+   "category": "math",
+   "index": 120,
+   "source_row_index": 1806
+  },
+  {
+   "id": "GSM8K-train-0121",
+   "category": "math",
+   "index": 121,
+   "source_row_index": 1829
+  },
+  {
+   "id": "GSM8K-train-0122",
+   "category": "math",
+   "index": 122,
+   "source_row_index": 1837
+  },
+  {
+   "id": "GSM8K-train-0123",
+   "category": "math",
+   "index": 123,
+   "source_row_index": 1842
+  },
+  {
+   "id": "GSM8K-train-0124",
+   "category": "math",
+   "index": 124,
+   "source_row_index": 1844
+  },
+  {
+   "id": "GSM8K-train-0125",
+   "category": "math",
+   "index": 125,
+   "source_row_index": 1845
+  },
+  {
+   "id": "GSM8K-train-0126",
+   "category": "math",
+   "index": 126,
+   "source_row_index": 1867
+  },
+  {
+   "id": "GSM8K-train-0127",
+   "category": "math",
+   "index": 127,
+   "source_row_index": 1871
+  },
+  {
+   "id": "GSM8K-train-0128",
+   "category": "math",
+   "index": 128,
+   "source_row_index": 1884
+  },
+  {
+   "id": "GSM8K-train-0129",
+   "category": "math",
+   "index": 129,
+   "source_row_index": 1906
+  },
+  {
+   "id": "GSM8K-train-0130",
+   "category": "math",
+   "index": 130,
+   "source_row_index": 1926
+  },
+  {
+   "id": "GSM8K-train-0131",
+   "category": "math",
+   "index": 131,
+   "source_row_index": 1939
+  },
+  {
+   "id": "GSM8K-train-0132",
+   "category": "math",
+   "index": 132,
+   "source_row_index": 1949
+  },
+  {
+   "id": "GSM8K-train-0133",
+   "category": "math",
+   "index": 133,
+   "source_row_index": 1997
+  },
+  {
+   "id": "GSM8K-train-0134",
+   "category": "math",
+   "index": 134,
+   "source_row_index": 2003
+  },
+  {
+   "id": "GSM8K-train-0135",
+   "category": "math",
+   "index": 135,
+   "source_row_index": 2013
+  },
+  {
+   "id": "GSM8K-train-0136",
+   "category": "math",
+   "index": 136,
+   "source_row_index": 2018
+  },
+  {
+   "id": "GSM8K-train-0137",
+   "category": "math",
+   "index": 137,
+   "source_row_index": 2065
+  },
+  {
+   "id": "GSM8K-train-0138",
+   "category": "math",
+   "index": 138,
+   "source_row_index": 2082
+  },
+  {
+   "id": "GSM8K-train-0139",
+   "category": "math",
+   "index": 139,
+   "source_row_index": 2087
+  },
+  {
+   "id": "GSM8K-train-0140",
+   "category": "math",
+   "index": 140,
+   "source_row_index": 2094
+  },
+  {
+   "id": "GSM8K-train-0141",
+   "category": "math",
+   "index": 141,
+   "source_row_index": 2112
+  },
+  {
+   "id": "GSM8K-train-0142",
+   "category": "math",
+   "index": 142,
+   "source_row_index": 2116
+  },
+  {
+   "id": "GSM8K-train-0143",
+   "category": "math",
+   "index": 143,
+   "source_row_index": 2118
+  },
+  {
+   "id": "GSM8K-train-0144",
+   "category": "math",
+   "index": 144,
+   "source_row_index": 2174
+  },
+  {
+   "id": "GSM8K-train-0145",
+   "category": "math",
+   "index": 145,
+   "source_row_index": 2178
+  },
+  {
+   "id": "GSM8K-train-0146",
+   "category": "math",
+   "index": 146,
+   "source_row_index": 2182
+  },
+  {
+   "id": "GSM8K-train-0147",
+   "category": "math",
+   "index": 147,
+   "source_row_index": 2215
+  },
+  {
+   "id": "GSM8K-train-0148",
+   "category": "math",
+   "index": 148,
+   "source_row_index": 2219
+  },
+  {
+   "id": "GSM8K-train-0149",
+   "category": "math",
+   "index": 149,
+   "source_row_index": 2240
+  },
+  {
+   "id": "GSM8K-train-0150",
+   "category": "math",
+   "index": 150,
+   "source_row_index": 2252
+  },
+  {
+   "id": "GSM8K-train-0151",
+   "category": "math",
+   "index": 151,
+   "source_row_index": 2261
+  },
+  {
+   "id": "GSM8K-train-0152",
+   "category": "math",
+   "index": 152,
+   "source_row_index": 2281
+  },
+  {
+   "id": "GSM8K-train-0153",
+   "category": "math",
+   "index": 153,
+   "source_row_index": 2286
+  },
+  {
+   "id": "GSM8K-train-0154",
+   "category": "math",
+   "index": 154,
+   "source_row_index": 2323
+  },
+  {
+   "id": "GSM8K-train-0155",
+   "category": "math",
+   "index": 155,
+   "source_row_index": 2385
+  },
+  {
+   "id": "GSM8K-train-0156",
+   "category": "math",
+   "index": 156,
+   "source_row_index": 2398
+  },
+  {
+   "id": "GSM8K-train-0157",
+   "category": "math",
+   "index": 157,
+   "source_row_index": 2423
+  },
+  {
+   "id": "GSM8K-train-0158",
+   "category": "math",
+   "index": 158,
+   "source_row_index": 2444
+  },
+  {
+   "id": "GSM8K-train-0159",
+   "category": "math",
+   "index": 159,
+   "source_row_index": 2447
+  },
+  {
+   "id": "GSM8K-train-0160",
+   "category": "math",
+   "index": 160,
+   "source_row_index": 2460
+  },
+  {
+   "id": "GSM8K-train-0161",
+   "category": "math",
+   "index": 161,
+   "source_row_index": 2461
+  },
+  {
+   "id": "GSM8K-train-0162",
+   "category": "math",
+   "index": 162,
+   "source_row_index": 2477
+  },
+  {
+   "id": "GSM8K-train-0163",
+   "category": "math",
+   "index": 163,
+   "source_row_index": 2484
+  },
+  {
+   "id": "GSM8K-train-0164",
+   "category": "math",
+   "index": 164,
+   "source_row_index": 2485
+  },
+  {
+   "id": "GSM8K-train-0165",
+   "category": "math",
+   "index": 165,
+   "source_row_index": 2486
+  },
+  {
+   "id": "GSM8K-train-0166",
+   "category": "math",
+   "index": 166,
+   "source_row_index": 2506
+  },
+  {
+   "id": "GSM8K-train-0167",
+   "category": "math",
+   "index": 167,
+   "source_row_index": 2509
+  },
+  {
+   "id": "GSM8K-train-0168",
+   "category": "math",
+   "index": 168,
+   "source_row_index": 2510
+  },
+  {
+   "id": "GSM8K-train-0169",
+   "category": "math",
+   "index": 169,
+   "source_row_index": 2511
+  },
+  {
+   "id": "GSM8K-train-0170",
+   "category": "math",
+   "index": 170,
+   "source_row_index": 2519
+  },
+  {
+   "id": "GSM8K-train-0171",
+   "category": "math",
+   "index": 171,
+   "source_row_index": 2524
+  },
+  {
+   "id": "GSM8K-train-0172",
+   "category": "math",
+   "index": 172,
+   "source_row_index": 2535
+  },
+  {
+   "id": "GSM8K-train-0173",
+   "category": "math",
+   "index": 173,
+   "source_row_index": 2555
+  },
+  {
+   "id": "GSM8K-train-0174",
+   "category": "math",
+   "index": 174,
+   "source_row_index": 2561
+  },
+  {
+   "id": "GSM8K-train-0175",
+   "category": "math",
+   "index": 175,
+   "source_row_index": 2563
+  },
+  {
+   "id": "GSM8K-train-0176",
+   "category": "math",
+   "index": 176,
+   "source_row_index": 2601
+  },
+  {
+   "id": "GSM8K-train-0177",
+   "category": "math",
+   "index": 177,
+   "source_row_index": 2642
+  },
+  {
+   "id": "GSM8K-train-0178",
+   "category": "math",
+   "index": 178,
+   "source_row_index": 2657
+  },
+  {
+   "id": "GSM8K-train-0179",
+   "category": "math",
+   "index": 179,
+   "source_row_index": 2661
+  },
+  {
+   "id": "GSM8K-train-0180",
+   "category": "math",
+   "index": 180,
+   "source_row_index": 2688
+  },
+  {
+   "id": "GSM8K-train-0181",
+   "category": "math",
+   "index": 181,
+   "source_row_index": 2689
+  },
+  {
+   "id": "GSM8K-train-0182",
+   "category": "math",
+   "index": 182,
+   "source_row_index": 2711
+  },
+  {
+   "id": "GSM8K-train-0183",
+   "category": "math",
+   "index": 183,
+   "source_row_index": 2740
+  },
+  {
+   "id": "GSM8K-train-0184",
+   "category": "math",
+   "index": 184,
+   "source_row_index": 2762
+  },
+  {
+   "id": "GSM8K-train-0185",
+   "category": "math",
+   "index": 185,
+   "source_row_index": 2765
+  },
+  {
+   "id": "GSM8K-train-0186",
+   "category": "math",
+   "index": 186,
+   "source_row_index": 2782
+  },
+  {
+   "id": "GSM8K-train-0187",
+   "category": "math",
+   "index": 187,
+   "source_row_index": 2801
+  },
+  {
+   "id": "GSM8K-train-0188",
+   "category": "math",
+   "index": 188,
+   "source_row_index": 2803
+  },
+  {
+   "id": "GSM8K-train-0189",
+   "category": "math",
+   "index": 189,
+   "source_row_index": 2836
+  },
+  {
+   "id": "GSM8K-train-0190",
+   "category": "math",
+   "index": 190,
+   "source_row_index": 2854
+  },
+  {
+   "id": "GSM8K-train-0191",
+   "category": "math",
+   "index": 191,
+   "source_row_index": 2856
+  },
+  {
+   "id": "GSM8K-train-0192",
+   "category": "math",
+   "index": 192,
+   "source_row_index": 2873
+  },
+  {
+   "id": "GSM8K-train-0193",
+   "category": "math",
+   "index": 193,
+   "source_row_index": 2877
+  },
+  {
+   "id": "GSM8K-train-0194",
+   "category": "math",
+   "index": 194,
+   "source_row_index": 2879
+  },
+  {
+   "id": "GSM8K-train-0195",
+   "category": "math",
+   "index": 195,
+   "source_row_index": 2880
+  },
+  {
+   "id": "GSM8K-train-0196",
+   "category": "math",
+   "index": 196,
+   "source_row_index": 2887
+  },
+  {
+   "id": "GSM8K-train-0197",
+   "category": "math",
+   "index": 197,
+   "source_row_index": 2893
+  },
+  {
+   "id": "GSM8K-train-0198",
+   "category": "math",
+   "index": 198,
+   "source_row_index": 2902
+  },
+  {
+   "id": "GSM8K-train-0199",
+   "category": "math",
+   "index": 199,
+   "source_row_index": 2939
+  },
+  {
+   "id": "GSM8K-train-0200",
+   "category": "math",
+   "index": 200,
+   "source_row_index": 2943
+  },
+  {
+   "id": "GSM8K-train-0201",
+   "category": "math",
+   "index": 201,
+   "source_row_index": 2947
+  },
+  {
+   "id": "GSM8K-train-0202",
+   "category": "math",
+   "index": 202,
+   "source_row_index": 2949
+  },
+  {
+   "id": "GSM8K-train-0203",
+   "category": "math",
+   "index": 203,
+   "source_row_index": 2968
+  },
+  {
+   "id": "GSM8K-train-0204",
+   "category": "math",
+   "index": 204,
+   "source_row_index": 2983
+  },
+  {
+   "id": "GSM8K-train-0205",
+   "category": "math",
+   "index": 205,
+   "source_row_index": 2984
+  },
+  {
+   "id": "GSM8K-train-0206",
+   "category": "math",
+   "index": 206,
+   "source_row_index": 2998
+  },
+  {
+   "id": "GSM8K-train-0207",
+   "category": "math",
+   "index": 207,
+   "source_row_index": 2999
+  },
+  {
+   "id": "GSM8K-train-0208",
+   "category": "math",
+   "index": 208,
+   "source_row_index": 3005
+  },
+  {
+   "id": "GSM8K-train-0209",
+   "category": "math",
+   "index": 209,
+   "source_row_index": 3022
+  },
+  {
+   "id": "GSM8K-train-0210",
+   "category": "math",
+   "index": 210,
+   "source_row_index": 3028
+  },
+  {
+   "id": "GSM8K-train-0211",
+   "category": "math",
+   "index": 211,
+   "source_row_index": 3034
+  },
+  {
+   "id": "GSM8K-train-0212",
+   "category": "math",
+   "index": 212,
+   "source_row_index": 3041
+  },
+  {
+   "id": "GSM8K-train-0213",
+   "category": "math",
+   "index": 213,
+   "source_row_index": 3060
+  },
+  {
+   "id": "GSM8K-train-0214",
+   "category": "math",
+   "index": 214,
+   "source_row_index": 3083
+  },
+  {
+   "id": "GSM8K-train-0215",
+   "category": "math",
+   "index": 215,
+   "source_row_index": 3107
+  },
+  {
+   "id": "GSM8K-train-0216",
+   "category": "math",
+   "index": 216,
+   "source_row_index": 3159
+  },
+  {
+   "id": "GSM8K-train-0217",
+   "category": "math",
+   "index": 217,
+   "source_row_index": 3162
+  },
+  {
+   "id": "GSM8K-train-0218",
+   "category": "math",
+   "index": 218,
+   "source_row_index": 3168
+  },
+  {
+   "id": "GSM8K-train-0219",
+   "category": "math",
+   "index": 219,
+   "source_row_index": 3187
+  },
+  {
+   "id": "GSM8K-train-0220",
+   "category": "math",
+   "index": 220,
+   "source_row_index": 3217
+  },
+  {
+   "id": "GSM8K-train-0221",
+   "category": "math",
+   "index": 221,
+   "source_row_index": 3233
+  },
+  {
+   "id": "GSM8K-train-0222",
+   "category": "math",
+   "index": 222,
+   "source_row_index": 3244
+  },
+  {
+   "id": "GSM8K-train-0223",
+   "category": "math",
+   "index": 223,
+   "source_row_index": 3245
+  },
+  {
+   "id": "GSM8K-train-0224",
+   "category": "math",
+   "index": 224,
+   "source_row_index": 3254
+  },
+  {
+   "id": "GSM8K-train-0225",
+   "category": "math",
+   "index": 225,
+   "source_row_index": 3257
+  },
+  {
+   "id": "GSM8K-train-0226",
+   "category": "math",
+   "index": 226,
+   "source_row_index": 3261
+  },
+  {
+   "id": "GSM8K-train-0227",
+   "category": "math",
+   "index": 227,
+   "source_row_index": 3283
+  },
+  {
+   "id": "GSM8K-train-0228",
+   "category": "math",
+   "index": 228,
+   "source_row_index": 3298
+  },
+  {
+   "id": "GSM8K-train-0229",
+   "category": "math",
+   "index": 229,
+   "source_row_index": 3320
+  },
+  {
+   "id": "GSM8K-train-0230",
+   "category": "math",
+   "index": 230,
+   "source_row_index": 3321
+  },
+  {
+   "id": "GSM8K-train-0231",
+   "category": "math",
+   "index": 231,
+   "source_row_index": 3371
+  },
+  {
+   "id": "GSM8K-train-0232",
+   "category": "math",
+   "index": 232,
+   "source_row_index": 3381
+  },
+  {
+   "id": "GSM8K-train-0233",
+   "category": "math",
+   "index": 233,
+   "source_row_index": 3432
+  },
+  {
+   "id": "GSM8K-train-0234",
+   "category": "math",
+   "index": 234,
+   "source_row_index": 3456
+  },
+  {
+   "id": "GSM8K-train-0235",
+   "category": "math",
+   "index": 235,
+   "source_row_index": 3504
+  },
+  {
+   "id": "GSM8K-train-0236",
+   "category": "math",
+   "index": 236,
+   "source_row_index": 3517
+  },
+  {
+   "id": "GSM8K-train-0237",
+   "category": "math",
+   "index": 237,
+   "source_row_index": 3523
+  },
+  {
+   "id": "GSM8K-train-0238",
+   "category": "math",
+   "index": 238,
+   "source_row_index": 3533
+  },
+  {
+   "id": "GSM8K-train-0239",
+   "category": "math",
+   "index": 239,
+   "source_row_index": 3553
+  },
+  {
+   "id": "GSM8K-train-0240",
+   "category": "math",
+   "index": 240,
+   "source_row_index": 3588
+  },
+  {
+   "id": "GSM8K-train-0241",
+   "category": "math",
+   "index": 241,
+   "source_row_index": 3606
+  },
+  {
+   "id": "GSM8K-train-0242",
+   "category": "math",
+   "index": 242,
+   "source_row_index": 3623
+  },
+  {
+   "id": "GSM8K-train-0243",
+   "category": "math",
+   "index": 243,
+   "source_row_index": 3625
+  },
+  {
+   "id": "GSM8K-train-0244",
+   "category": "math",
+   "index": 244,
+   "source_row_index": 3639
+  },
+  {
+   "id": "GSM8K-train-0245",
+   "category": "math",
+   "index": 245,
+   "source_row_index": 3649
+  },
+  {
+   "id": "GSM8K-train-0246",
+   "category": "math",
+   "index": 246,
+   "source_row_index": 3650
+  },
+  {
+   "id": "GSM8K-train-0247",
+   "category": "math",
+   "index": 247,
+   "source_row_index": 3674
+  },
+  {
+   "id": "GSM8K-train-0248",
+   "category": "math",
+   "index": 248,
+   "source_row_index": 3690
+  },
+  {
+   "id": "GSM8K-train-0249",
+   "category": "math",
+   "index": 249,
+   "source_row_index": 3698
+  },
+  {
+   "id": "GSM8K-train-0250",
+   "category": "math",
+   "index": 250,
+   "source_row_index": 3721
+  },
+  {
+   "id": "GSM8K-train-0251",
+   "category": "math",
+   "index": 251,
+   "source_row_index": 3723
+  },
+  {
+   "id": "GSM8K-train-0252",
+   "category": "math",
+   "index": 252,
+   "source_row_index": 3749
+  },
+  {
+   "id": "GSM8K-train-0253",
+   "category": "math",
+   "index": 253,
+   "source_row_index": 3756
+  },
+  {
+   "id": "GSM8K-train-0254",
+   "category": "math",
+   "index": 254,
+   "source_row_index": 3757
+  },
+  {
+   "id": "GSM8K-train-0255",
+   "category": "math",
+   "index": 255,
+   "source_row_index": 3768
+  },
+  {
+   "id": "GSM8K-train-0256",
+   "category": "math",
+   "index": 256,
+   "source_row_index": 3783
+  },
+  {
+   "id": "GSM8K-train-0257",
+   "category": "math",
+   "index": 257,
+   "source_row_index": 3794
+  },
+  {
+   "id": "GSM8K-train-0258",
+   "category": "math",
+   "index": 258,
+   "source_row_index": 3797
+  },
+  {
+   "id": "GSM8K-train-0259",
+   "category": "math",
+   "index": 259,
+   "source_row_index": 3802
+  },
+  {
+   "id": "GSM8K-train-0260",
+   "category": "math",
+   "index": 260,
+   "source_row_index": 3828
+  },
+  {
+   "id": "GSM8K-train-0261",
+   "category": "math",
+   "index": 261,
+   "source_row_index": 3842
+  },
+  {
+   "id": "GSM8K-train-0262",
+   "category": "math",
+   "index": 262,
+   "source_row_index": 3843
+  },
+  {
+   "id": "GSM8K-train-0263",
+   "category": "math",
+   "index": 263,
+   "source_row_index": 3854
+  },
+  {
+   "id": "GSM8K-train-0264",
+   "category": "math",
+   "index": 264,
+   "source_row_index": 3859
+  },
+  {
+   "id": "GSM8K-train-0265",
+   "category": "math",
+   "index": 265,
+   "source_row_index": 3871
+  },
+  {
+   "id": "GSM8K-train-0266",
+   "category": "math",
+   "index": 266,
+   "source_row_index": 3875
+  },
+  {
+   "id": "GSM8K-train-0267",
+   "category": "math",
+   "index": 267,
+   "source_row_index": 3901
+  },
+  {
+   "id": "GSM8K-train-0268",
+   "category": "math",
+   "index": 268,
+   "source_row_index": 3902
+  },
+  {
+   "id": "GSM8K-train-0269",
+   "category": "math",
+   "index": 269,
+   "source_row_index": 3906
+  },
+  {
+   "id": "GSM8K-train-0270",
+   "category": "math",
+   "index": 270,
+   "source_row_index": 3919
+  },
+  {
+   "id": "GSM8K-train-0271",
+   "category": "math",
+   "index": 271,
+   "source_row_index": 3929
+  },
+  {
+   "id": "GSM8K-train-0272",
+   "category": "math",
+   "index": 272,
+   "source_row_index": 3962
+  },
+  {
+   "id": "GSM8K-train-0273",
+   "category": "math",
+   "index": 273,
+   "source_row_index": 3981
+  },
+  {
+   "id": "GSM8K-train-0274",
+   "category": "math",
+   "index": 274,
+   "source_row_index": 4001
+  },
+  {
+   "id": "GSM8K-train-0275",
+   "category": "math",
+   "index": 275,
+   "source_row_index": 4019
+  },
+  {
+   "id": "GSM8K-train-0276",
+   "category": "math",
+   "index": 276,
+   "source_row_index": 4041
+  },
+  {
+   "id": "GSM8K-train-0277",
+   "category": "math",
+   "index": 277,
+   "source_row_index": 4047
+  },
+  {
+   "id": "GSM8K-train-0278",
+   "category": "math",
+   "index": 278,
+   "source_row_index": 4096
+  },
+  {
+   "id": "GSM8K-train-0279",
+   "category": "math",
+   "index": 279,
+   "source_row_index": 4103
+  },
+  {
+   "id": "GSM8K-train-0280",
+   "category": "math",
+   "index": 280,
+   "source_row_index": 4106
+  },
+  {
+   "id": "GSM8K-train-0281",
+   "category": "math",
+   "index": 281,
+   "source_row_index": 4122
+  },
+  {
+   "id": "GSM8K-train-0282",
+   "category": "math",
+   "index": 282,
+   "source_row_index": 4142
+  },
+  {
+   "id": "GSM8K-train-0283",
+   "category": "math",
+   "index": 283,
+   "source_row_index": 4174
+  },
+  {
+   "id": "GSM8K-train-0284",
+   "category": "math",
+   "index": 284,
+   "source_row_index": 4212
+  },
+  {
+   "id": "GSM8K-train-0285",
+   "category": "math",
+   "index": 285,
+   "source_row_index": 4230
+  },
+  {
+   "id": "GSM8K-train-0286",
+   "category": "math",
+   "index": 286,
+   "source_row_index": 4268
+  },
+  {
+   "id": "GSM8K-train-0287",
+   "category": "math",
+   "index": 287,
+   "source_row_index": 4271
+  },
+  {
+   "id": "GSM8K-train-0288",
+   "category": "math",
+   "index": 288,
+   "source_row_index": 4277
+  },
+  {
+   "id": "GSM8K-train-0289",
+   "category": "math",
+   "index": 289,
+   "source_row_index": 4298
+  },
+  {
+   "id": "GSM8K-train-0290",
+   "category": "math",
+   "index": 290,
+   "source_row_index": 4302
+  },
+  {
+   "id": "GSM8K-train-0291",
+   "category": "math",
+   "index": 291,
+   "source_row_index": 4331
+  },
+  {
+   "id": "GSM8K-train-0292",
+   "category": "math",
+   "index": 292,
+   "source_row_index": 4333
+  },
+  {
+   "id": "GSM8K-train-0293",
+   "category": "math",
+   "index": 293,
+   "source_row_index": 4376
+  },
+  {
+   "id": "GSM8K-train-0294",
+   "category": "math",
+   "index": 294,
+   "source_row_index": 4394
+  },
+  {
+   "id": "GSM8K-train-0295",
+   "category": "math",
+   "index": 295,
+   "source_row_index": 4409
+  },
+  {
+   "id": "GSM8K-train-0296",
+   "category": "math",
+   "index": 296,
+   "source_row_index": 4421
+  },
+  {
+   "id": "GSM8K-train-0297",
+   "category": "math",
+   "index": 297,
+   "source_row_index": 4429
+  },
+  {
+   "id": "GSM8K-train-0298",
+   "category": "math",
+   "index": 298,
+   "source_row_index": 4477
+  },
+  {
+   "id": "GSM8K-train-0299",
+   "category": "math",
+   "index": 299,
+   "source_row_index": 4498
+  },
+  {
+   "id": "GSM8K-train-0300",
+   "category": "math",
+   "index": 300,
+   "source_row_index": 4510
+  },
+  {
+   "id": "GSM8K-train-0301",
+   "category": "math",
+   "index": 301,
+   "source_row_index": 4527
+  },
+  {
+   "id": "GSM8K-train-0302",
+   "category": "math",
+   "index": 302,
+   "source_row_index": 4528
+  },
+  {
+   "id": "GSM8K-train-0303",
+   "category": "math",
+   "index": 303,
+   "source_row_index": 4535
+  },
+  {
+   "id": "GSM8K-train-0304",
+   "category": "math",
+   "index": 304,
+   "source_row_index": 4552
+  },
+  {
+   "id": "GSM8K-train-0305",
+   "category": "math",
+   "index": 305,
+   "source_row_index": 4557
+  },
+  {
+   "id": "GSM8K-train-0306",
+   "category": "math",
+   "index": 306,
+   "source_row_index": 4592
+  },
+  {
+   "id": "GSM8K-train-0307",
+   "category": "math",
+   "index": 307,
+   "source_row_index": 4593
+  },
+  {
+   "id": "GSM8K-train-0308",
+   "category": "math",
+   "index": 308,
+   "source_row_index": 4599
+  },
+  {
+   "id": "GSM8K-train-0309",
+   "category": "math",
+   "index": 309,
+   "source_row_index": 4612
+  },
+  {
+   "id": "GSM8K-train-0310",
+   "category": "math",
+   "index": 310,
+   "source_row_index": 4625
+  },
+  {
+   "id": "GSM8K-train-0311",
+   "category": "math",
+   "index": 311,
+   "source_row_index": 4634
+  },
+  {
+   "id": "GSM8K-train-0312",
+   "category": "math",
+   "index": 312,
+   "source_row_index": 4651
+  },
+  {
+   "id": "GSM8K-train-0313",
+   "category": "math",
+   "index": 313,
+   "source_row_index": 4677
+  },
+  {
+   "id": "GSM8K-train-0314",
+   "category": "math",
+   "index": 314,
+   "source_row_index": 4680
+  },
+  {
+   "id": "GSM8K-train-0315",
+   "category": "math",
+   "index": 315,
+   "source_row_index": 4700
+  },
+  {
+   "id": "GSM8K-train-0316",
+   "category": "math",
+   "index": 316,
+   "source_row_index": 4706
+  },
+  {
+   "id": "GSM8K-train-0317",
+   "category": "math",
+   "index": 317,
+   "source_row_index": 4713
+  },
+  {
+   "id": "GSM8K-train-0318",
+   "category": "math",
+   "index": 318,
+   "source_row_index": 4716
+  },
+  {
+   "id": "GSM8K-train-0319",
+   "category": "math",
+   "index": 319,
+   "source_row_index": 4747
+  },
+  {
+   "id": "GSM8K-train-0320",
+   "category": "math",
+   "index": 320,
+   "source_row_index": 4756
+  },
+  {
+   "id": "GSM8K-train-0321",
+   "category": "math",
+   "index": 321,
+   "source_row_index": 4781
+  },
+  {
+   "id": "GSM8K-train-0322",
+   "category": "math",
+   "index": 322,
+   "source_row_index": 4784
+  },
+  {
+   "id": "GSM8K-train-0323",
+   "category": "math",
+   "index": 323,
+   "source_row_index": 4805
+  },
+  {
+   "id": "GSM8K-train-0324",
+   "category": "math",
+   "index": 324,
+   "source_row_index": 4818
+  },
+  {
+   "id": "GSM8K-train-0325",
+   "category": "math",
+   "index": 325,
+   "source_row_index": 4829
+  },
+  {
+   "id": "GSM8K-train-0326",
+   "category": "math",
+   "index": 326,
+   "source_row_index": 4830
+  },
+  {
+   "id": "GSM8K-train-0327",
+   "category": "math",
+   "index": 327,
+   "source_row_index": 4836
+  },
+  {
+   "id": "GSM8K-train-0328",
+   "category": "math",
+   "index": 328,
+   "source_row_index": 4840
+  },
+  {
+   "id": "GSM8K-train-0329",
+   "category": "math",
+   "index": 329,
+   "source_row_index": 4847
+  },
+  {
+   "id": "GSM8K-train-0330",
+   "category": "math",
+   "index": 330,
+   "source_row_index": 4848
+  },
+  {
+   "id": "GSM8K-train-0331",
+   "category": "math",
+   "index": 331,
+   "source_row_index": 4851
+  },
+  {
+   "id": "GSM8K-train-0332",
+   "category": "math",
+   "index": 332,
+   "source_row_index": 4863
+  },
+  {
+   "id": "GSM8K-train-0333",
+   "category": "math",
+   "index": 333,
+   "source_row_index": 4893
+  },
+  {
+   "id": "GSM8K-train-0334",
+   "category": "math",
+   "index": 334,
+   "source_row_index": 4898
+  },
+  {
+   "id": "GSM8K-train-0335",
+   "category": "math",
+   "index": 335,
+   "source_row_index": 4910
+  },
+  {
+   "id": "GSM8K-train-0336",
+   "category": "math",
+   "index": 336,
+   "source_row_index": 4912
+  },
+  {
+   "id": "GSM8K-train-0337",
+   "category": "math",
+   "index": 337,
+   "source_row_index": 4918
+  },
+  {
+   "id": "GSM8K-train-0338",
+   "category": "math",
+   "index": 338,
+   "source_row_index": 4919
+  },
+  {
+   "id": "GSM8K-train-0339",
+   "category": "math",
+   "index": 339,
+   "source_row_index": 4921
+  },
+  {
+   "id": "GSM8K-train-0340",
+   "category": "math",
+   "index": 340,
+   "source_row_index": 4927
+  },
+  {
+   "id": "GSM8K-train-0341",
+   "category": "math",
+   "index": 341,
+   "source_row_index": 4939
+  },
+  {
+   "id": "GSM8K-train-0342",
+   "category": "math",
+   "index": 342,
+   "source_row_index": 4975
+  },
+  {
+   "id": "GSM8K-train-0343",
+   "category": "math",
+   "index": 343,
+   "source_row_index": 4982
+  },
+  {
+   "id": "GSM8K-train-0344",
+   "category": "math",
+   "index": 344,
+   "source_row_index": 5006
+  },
+  {
+   "id": "GSM8K-train-0345",
+   "category": "math",
+   "index": 345,
+   "source_row_index": 5035
+  },
+  {
+   "id": "GSM8K-train-0346",
+   "category": "math",
+   "index": 346,
+   "source_row_index": 5039
+  },
+  {
+   "id": "GSM8K-train-0347",
+   "category": "math",
+   "index": 347,
+   "source_row_index": 5051
+  },
+  {
+   "id": "GSM8K-train-0348",
+   "category": "math",
+   "index": 348,
+   "source_row_index": 5066
+  },
+  {
+   "id": "GSM8K-train-0349",
+   "category": "math",
+   "index": 349,
+   "source_row_index": 5075
+  },
+  {
+   "id": "GSM8K-train-0350",
+   "category": "math",
+   "index": 350,
+   "source_row_index": 5078
+  },
+  {
+   "id": "GSM8K-train-0351",
+   "category": "math",
+   "index": 351,
+   "source_row_index": 5091
+  },
+  {
+   "id": "GSM8K-train-0352",
+   "category": "math",
+   "index": 352,
+   "source_row_index": 5092
+  },
+  {
+   "id": "GSM8K-train-0353",
+   "category": "math",
+   "index": 353,
+   "source_row_index": 5097
+  },
+  {
+   "id": "GSM8K-train-0354",
+   "category": "math",
+   "index": 354,
+   "source_row_index": 5109
+  },
+  {
+   "id": "GSM8K-train-0355",
+   "category": "math",
+   "index": 355,
+   "source_row_index": 5124
+  },
+  {
+   "id": "GSM8K-train-0356",
+   "category": "math",
+   "index": 356,
+   "source_row_index": 5125
+  },
+  {
+   "id": "GSM8K-train-0357",
+   "category": "math",
+   "index": 357,
+   "source_row_index": 5149
+  },
+  {
+   "id": "GSM8K-train-0358",
+   "category": "math",
+   "index": 358,
+   "source_row_index": 5151
+  },
+  {
+   "id": "GSM8K-train-0359",
+   "category": "math",
+   "index": 359,
+   "source_row_index": 5152
+  },
+  {
+   "id": "GSM8K-train-0360",
+   "category": "math",
+   "index": 360,
+   "source_row_index": 5164
+  },
+  {
+   "id": "GSM8K-train-0361",
+   "category": "math",
+   "index": 361,
+   "source_row_index": 5174
+  },
+  {
+   "id": "GSM8K-train-0362",
+   "category": "math",
+   "index": 362,
+   "source_row_index": 5188
+  },
+  {
+   "id": "GSM8K-train-0363",
+   "category": "math",
+   "index": 363,
+   "source_row_index": 5194
+  },
+  {
+   "id": "GSM8K-train-0364",
+   "category": "math",
+   "index": 364,
+   "source_row_index": 5204
+  },
+  {
+   "id": "GSM8K-train-0365",
+   "category": "math",
+   "index": 365,
+   "source_row_index": 5230
+  },
+  {
+   "id": "GSM8K-train-0366",
+   "category": "math",
+   "index": 366,
+   "source_row_index": 5233
+  },
+  {
+   "id": "GSM8K-train-0367",
+   "category": "math",
+   "index": 367,
+   "source_row_index": 5251
+  },
+  {
+   "id": "GSM8K-train-0368",
+   "category": "math",
+   "index": 368,
+   "source_row_index": 5258
+  },
+  {
+   "id": "GSM8K-train-0369",
+   "category": "math",
+   "index": 369,
+   "source_row_index": 5283
+  },
+  {
+   "id": "GSM8K-train-0370",
+   "category": "math",
+   "index": 370,
+   "source_row_index": 5314
+  },
+  {
+   "id": "GSM8K-train-0371",
+   "category": "math",
+   "index": 371,
+   "source_row_index": 5328
+  },
+  {
+   "id": "GSM8K-train-0372",
+   "category": "math",
+   "index": 372,
+   "source_row_index": 5337
+  },
+  {
+   "id": "GSM8K-train-0373",
+   "category": "math",
+   "index": 373,
+   "source_row_index": 5340
+  },
+  {
+   "id": "GSM8K-train-0374",
+   "category": "math",
+   "index": 374,
+   "source_row_index": 5341
+  },
+  {
+   "id": "GSM8K-train-0375",
+   "category": "math",
+   "index": 375,
+   "source_row_index": 5346
+  },
+  {
+   "id": "GSM8K-train-0376",
+   "category": "math",
+   "index": 376,
+   "source_row_index": 5379
+  },
+  {
+   "id": "GSM8K-train-0377",
+   "category": "math",
+   "index": 377,
+   "source_row_index": 5408
+  },
+  {
+   "id": "GSM8K-train-0378",
+   "category": "math",
+   "index": 378,
+   "source_row_index": 5424
+  },
+  {
+   "id": "GSM8K-train-0379",
+   "category": "math",
+   "index": 379,
+   "source_row_index": 5428
+  },
+  {
+   "id": "GSM8K-train-0380",
+   "category": "math",
+   "index": 380,
+   "source_row_index": 5455
+  },
+  {
+   "id": "GSM8K-train-0381",
+   "category": "math",
+   "index": 381,
+   "source_row_index": 5473
+  },
+  {
+   "id": "GSM8K-train-0382",
+   "category": "math",
+   "index": 382,
+   "source_row_index": 5477
+  },
+  {
+   "id": "GSM8K-train-0383",
+   "category": "math",
+   "index": 383,
+   "source_row_index": 5516
+  },
+  {
+   "id": "GSM8K-train-0384",
+   "category": "math",
+   "index": 384,
+   "source_row_index": 5571
+  },
+  {
+   "id": "GSM8K-train-0385",
+   "category": "math",
+   "index": 385,
+   "source_row_index": 5582
+  },
+  {
+   "id": "GSM8K-train-0386",
+   "category": "math",
+   "index": 386,
+   "source_row_index": 5592
+  },
+  {
+   "id": "GSM8K-train-0387",
+   "category": "math",
+   "index": 387,
+   "source_row_index": 5608
+  },
+  {
+   "id": "GSM8K-train-0388",
+   "category": "math",
+   "index": 388,
+   "source_row_index": 5627
+  },
+  {
+   "id": "GSM8K-train-0389",
+   "category": "math",
+   "index": 389,
+   "source_row_index": 5656
+  },
+  {
+   "id": "GSM8K-train-0390",
+   "category": "math",
+   "index": 390,
+   "source_row_index": 5658
+  },
+  {
+   "id": "GSM8K-train-0391",
+   "category": "math",
+   "index": 391,
+   "source_row_index": 5667
+  },
+  {
+   "id": "GSM8K-train-0392",
+   "category": "math",
+   "index": 392,
+   "source_row_index": 5718
+  },
+  {
+   "id": "GSM8K-train-0393",
+   "category": "math",
+   "index": 393,
+   "source_row_index": 5727
+  },
+  {
+   "id": "GSM8K-train-0394",
+   "category": "math",
+   "index": 394,
+   "source_row_index": 5742
+  },
+  {
+   "id": "GSM8K-train-0395",
+   "category": "math",
+   "index": 395,
+   "source_row_index": 5749
+  },
+  {
+   "id": "GSM8K-train-0396",
+   "category": "math",
+   "index": 396,
+   "source_row_index": 5756
+  },
+  {
+   "id": "GSM8K-train-0397",
+   "category": "math",
+   "index": 397,
+   "source_row_index": 5771
+  },
+  {
+   "id": "GSM8K-train-0398",
+   "category": "math",
+   "index": 398,
+   "source_row_index": 5778
+  },
+  {
+   "id": "GSM8K-train-0399",
+   "category": "math",
+   "index": 399,
+   "source_row_index": 5821
+  },
+  {
+   "id": "GSM8K-train-0400",
+   "category": "math",
+   "index": 400,
+   "source_row_index": 5822
+  },
+  {
+   "id": "GSM8K-train-0401",
+   "category": "math",
+   "index": 401,
+   "source_row_index": 5824
+  },
+  {
+   "id": "GSM8K-train-0402",
+   "category": "math",
+   "index": 402,
+   "source_row_index": 5832
+  },
+  {
+   "id": "GSM8K-train-0403",
+   "category": "math",
+   "index": 403,
+   "source_row_index": 5857
+  },
+  {
+   "id": "GSM8K-train-0404",
+   "category": "math",
+   "index": 404,
+   "source_row_index": 5872
+  },
+  {
+   "id": "GSM8K-train-0405",
+   "category": "math",
+   "index": 405,
+   "source_row_index": 5875
+  },
+  {
+   "id": "GSM8K-train-0406",
+   "category": "math",
+   "index": 406,
+   "source_row_index": 5878
+  },
+  {
+   "id": "GSM8K-train-0407",
+   "category": "math",
+   "index": 407,
+   "source_row_index": 5880
+  },
+  {
+   "id": "GSM8K-train-0408",
+   "category": "math",
+   "index": 408,
+   "source_row_index": 5895
+  },
+  {
+   "id": "GSM8K-train-0409",
+   "category": "math",
+   "index": 409,
+   "source_row_index": 5918
+  },
+  {
+   "id": "GSM8K-train-0410",
+   "category": "math",
+   "index": 410,
+   "source_row_index": 5935
+  },
+  {
+   "id": "GSM8K-train-0411",
+   "category": "math",
+   "index": 411,
+   "source_row_index": 5991
+  },
+  {
+   "id": "GSM8K-train-0412",
+   "category": "math",
+   "index": 412,
+   "source_row_index": 6060
+  },
+  {
+   "id": "GSM8K-train-0413",
+   "category": "math",
+   "index": 413,
+   "source_row_index": 6072
+  },
+  {
+   "id": "GSM8K-train-0414",
+   "category": "math",
+   "index": 414,
+   "source_row_index": 6073
+  },
+  {
+   "id": "GSM8K-train-0415",
+   "category": "math",
+   "index": 415,
+   "source_row_index": 6108
+  },
+  {
+   "id": "GSM8K-train-0416",
+   "category": "math",
+   "index": 416,
+   "source_row_index": 6137
+  },
+  {
+   "id": "GSM8K-train-0417",
+   "category": "math",
+   "index": 417,
+   "source_row_index": 6144
+  },
+  {
+   "id": "GSM8K-train-0418",
+   "category": "math",
+   "index": 418,
+   "source_row_index": 6145
+  },
+  {
+   "id": "GSM8K-train-0419",
+   "category": "math",
+   "index": 419,
+   "source_row_index": 6149
+  },
+  {
+   "id": "GSM8K-train-0420",
+   "category": "math",
+   "index": 420,
+   "source_row_index": 6153
+  },
+  {
+   "id": "GSM8K-train-0421",
+   "category": "math",
+   "index": 421,
+   "source_row_index": 6223
+  },
+  {
+   "id": "GSM8K-train-0422",
+   "category": "math",
+   "index": 422,
+   "source_row_index": 6226
+  },
+  {
+   "id": "GSM8K-train-0423",
+   "category": "math",
+   "index": 423,
+   "source_row_index": 6240
+  },
+  {
+   "id": "GSM8K-train-0424",
+   "category": "math",
+   "index": 424,
+   "source_row_index": 6246
+  },
+  {
+   "id": "GSM8K-train-0425",
+   "category": "math",
+   "index": 425,
+   "source_row_index": 6265
+  },
+  {
+   "id": "GSM8K-train-0426",
+   "category": "math",
+   "index": 426,
+   "source_row_index": 6272
+  },
+  {
+   "id": "GSM8K-train-0427",
+   "category": "math",
+   "index": 427,
+   "source_row_index": 6316
+  },
+  {
+   "id": "GSM8K-train-0428",
+   "category": "math",
+   "index": 428,
+   "source_row_index": 6332
+  },
+  {
+   "id": "GSM8K-train-0429",
+   "category": "math",
+   "index": 429,
+   "source_row_index": 6347
+  },
+  {
+   "id": "GSM8K-train-0430",
+   "category": "math",
+   "index": 430,
+   "source_row_index": 6358
+  },
+  {
+   "id": "GSM8K-train-0431",
+   "category": "math",
+   "index": 431,
+   "source_row_index": 6377
+  },
+  {
+   "id": "GSM8K-train-0432",
+   "category": "math",
+   "index": 432,
+   "source_row_index": 6415
+  },
+  {
+   "id": "GSM8K-train-0433",
+   "category": "math",
+   "index": 433,
+   "source_row_index": 6418
+  },
+  {
+   "id": "GSM8K-train-0434",
+   "category": "math",
+   "index": 434,
+   "source_row_index": 6446
+  },
+  {
+   "id": "GSM8K-train-0435",
+   "category": "math",
+   "index": 435,
+   "source_row_index": 6467
+  },
+  {
+   "id": "GSM8K-train-0436",
+   "category": "math",
+   "index": 436,
+   "source_row_index": 6489
+  },
+  {
+   "id": "GSM8K-train-0437",
+   "category": "math",
+   "index": 437,
+   "source_row_index": 6554
+  },
+  {
+   "id": "GSM8K-train-0438",
+   "category": "math",
+   "index": 438,
+   "source_row_index": 6558
+  },
+  {
+   "id": "GSM8K-train-0439",
+   "category": "math",
+   "index": 439,
+   "source_row_index": 6579
+  },
+  {
+   "id": "GSM8K-train-0440",
+   "category": "math",
+   "index": 440,
+   "source_row_index": 6613
+  },
+  {
+   "id": "GSM8K-train-0441",
+   "category": "math",
+   "index": 441,
+   "source_row_index": 6636
+  },
+  {
+   "id": "GSM8K-train-0442",
+   "category": "math",
+   "index": 442,
+   "source_row_index": 6638
+  },
+  {
+   "id": "GSM8K-train-0443",
+   "category": "math",
+   "index": 443,
+   "source_row_index": 6645
+  },
+  {
+   "id": "GSM8K-train-0444",
+   "category": "math",
+   "index": 444,
+   "source_row_index": 6671
+  },
+  {
+   "id": "GSM8K-train-0445",
+   "category": "math",
+   "index": 445,
+   "source_row_index": 6674
+  },
+  {
+   "id": "GSM8K-train-0446",
+   "category": "math",
+   "index": 446,
+   "source_row_index": 6697
+  },
+  {
+   "id": "GSM8K-train-0447",
+   "category": "math",
+   "index": 447,
+   "source_row_index": 6729
+  },
+  {
+   "id": "GSM8K-train-0448",
+   "category": "math",
+   "index": 448,
+   "source_row_index": 6753
+  },
+  {
+   "id": "GSM8K-train-0449",
+   "category": "math",
+   "index": 449,
+   "source_row_index": 6781
+  },
+  {
+   "id": "GSM8K-train-0450",
+   "category": "math",
+   "index": 450,
+   "source_row_index": 6797
+  },
+  {
+   "id": "GSM8K-train-0451",
+   "category": "math",
+   "index": 451,
+   "source_row_index": 6817
+  },
+  {
+   "id": "GSM8K-train-0452",
+   "category": "math",
+   "index": 452,
+   "source_row_index": 6828
+  },
+  {
+   "id": "GSM8K-train-0453",
+   "category": "math",
+   "index": 453,
+   "source_row_index": 6841
+  },
+  {
+   "id": "GSM8K-train-0454",
+   "category": "math",
+   "index": 454,
+   "source_row_index": 6854
+  },
+  {
+   "id": "GSM8K-train-0455",
+   "category": "math",
+   "index": 455,
+   "source_row_index": 6858
+  },
+  {
+   "id": "GSM8K-train-0456",
+   "category": "math",
+   "index": 456,
+   "source_row_index": 6910
+  },
+  {
+   "id": "GSM8K-train-0457",
+   "category": "math",
+   "index": 457,
+   "source_row_index": 6911
+  },
+  {
+   "id": "GSM8K-train-0458",
+   "category": "math",
+   "index": 458,
+   "source_row_index": 6915
+  },
+  {
+   "id": "GSM8K-train-0459",
+   "category": "math",
+   "index": 459,
+   "source_row_index": 6917
+  },
+  {
+   "id": "GSM8K-train-0460",
+   "category": "math",
+   "index": 460,
+   "source_row_index": 6926
+  },
+  {
+   "id": "GSM8K-train-0461",
+   "category": "math",
+   "index": 461,
+   "source_row_index": 6927
+  },
+  {
+   "id": "GSM8K-train-0462",
+   "category": "math",
+   "index": 462,
+   "source_row_index": 6942
+  },
+  {
+   "id": "GSM8K-train-0463",
+   "category": "math",
+   "index": 463,
+   "source_row_index": 6951
+  },
+  {
+   "id": "GSM8K-train-0464",
+   "category": "math",
+   "index": 464,
+   "source_row_index": 6961
+  },
+  {
+   "id": "GSM8K-train-0465",
+   "category": "math",
+   "index": 465,
+   "source_row_index": 6990
+  },
+  {
+   "id": "GSM8K-train-0466",
+   "category": "math",
+   "index": 466,
+   "source_row_index": 7007
+  },
+  {
+   "id": "GSM8K-train-0467",
+   "category": "math",
+   "index": 467,
+   "source_row_index": 7030
+  },
+  {
+   "id": "GSM8K-train-0468",
+   "category": "math",
+   "index": 468,
+   "source_row_index": 7038
+  },
+  {
+   "id": "GSM8K-train-0469",
+   "category": "math",
+   "index": 469,
+   "source_row_index": 7056
+  },
+  {
+   "id": "GSM8K-train-0470",
+   "category": "math",
+   "index": 470,
+   "source_row_index": 7076
+  },
+  {
+   "id": "GSM8K-train-0471",
+   "category": "math",
+   "index": 471,
+   "source_row_index": 7089
+  },
+  {
+   "id": "GSM8K-train-0472",
+   "category": "math",
+   "index": 472,
+   "source_row_index": 7098
+  },
+  {
+   "id": "GSM8K-train-0473",
+   "category": "math",
+   "index": 473,
+   "source_row_index": 7103
+  },
+  {
+   "id": "GSM8K-train-0474",
+   "category": "math",
+   "index": 474,
+   "source_row_index": 7105
+  },
+  {
+   "id": "GSM8K-train-0475",
+   "category": "math",
+   "index": 475,
+   "source_row_index": 7108
+  },
+  {
+   "id": "GSM8K-train-0476",
+   "category": "math",
+   "index": 476,
+   "source_row_index": 7122
+  },
+  {
+   "id": "GSM8K-train-0477",
+   "category": "math",
+   "index": 477,
+   "source_row_index": 7123
+  },
+  {
+   "id": "GSM8K-train-0478",
+   "category": "math",
+   "index": 478,
+   "source_row_index": 7139
+  },
+  {
+   "id": "GSM8K-train-0479",
+   "category": "math",
+   "index": 479,
+   "source_row_index": 7148
+  },
+  {
+   "id": "GSM8K-train-0480",
+   "category": "math",
+   "index": 480,
+   "source_row_index": 7180
+  },
+  {
+   "id": "GSM8K-train-0481",
+   "category": "math",
+   "index": 481,
+   "source_row_index": 7185
+  },
+  {
+   "id": "GSM8K-train-0482",
+   "category": "math",
+   "index": 482,
+   "source_row_index": 7212
+  },
+  {
+   "id": "GSM8K-train-0483",
+   "category": "math",
+   "index": 483,
+   "source_row_index": 7239
+  },
+  {
+   "id": "GSM8K-train-0484",
+   "category": "math",
+   "index": 484,
+   "source_row_index": 7254
+  },
+  {
+   "id": "GSM8K-train-0485",
+   "category": "math",
+   "index": 485,
+   "source_row_index": 7264
+  },
+  {
+   "id": "GSM8K-train-0486",
+   "category": "math",
+   "index": 486,
+   "source_row_index": 7268
+  },
+  {
+   "id": "GSM8K-train-0487",
+   "category": "math",
+   "index": 487,
+   "source_row_index": 7273
+  },
+  {
+   "id": "GSM8K-train-0488",
+   "category": "math",
+   "index": 488,
+   "source_row_index": 7283
+  },
+  {
+   "id": "GSM8K-train-0489",
+   "category": "math",
+   "index": 489,
+   "source_row_index": 7290
+  },
+  {
+   "id": "GSM8K-train-0490",
+   "category": "math",
+   "index": 490,
+   "source_row_index": 7299
+  },
+  {
+   "id": "GSM8K-train-0491",
+   "category": "math",
+   "index": 491,
+   "source_row_index": 7324
+  },
+  {
+   "id": "GSM8K-train-0492",
+   "category": "math",
+   "index": 492,
+   "source_row_index": 7346
+  },
+  {
+   "id": "GSM8K-train-0493",
+   "category": "math",
+   "index": 493,
+   "source_row_index": 7381
+  },
+  {
+   "id": "GSM8K-train-0494",
+   "category": "math",
+   "index": 494,
+   "source_row_index": 7384
+  },
+  {
+   "id": "GSM8K-train-0495",
+   "category": "math",
+   "index": 495,
+   "source_row_index": 7406
+  },
+  {
+   "id": "GSM8K-train-0496",
+   "category": "math",
+   "index": 496,
+   "source_row_index": 7427
+  },
+  {
+   "id": "GSM8K-train-0497",
+   "category": "math",
+   "index": 497,
+   "source_row_index": 7431
+  },
+  {
+   "id": "GSM8K-train-0498",
+   "category": "math",
+   "index": 498,
+   "source_row_index": 7454
+  },
+  {
+   "id": "GSM8K-train-0499",
+   "category": "math",
+   "index": 499,
+   "source_row_index": 7455
+  },
+  {
+   "id": "SHORT-train-0000",
+   "category": "short",
+   "index": 500,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0001",
+   "category": "short",
+   "index": 501,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0002",
+   "category": "short",
+   "index": 502,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0003",
+   "category": "short",
+   "index": 503,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0004",
+   "category": "short",
+   "index": 504,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0005",
+   "category": "short",
+   "index": 505,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0006",
+   "category": "short",
+   "index": 506,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0007",
+   "category": "short",
+   "index": 507,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0008",
+   "category": "short",
+   "index": 508,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0009",
+   "category": "short",
+   "index": 509,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0010",
+   "category": "short",
+   "index": 510,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0011",
+   "category": "short",
+   "index": 511,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0012",
+   "category": "short",
+   "index": 512,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0013",
+   "category": "short",
+   "index": 513,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0014",
+   "category": "short",
+   "index": 514,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0015",
+   "category": "short",
+   "index": 515,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0016",
+   "category": "short",
+   "index": 516,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0017",
+   "category": "short",
+   "index": 517,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0018",
+   "category": "short",
+   "index": 518,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0019",
+   "category": "short",
+   "index": 519,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0020",
+   "category": "short",
+   "index": 520,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0021",
+   "category": "short",
+   "index": 521,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0022",
+   "category": "short",
+   "index": 522,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0023",
+   "category": "short",
+   "index": 523,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0024",
+   "category": "short",
+   "index": 524,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0025",
+   "category": "short",
+   "index": 525,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0026",
+   "category": "short",
+   "index": 526,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0027",
+   "category": "short",
+   "index": 527,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0028",
+   "category": "short",
+   "index": 528,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0029",
+   "category": "short",
+   "index": 529,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0030",
+   "category": "short",
+   "index": 530,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0031",
+   "category": "short",
+   "index": 531,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0032",
+   "category": "short",
+   "index": 532,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0033",
+   "category": "short",
+   "index": 533,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0034",
+   "category": "short",
+   "index": 534,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0035",
+   "category": "short",
+   "index": 535,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0036",
+   "category": "short",
+   "index": 536,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0037",
+   "category": "short",
+   "index": 537,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0038",
+   "category": "short",
+   "index": 538,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0039",
+   "category": "short",
+   "index": 539,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0040",
+   "category": "short",
+   "index": 540,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0041",
+   "category": "short",
+   "index": 541,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0042",
+   "category": "short",
+   "index": 542,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0043",
+   "category": "short",
+   "index": 543,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0044",
+   "category": "short",
+   "index": 544,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0045",
+   "category": "short",
+   "index": 545,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0046",
+   "category": "short",
+   "index": 546,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0047",
+   "category": "short",
+   "index": 547,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0048",
+   "category": "short",
+   "index": 548,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0049",
+   "category": "short",
+   "index": 549,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0050",
+   "category": "short",
+   "index": 550,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0051",
+   "category": "short",
+   "index": 551,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0052",
+   "category": "short",
+   "index": 552,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0053",
+   "category": "short",
+   "index": 553,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0054",
+   "category": "short",
+   "index": 554,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0055",
+   "category": "short",
+   "index": 555,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0056",
+   "category": "short",
+   "index": 556,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0057",
+   "category": "short",
+   "index": 557,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0058",
+   "category": "short",
+   "index": 558,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0059",
+   "category": "short",
+   "index": 559,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0060",
+   "category": "short",
+   "index": 560,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0061",
+   "category": "short",
+   "index": 561,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0062",
+   "category": "short",
+   "index": 562,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0063",
+   "category": "short",
+   "index": 563,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0064",
+   "category": "short",
+   "index": 564,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0065",
+   "category": "short",
+   "index": 565,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0066",
+   "category": "short",
+   "index": 566,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0067",
+   "category": "short",
+   "index": 567,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0068",
+   "category": "short",
+   "index": 568,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0069",
+   "category": "short",
+   "index": 569,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0070",
+   "category": "short",
+   "index": 570,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0071",
+   "category": "short",
+   "index": 571,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0072",
+   "category": "short",
+   "index": 572,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0073",
+   "category": "short",
+   "index": 573,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0074",
+   "category": "short",
+   "index": 574,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0075",
+   "category": "short",
+   "index": 575,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0076",
+   "category": "short",
+   "index": 576,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0077",
+   "category": "short",
+   "index": 577,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0078",
+   "category": "short",
+   "index": 578,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0079",
+   "category": "short",
+   "index": 579,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0080",
+   "category": "short",
+   "index": 580,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0081",
+   "category": "short",
+   "index": 581,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0082",
+   "category": "short",
+   "index": 582,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0083",
+   "category": "short",
+   "index": 583,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0084",
+   "category": "short",
+   "index": 584,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0085",
+   "category": "short",
+   "index": 585,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0086",
+   "category": "short",
+   "index": 586,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0087",
+   "category": "short",
+   "index": 587,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0088",
+   "category": "short",
+   "index": 588,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0089",
+   "category": "short",
+   "index": 589,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0090",
+   "category": "short",
+   "index": 590,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0091",
+   "category": "short",
+   "index": 591,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0092",
+   "category": "short",
+   "index": 592,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0093",
+   "category": "short",
+   "index": 593,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0094",
+   "category": "short",
+   "index": 594,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0095",
+   "category": "short",
+   "index": 595,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0096",
+   "category": "short",
+   "index": 596,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0097",
+   "category": "short",
+   "index": 597,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0098",
+   "category": "short",
+   "index": 598,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0099",
+   "category": "short",
+   "index": 599,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0100",
+   "category": "short",
+   "index": 600,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0101",
+   "category": "short",
+   "index": 601,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0102",
+   "category": "short",
+   "index": 602,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0103",
+   "category": "short",
+   "index": 603,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0104",
+   "category": "short",
+   "index": 604,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0105",
+   "category": "short",
+   "index": 605,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0106",
+   "category": "short",
+   "index": 606,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0107",
+   "category": "short",
+   "index": 607,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0108",
+   "category": "short",
+   "index": 608,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0109",
+   "category": "short",
+   "index": 609,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0110",
+   "category": "short",
+   "index": 610,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0111",
+   "category": "short",
+   "index": 611,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0112",
+   "category": "short",
+   "index": 612,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0113",
+   "category": "short",
+   "index": 613,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0114",
+   "category": "short",
+   "index": 614,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0115",
+   "category": "short",
+   "index": 615,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0116",
+   "category": "short",
+   "index": 616,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0117",
+   "category": "short",
+   "index": 617,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0118",
+   "category": "short",
+   "index": 618,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0119",
+   "category": "short",
+   "index": 619,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0120",
+   "category": "short",
+   "index": 620,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0121",
+   "category": "short",
+   "index": 621,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0122",
+   "category": "short",
+   "index": 622,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0123",
+   "category": "short",
+   "index": 623,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0124",
+   "category": "short",
+   "index": 624,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0125",
+   "category": "short",
+   "index": 625,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0126",
+   "category": "short",
+   "index": 626,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0127",
+   "category": "short",
+   "index": 627,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0128",
+   "category": "short",
+   "index": 628,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0129",
+   "category": "short",
+   "index": 629,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0130",
+   "category": "short",
+   "index": 630,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0131",
+   "category": "short",
+   "index": 631,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0132",
+   "category": "short",
+   "index": 632,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0133",
+   "category": "short",
+   "index": 633,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0134",
+   "category": "short",
+   "index": 634,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0135",
+   "category": "short",
+   "index": 635,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0136",
+   "category": "short",
+   "index": 636,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0137",
+   "category": "short",
+   "index": 637,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0138",
+   "category": "short",
+   "index": 638,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0139",
+   "category": "short",
+   "index": 639,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0140",
+   "category": "short",
+   "index": 640,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0141",
+   "category": "short",
+   "index": 641,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0142",
+   "category": "short",
+   "index": 642,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0143",
+   "category": "short",
+   "index": 643,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0144",
+   "category": "short",
+   "index": 644,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0145",
+   "category": "short",
+   "index": 645,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0146",
+   "category": "short",
+   "index": 646,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0147",
+   "category": "short",
+   "index": 647,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0148",
+   "category": "short",
+   "index": 648,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0149",
+   "category": "short",
+   "index": 649,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0150",
+   "category": "short",
+   "index": 650,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0151",
+   "category": "short",
+   "index": 651,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0152",
+   "category": "short",
+   "index": 652,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0153",
+   "category": "short",
+   "index": 653,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0154",
+   "category": "short",
+   "index": 654,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0155",
+   "category": "short",
+   "index": 655,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0156",
+   "category": "short",
+   "index": 656,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0157",
+   "category": "short",
+   "index": 657,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0158",
+   "category": "short",
+   "index": 658,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0159",
+   "category": "short",
+   "index": 659,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0160",
+   "category": "short",
+   "index": 660,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0161",
+   "category": "short",
+   "index": 661,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0162",
+   "category": "short",
+   "index": 662,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0163",
+   "category": "short",
+   "index": 663,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0164",
+   "category": "short",
+   "index": 664,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0165",
+   "category": "short",
+   "index": 665,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0166",
+   "category": "short",
+   "index": 666,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0167",
+   "category": "short",
+   "index": 667,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0168",
+   "category": "short",
+   "index": 668,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0169",
+   "category": "short",
+   "index": 669,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0170",
+   "category": "short",
+   "index": 670,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0171",
+   "category": "short",
+   "index": 671,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0172",
+   "category": "short",
+   "index": 672,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0173",
+   "category": "short",
+   "index": 673,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0174",
+   "category": "short",
+   "index": 674,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0175",
+   "category": "short",
+   "index": 675,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0176",
+   "category": "short",
+   "index": 676,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0177",
+   "category": "short",
+   "index": 677,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0178",
+   "category": "short",
+   "index": 678,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0179",
+   "category": "short",
+   "index": 679,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0180",
+   "category": "short",
+   "index": 680,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0181",
+   "category": "short",
+   "index": 681,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0182",
+   "category": "short",
+   "index": 682,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0183",
+   "category": "short",
+   "index": 683,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0184",
+   "category": "short",
+   "index": 684,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0185",
+   "category": "short",
+   "index": 685,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0186",
+   "category": "short",
+   "index": 686,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0187",
+   "category": "short",
+   "index": 687,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0188",
+   "category": "short",
+   "index": 688,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0189",
+   "category": "short",
+   "index": 689,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0190",
+   "category": "short",
+   "index": 690,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0191",
+   "category": "short",
+   "index": 691,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0192",
+   "category": "short",
+   "index": 692,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0193",
+   "category": "short",
+   "index": 693,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0194",
+   "category": "short",
+   "index": 694,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0195",
+   "category": "short",
+   "index": 695,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0196",
+   "category": "short",
+   "index": 696,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0197",
+   "category": "short",
+   "index": 697,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0198",
+   "category": "short",
+   "index": 698,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0199",
+   "category": "short",
+   "index": 699,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0200",
+   "category": "short",
+   "index": 700,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0201",
+   "category": "short",
+   "index": 701,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0202",
+   "category": "short",
+   "index": 702,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0203",
+   "category": "short",
+   "index": 703,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0204",
+   "category": "short",
+   "index": 704,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0205",
+   "category": "short",
+   "index": 705,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0206",
+   "category": "short",
+   "index": 706,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0207",
+   "category": "short",
+   "index": 707,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0208",
+   "category": "short",
+   "index": 708,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0209",
+   "category": "short",
+   "index": 709,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0210",
+   "category": "short",
+   "index": 710,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0211",
+   "category": "short",
+   "index": 711,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0212",
+   "category": "short",
+   "index": 712,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0213",
+   "category": "short",
+   "index": 713,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0214",
+   "category": "short",
+   "index": 714,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0215",
+   "category": "short",
+   "index": 715,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0216",
+   "category": "short",
+   "index": 716,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0217",
+   "category": "short",
+   "index": 717,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0218",
+   "category": "short",
+   "index": 718,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0219",
+   "category": "short",
+   "index": 719,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0220",
+   "category": "short",
+   "index": 720,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0221",
+   "category": "short",
+   "index": 721,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0222",
+   "category": "short",
+   "index": 722,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0223",
+   "category": "short",
+   "index": 723,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0224",
+   "category": "short",
+   "index": 724,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0225",
+   "category": "short",
+   "index": 725,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0226",
+   "category": "short",
+   "index": 726,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0227",
+   "category": "short",
+   "index": 727,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0228",
+   "category": "short",
+   "index": 728,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0229",
+   "category": "short",
+   "index": 729,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0230",
+   "category": "short",
+   "index": 730,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0231",
+   "category": "short",
+   "index": 731,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0232",
+   "category": "short",
+   "index": 732,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0233",
+   "category": "short",
+   "index": 733,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0234",
+   "category": "short",
+   "index": 734,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0235",
+   "category": "short",
+   "index": 735,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0236",
+   "category": "short",
+   "index": 736,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0237",
+   "category": "short",
+   "index": 737,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0238",
+   "category": "short",
+   "index": 738,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0239",
+   "category": "short",
+   "index": 739,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0240",
+   "category": "short",
+   "index": 740,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0241",
+   "category": "short",
+   "index": 741,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0242",
+   "category": "short",
+   "index": 742,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0243",
+   "category": "short",
+   "index": 743,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0244",
+   "category": "short",
+   "index": 744,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0245",
+   "category": "short",
+   "index": 745,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0246",
+   "category": "short",
+   "index": 746,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0247",
+   "category": "short",
+   "index": 747,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0248",
+   "category": "short",
+   "index": 748,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0249",
+   "category": "short",
+   "index": 749,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0250",
+   "category": "short",
+   "index": 750,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0251",
+   "category": "short",
+   "index": 751,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0252",
+   "category": "short",
+   "index": 752,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0253",
+   "category": "short",
+   "index": 753,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0254",
+   "category": "short",
+   "index": 754,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0255",
+   "category": "short",
+   "index": 755,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0256",
+   "category": "short",
+   "index": 756,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0257",
+   "category": "short",
+   "index": 757,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0258",
+   "category": "short",
+   "index": 758,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0259",
+   "category": "short",
+   "index": 759,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0260",
+   "category": "short",
+   "index": 760,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0261",
+   "category": "short",
+   "index": 761,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0262",
+   "category": "short",
+   "index": 762,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0263",
+   "category": "short",
+   "index": 763,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0264",
+   "category": "short",
+   "index": 764,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0265",
+   "category": "short",
+   "index": 765,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0266",
+   "category": "short",
+   "index": 766,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0267",
+   "category": "short",
+   "index": 767,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0268",
+   "category": "short",
+   "index": 768,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0269",
+   "category": "short",
+   "index": 769,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0270",
+   "category": "short",
+   "index": 770,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0271",
+   "category": "short",
+   "index": 771,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0272",
+   "category": "short",
+   "index": 772,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0273",
+   "category": "short",
+   "index": 773,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0274",
+   "category": "short",
+   "index": 774,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0275",
+   "category": "short",
+   "index": 775,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0276",
+   "category": "short",
+   "index": 776,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0277",
+   "category": "short",
+   "index": 777,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0278",
+   "category": "short",
+   "index": 778,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0279",
+   "category": "short",
+   "index": 779,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0280",
+   "category": "short",
+   "index": 780,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0281",
+   "category": "short",
+   "index": 781,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0282",
+   "category": "short",
+   "index": 782,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0283",
+   "category": "short",
+   "index": 783,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0284",
+   "category": "short",
+   "index": 784,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0285",
+   "category": "short",
+   "index": 785,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0286",
+   "category": "short",
+   "index": 786,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0287",
+   "category": "short",
+   "index": 787,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0288",
+   "category": "short",
+   "index": 788,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0289",
+   "category": "short",
+   "index": 789,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0290",
+   "category": "short",
+   "index": 790,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0291",
+   "category": "short",
+   "index": 791,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0292",
+   "category": "short",
+   "index": 792,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0293",
+   "category": "short",
+   "index": 793,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0294",
+   "category": "short",
+   "index": 794,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0295",
+   "category": "short",
+   "index": 795,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0296",
+   "category": "short",
+   "index": 796,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-train-0297",
+   "category": "short",
+   "index": 797,
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-train-0298",
+   "category": "short",
+   "index": 798,
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-train-0299",
+   "category": "short",
+   "index": 799,
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  }
+ ],
+ "test": [
+  {
+   "id": "GSM8K-0000",
+   "j": 0,
+   "domain": "math",
+   "source_row_index": 0
+  },
+  {
+   "id": "GSM8K-0001",
+   "j": 1,
+   "domain": "math",
+   "source_row_index": 19
+  },
+  {
+   "id": "GSM8K-0002",
+   "j": 2,
+   "domain": "math",
+   "source_row_index": 20
+  },
+  {
+   "id": "GSM8K-0003",
+   "j": 3,
+   "domain": "math",
+   "source_row_index": 60
+  },
+  {
+   "id": "GSM8K-0004",
+   "j": 4,
+   "domain": "math",
+   "source_row_index": 64
+  },
+  {
+   "id": "GSM8K-0005",
+   "j": 5,
+   "domain": "math",
+   "source_row_index": 71
+  },
+  {
+   "id": "GSM8K-0006",
+   "j": 6,
+   "domain": "math",
+   "source_row_index": 95
+  },
+  {
+   "id": "GSM8K-0007",
+   "j": 7,
+   "domain": "math",
+   "source_row_index": 98
+  },
+  {
+   "id": "GSM8K-0008",
+   "j": 8,
+   "domain": "math",
+   "source_row_index": 109
+  },
+  {
+   "id": "GSM8K-0009",
+   "j": 9,
+   "domain": "math",
+   "source_row_index": 181
+  },
+  {
+   "id": "GSM8K-0010",
+   "j": 10,
+   "domain": "math",
+   "source_row_index": 193
+  },
+  {
+   "id": "GSM8K-0011",
+   "j": 11,
+   "domain": "math",
+   "source_row_index": 202
+  },
+  {
+   "id": "GSM8K-0012",
+   "j": 12,
+   "domain": "math",
+   "source_row_index": 212
+  },
+  {
+   "id": "GSM8K-0013",
+   "j": 13,
+   "domain": "math",
+   "source_row_index": 239
+  },
+  {
+   "id": "GSM8K-0014",
+   "j": 14,
+   "domain": "math",
+   "source_row_index": 253
+  },
+  {
+   "id": "GSM8K-0015",
+   "j": 15,
+   "domain": "math",
+   "source_row_index": 283
+  },
+  {
+   "id": "GSM8K-0016",
+   "j": 16,
+   "domain": "math",
+   "source_row_index": 404
+  },
+  {
+   "id": "GSM8K-0017",
+   "j": 17,
+   "domain": "math",
+   "source_row_index": 443
+  },
+  {
+   "id": "GSM8K-0018",
+   "j": 18,
+   "domain": "math",
+   "source_row_index": 458
+  },
+  {
+   "id": "GSM8K-0019",
+   "j": 19,
+   "domain": "math",
+   "source_row_index": 465
+  },
+  {
+   "id": "GSM8K-0020",
+   "j": 20,
+   "domain": "math",
+   "source_row_index": 471
+  },
+  {
+   "id": "GSM8K-0021",
+   "j": 21,
+   "domain": "math",
+   "source_row_index": 560
+  },
+  {
+   "id": "GSM8K-0022",
+   "j": 22,
+   "domain": "math",
+   "source_row_index": 574
+  },
+  {
+   "id": "GSM8K-0023",
+   "j": 23,
+   "domain": "math",
+   "source_row_index": 681
+  },
+  {
+   "id": "GSM8K-0024",
+   "j": 24,
+   "domain": "math",
+   "source_row_index": 716
+  },
+  {
+   "id": "GSM8K-0025",
+   "j": 25,
+   "domain": "math",
+   "source_row_index": 722
+  },
+  {
+   "id": "GSM8K-0026",
+   "j": 26,
+   "domain": "math",
+   "source_row_index": 769
+  },
+  {
+   "id": "GSM8K-0027",
+   "j": 27,
+   "domain": "math",
+   "source_row_index": 770
+  },
+  {
+   "id": "GSM8K-0028",
+   "j": 28,
+   "domain": "math",
+   "source_row_index": 783
+  },
+  {
+   "id": "GSM8K-0029",
+   "j": 29,
+   "domain": "math",
+   "source_row_index": 805
+  },
+  {
+   "id": "GSM8K-0030",
+   "j": 30,
+   "domain": "math",
+   "source_row_index": 827
+  },
+  {
+   "id": "GSM8K-0031",
+   "j": 31,
+   "domain": "math",
+   "source_row_index": 833
+  },
+  {
+   "id": "GSM8K-0032",
+   "j": 32,
+   "domain": "math",
+   "source_row_index": 860
+  },
+  {
+   "id": "GSM8K-0033",
+   "j": 33,
+   "domain": "math",
+   "source_row_index": 869
+  },
+  {
+   "id": "GSM8K-0034",
+   "j": 34,
+   "domain": "math",
+   "source_row_index": 895
+  },
+  {
+   "id": "GSM8K-0035",
+   "j": 35,
+   "domain": "math",
+   "source_row_index": 896
+  },
+  {
+   "id": "GSM8K-0036",
+   "j": 36,
+   "domain": "math",
+   "source_row_index": 908
+  },
+  {
+   "id": "GSM8K-0037",
+   "j": 37,
+   "domain": "math",
+   "source_row_index": 915
+  },
+  {
+   "id": "GSM8K-0038",
+   "j": 38,
+   "domain": "math",
+   "source_row_index": 921
+  },
+  {
+   "id": "GSM8K-0039",
+   "j": 39,
+   "domain": "math",
+   "source_row_index": 925
+  },
+  {
+   "id": "GSM8K-0040",
+   "j": 40,
+   "domain": "math",
+   "source_row_index": 936
+  },
+  {
+   "id": "GSM8K-0041",
+   "j": 41,
+   "domain": "math",
+   "source_row_index": 941
+  },
+  {
+   "id": "GSM8K-0042",
+   "j": 42,
+   "domain": "math",
+   "source_row_index": 961
+  },
+  {
+   "id": "GSM8K-0043",
+   "j": 43,
+   "domain": "math",
+   "source_row_index": 968
+  },
+  {
+   "id": "GSM8K-0044",
+   "j": 44,
+   "domain": "math",
+   "source_row_index": 971
+  },
+  {
+   "id": "GSM8K-0045",
+   "j": 45,
+   "domain": "math",
+   "source_row_index": 1002
+  },
+  {
+   "id": "GSM8K-0046",
+   "j": 46,
+   "domain": "math",
+   "source_row_index": 1003
+  },
+  {
+   "id": "GSM8K-0047",
+   "j": 47,
+   "domain": "math",
+   "source_row_index": 1020
+  },
+  {
+   "id": "GSM8K-0048",
+   "j": 48,
+   "domain": "math",
+   "source_row_index": 1024
+  },
+  {
+   "id": "GSM8K-0049",
+   "j": 49,
+   "domain": "math",
+   "source_row_index": 1080
+  },
+  {
+   "id": "GSM8K-0050",
+   "j": 50,
+   "domain": "math",
+   "source_row_index": 1097
+  },
+  {
+   "id": "GSM8K-0051",
+   "j": 51,
+   "domain": "math",
+   "source_row_index": 1100
+  },
+  {
+   "id": "GSM8K-0052",
+   "j": 52,
+   "domain": "math",
+   "source_row_index": 1103
+  },
+  {
+   "id": "GSM8K-0053",
+   "j": 53,
+   "domain": "math",
+   "source_row_index": 1140
+  },
+  {
+   "id": "GSM8K-0054",
+   "j": 54,
+   "domain": "math",
+   "source_row_index": 1163
+  },
+  {
+   "id": "GSM8K-0055",
+   "j": 55,
+   "domain": "math",
+   "source_row_index": 1167
+  },
+  {
+   "id": "GSM8K-0056",
+   "j": 56,
+   "domain": "math",
+   "source_row_index": 1178
+  },
+  {
+   "id": "GSM8K-0057",
+   "j": 57,
+   "domain": "math",
+   "source_row_index": 1224
+  },
+  {
+   "id": "GSM8K-0058",
+   "j": 58,
+   "domain": "math",
+   "source_row_index": 1274
+  },
+  {
+   "id": "GSM8K-0059",
+   "j": 59,
+   "domain": "math",
+   "source_row_index": 1293
+  },
+  {
+   "id": "SHORT-familiar-0000",
+   "j": 60,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0001",
+   "j": 61,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0002",
+   "j": 62,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0003",
+   "j": 63,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0004",
+   "j": 64,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0005",
+   "j": 65,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0006",
+   "j": 66,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0007",
+   "j": 67,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0008",
+   "j": 68,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0009",
+   "j": 69,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0010",
+   "j": 70,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0011",
+   "j": 71,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0012",
+   "j": 72,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0013",
+   "j": 73,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0014",
+   "j": 74,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0015",
+   "j": 75,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0016",
+   "j": 76,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0017",
+   "j": 77,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0018",
+   "j": 78,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0019",
+   "j": 79,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0020",
+   "j": 80,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0021",
+   "j": 81,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0022",
+   "j": 82,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0023",
+   "j": 83,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0024",
+   "j": 84,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0025",
+   "j": 85,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0026",
+   "j": 86,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-familiar-0027",
+   "j": 87,
+   "domain": "familiar",
+   "family": 0,
+   "template": "Read this report date: <A> <N>, <N>. Return only the month."
+  },
+  {
+   "id": "SHORT-familiar-0028",
+   "j": 88,
+   "domain": "familiar",
+   "family": 1,
+   "template": "Invoice: purchased <A> crates and paid by transfer. How many crates were purchased? Give the integer."
+  },
+  {
+   "id": "SHORT-familiar-0029",
+   "j": 89,
+   "domain": "familiar",
+   "family": 2,
+   "template": "Shipping label: destination code <A>, serial <N>. Output the destination code."
+  },
+  {
+   "id": "SHORT-shifted-0000",
+   "j": 90,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0001",
+   "j": 91,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0002",
+   "j": 92,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0003",
+   "j": 93,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0004",
+   "j": 94,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0005",
+   "j": 95,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0006",
+   "j": 96,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0007",
+   "j": 97,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0008",
+   "j": 98,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0009",
+   "j": 99,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0010",
+   "j": 100,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0011",
+   "j": 101,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0012",
+   "j": 102,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0013",
+   "j": 103,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0014",
+   "j": 104,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0015",
+   "j": 105,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0016",
+   "j": 106,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0017",
+   "j": 107,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0018",
+   "j": 108,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0019",
+   "j": 109,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0020",
+   "j": 110,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0021",
+   "j": 111,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0022",
+   "j": 112,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0023",
+   "j": 113,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0024",
+   "j": 114,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0025",
+   "j": 115,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0026",
+   "j": 116,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  },
+  {
+   "id": "SHORT-shifted-0027",
+   "j": 117,
+   "domain": "shifted",
+   "family": 0,
+   "template": "Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name."
+  },
+  {
+   "id": "SHORT-shifted-0028",
+   "j": 118,
+   "domain": "shifted",
+   "family": 1,
+   "template": "JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else."
+  },
+  {
+   "id": "SHORT-shifted-0029",
+   "j": 119,
+   "domain": "shifted",
+   "family": 2,
+   "template": "Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only."
+  }
+ ]
+}
