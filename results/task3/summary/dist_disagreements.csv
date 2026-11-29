@@ -1,0 +1,16 @@
+domain,prompt_id,position,prefix_tail,sampled_next,teacher_top3,original_top3,tv_original,off_s6304_top3,tv_off_s6304,on_s6304_top3,tv_on_s6304
+math,GSM8K-0002,21, remaining 24 liters (10 liters + 1,5,"'5':0.91, '4':0.06, ' liter':0.02","'5':0.73, ' liter':0.25, '0':0.01",0.2453823834657669,"' liter':0.77, '5':0.18, '0':0.02",0.7995036840438843,"'5':0.71, ' liter':0.19, '0':0.04",0.26084768772125244
+math,GSM8K-0037,33," worked each day and then sum them up.
+
+1. **",Tuesday,"'Tuesday':0.83, 'Calculate':0.07, 'Hours':0.06","'Hours':0.44, 'Tuesday':0.39, 'Calculate':0.06",0.4603483974933624,"'Calculate':0.41, 'Hours':0.23, 'Tuesday':0.18",0.6592748165130615,"'Tuesday':0.65, 'Hours':0.11, 'Calculate':0.11",0.18733051419258118
+math,GSM8K-0053,165," to make fewer scoops (specifically, 18", sco,"' sco':0.94, '):\n':0.05, ')':0.00","' sco':0.66, ' -':0.20, ' fewer':0.06",0.3262201249599457,"' sco':0.72, ' -':0.15, ' fewer':0.03",0.2598355710506439,"' -':0.42, ' sco':0.33, ' fewer':0.03",0.648349940776825
+familiar,SHORT-familiar-0016,35," the crates purchased, the answer is:
+
+5638", crates,"' crates':0.70, '<|im_end|>':0.28, '\n\n':0.01","'\n\n':0.42, '<|im_end|>':0.30, ' crates':0.12",0.5763084292411804,"'<|im_end|>':0.60, ' crates':0.22, '\n\n':0.08",0.48063498735427856,"' crates':0.67, '\n\n':0.12, '<|im_end|>':0.11",0.19583800435066223
+familiar,SHORT-familiar-0010,57, the integer representation of this quantity is 9223,.,"'.':0.83, '.\n\n':0.15, ' crates':0.03","'.':0.88, ' crates':0.09, '.\n\n':0.02",0.1256631314754486,"'.':0.83, ' crates':0.15, '.\n\n':0.01",0.13853634893894196,"'.':0.56, ' crates':0.43, '.\n\n':0.00",0.4084963798522949
+familiar,SHORT-familiar-0013,36,", the number of crates purchased is:
+
+3446",<|im_end|>,"' crates':0.60, '<|im_end|>':0.34, '\n\n':0.03","' crates':0.51, '\n\n':0.27, ' (':0.13",0.42890799045562744,"'<|im_end|>':0.78, '\n\n':0.10, ' (':0.03",0.5713943243026733,"' crates':0.72, '\n\n':0.12, ' (':0.05",0.3068443536758423
+shifted,SHORT-shifted-0026,1,,The,"'The':0.48, 'To':0.23, 'FR':0.22","'FR':0.33, 'The':0.32, 'To':0.04",0.39554136991500854,"'FR':0.76, 'The':0.12, 'To':0.02",0.6288126707077026,"'The':0.43, 'FR':0.42, 'To':0.02",0.30877554416656494
+shifted,SHORT-shifted-0005,1,,The,"'The':0.64, 'To':0.26, 'Sure':0.03","'US':0.47, 'The':0.35, 'To':0.04",0.5747624635696411,"'US':0.79, 'The':0.13, 'To':0.02",0.8153088688850403,"'US':0.48, 'The':0.40, 'To':0.02",0.5372169017791748
+shifted,SHORT-shifted-0002,1,,The,"'The':0.56, 'To':0.25, 'DE':0.10","'DE':0.56, 'The':0.25, 'de':0.05",0.6319226026535034,"'DE':0.71, 'The':0.20, 'de':0.01",0.6812337040901184,"'The':0.47, 'DE':0.43, 'Germany':0.01",0.40882909297943115

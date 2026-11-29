@@ -1,0 +1,24 @@
+{
+  "ks_two_sample_pit_teacher_vs_spec_p": 0.3406139264985135,
+  "diff_mean_teacher_logp_spec_minus_teacher": {
+    "estimate": -0.012300047082091484,
+    "ci_low": -0.06350108365820349,
+    "ci_high": 0.03765109858399149,
+    "n_prompts": 120,
+    "resamples": 10000
+  },
+  "diff_len_spec_minus_teacher": {
+    "estimate": 3.3916666666666666,
+    "ci_low": -0.5918749999999982,
+    "ci_high": 7.608333333333333,
+    "n_prompts": 120,
+    "resamples": 10000
+  },
+  "diff_original_exp_acc_spec_minus_teacher": {
+    "estimate": 0.0005148558714839685,
+    "ci_low": -0.010416868111273387,
+    "ci_high": 0.011177245211536948,
+    "n_prompts": 120,
+    "resamples": 10000
+  }
+}
