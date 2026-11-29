@@ -1,0 +1,50 @@
+{
+  "merged_projections": 96,
+  "scale": 2.0,
+  "load_seconds": 1.5330743789672852,
+  "merge_seconds": 0.023920774459838867,
+  "save_seconds": 1.3181946277618408,
+  "run": "on_s6304",
+  "merged_vs_unmerged_autocast": {
+    "positions": 590,
+    "max_abs_logit_diff": 0.15625,
+    "mean_kl": 3.070491584367119e-05,
+    "max_kl": 0.0004726322367787361,
+    "argmax_agreement": 0.9983050847457627
+  },
+  "merged_vs_unmerged": {
+    "positions": 590,
+    "max_abs_logit_diff": 0.28125,
+    "mean_kl": 3.1030340323923156e-05,
+    "max_kl": 0.00041161617264151573,
+    "argmax_agreement": 0.9966101694915255
+  },
+  "merged_vs_original": {
+    "positions": 590,
+    "max_abs_logit_diff": 13.71875,
+    "mean_kl": 0.19218392670154572,
+    "max_kl": 2.1406538486480713,
+    "argmax_agreement": 0.8864406779661017
+  },
+  "batch_prompt_ids": [
+    "GSM8K-train-0000",
+    "GSM8K-train-0001",
+    "GSM8K-train-0002",
+    "GSM8K-train-0003",
+    "SHORT-train-0000",
+    "SHORT-train-0001",
+    "SHORT-train-0002",
+    "SHORT-train-0003"
+  ],
+  "merged_params": {
+    "total_unique": 494032768,
+    "trainable": 0,
+    "tied_embeddings": true
+  },
+  "adapter_params": 1081344,
+  "checkpoint_bytes": 988097536,
+  "hub_paths": [
+    "task3/task3/adapters/on_s6304",
+    "task3/task3/merged/on_s6304"
+  ]
+}
