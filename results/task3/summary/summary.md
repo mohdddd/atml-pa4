@@ -522,18 +522,18 @@ Paired bootstrap of accuracy differences (per prompt, repetitions averaged):
 
 ## Step 7 - deployment break-even including distillation and merge cost
 
-Per request = one EOS-aware 64-token-cap generation of the Step 6 benchmark (mean over the 120 prompts, repetitions averaged); NaN = no saving (never breaks even). Distillation cost counted on one T4.
+Per request = one EOS-aware 64-token-cap generation of the Step 6 benchmark (mean over the 120 prompts, repetitions averaged). Length-normalised saving = tokens emitted by the speculative run x (target-only minus speculative time per token), which removes the different output lengths of the two paired runs; the raw difference of the paired request times is also listed. NaN = no saving (never breaks even). Distillation cost counted on one T4.
 
-| run | gamma | upfront_s (train + teacher pool + rollouts + merge) | saving_per_request_vs_target_only_s | saving_per_request_vs_original_draft_s | requests_to_break_even_vs_target_only | requests_to_break_even_vs_original_draft | original_draft_saving_vs_target_only_s |
-|---|---|---|---|---|---|---|---|
-| off_s6304 | 2 | 337.3 | -0.07 | -0.005556 |  |  | -0.06215 |
-| off_s6305 | 2 | 331.3 | -0.06322 | -0.00108 |  |  | -0.06215 |
-| on_s6304 | 2 | 2148 | -0.08195 | -0.02028 |  |  | -0.06215 |
-| on_s6305 | 2 | 2139 | -0.07922 | -0.01299 |  |  | -0.06215 |
-| off_s6304 | 4 | 337.3 | -0.2689 | -0.028 |  |  | -0.2444 |
-| off_s6305 | 4 | 331.3 | -0.2771 | -0.0305 |  |  | -0.2444 |
-| on_s6304 | 4 | 2148 | -0.2593 | -0.01016 |  |  | -0.2444 |
-| on_s6305 | 4 | 2139 | -0.2767 | -0.03144 |  |  | -0.2444 |
+| run | gamma | upfront_s (train + teacher pool + rollouts + merge) | saving_per_request_vs_target_only_s (length-normalised) | saving_per_request_vs_target_only_s (raw paired runs) | saving_per_request_vs_original_draft_s (length-normalised) | requests_to_break_even_vs_target_only | requests_to_break_even_vs_original_draft | original_draft_saving_vs_target_only_s (length-normalised) |
+|---|---|---|---|---|---|---|---|---|
+| off_s6304 | 2 | 337.3 | -0.03614 | -0.07 | 0.06348 |  | 5314 | -0.06758 |
+| off_s6305 | 2 | 331.3 | -0.04388 | -0.06322 | 0.04769 |  | 6946 | -0.06758 |
+| on_s6304 | 2 | 2148 | -0.04502 | -0.08195 | 0.03962 |  | 5.421e+04 | -0.06758 |
+| on_s6305 | 2 | 2139 | -0.06331 | -0.07922 | 0.03095 |  | 6.912e+04 | -0.06758 |
+| off_s6304 | 4 | 337.3 | -0.2355 | -0.2689 | 0.05239 |  | 6439 | -0.2454 |
+| off_s6305 | 4 | 331.3 | -0.2324 | -0.2771 | 0.06988 |  | 4741 | -0.2454 |
+| on_s6304 | 4 | 2148 | -0.223 | -0.2593 | 0.04891 |  | 4.392e+04 | -0.2454 |
+| on_s6305 | 4 | 2139 | -0.2511 | -0.2767 | 0.02047 |  | 1.045e+05 | -0.2454 |
 
 ## Representative matched-prompt continuations
 

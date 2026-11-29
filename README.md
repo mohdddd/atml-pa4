@@ -8,7 +8,7 @@ efficient attention and KV-cache memory (Task 2), draft-model distillation for s
 | Data: fixed public selections (`scripts/fetch_data.py`) | done | `splits/common/` |
 | 1 — Pruning and quantization of Qwen2.5-1.5B | done (full run, all 22 conditions) | `results/task1/`, `figures/task1/`, `docs/task1_notes.md` |
 | 2 — Attention and context memory | done (A: 96 benchmark conditions; B: 45 MQAR runs; C: 180 prompts × 6 cache policies; audit 44/44) | `results/task2/`, `figures/task2/`, `docs/task2_notes.md` |
-| 3 — Draft distillation and speculative decoding | not started | |
+| 3 — Draft distillation and speculative decoding | done (4 distillation runs, 7 prefix banks, 120 prompts × 5 drafts × γ 2/4 × 2 reps; audit 106/106) | `results/task3/`, `figures/task3/`, `docs/task3_notes.md` |
 
 ## Layout
 ```
@@ -17,7 +17,10 @@ pa4/task1/             Task 1 package: config, data, modeling, prune, quant (inc
                        fisher, diagnostics, evaluate, resources, pipeline, aggregate
 pa4/task2/             Task 2 package: attention (Part A operators), part_a, mqar_ops / mqar / part_b (MQAR),
                        kvcache / part_c (KV cache), pipeline_ab, pipeline_c, aggregate, estimate
-configs/task1/, configs/task2/  every setting used for reported numbers (resolved copies next to each result folder)
+pa4/task3/             Task 3 package: specdec (exact speculative sampler, target-only and batched samplers, toy
+                       Markov LM), sampler_tests, data, models, distill, banks, dist_eval, bench, standalone, costmodel,
+                       pipeline, aggregate, estimate
+configs/task1/, configs/task2/, configs/task3/  every setting used for reported numbers (resolved copies next to each result folder)
 splits/common/         locked public selections from the course data repo + HF revision lock + manifest
 results/task1/<cond>/  metrics.json, resources.json, diag.json, extra.json, ppl_*.jsonl.gz, hellaswag.jsonl.gz
 results/task1/summary/ summary.md + CSVs (conditions, bootstrap, per-projection / block errors, candidates)
@@ -58,6 +61,8 @@ Contents read/write on this repo) and `HF_TOKEN`. The bootstrap cell clones this
 | `21_task2ab_full.ipynb` | Task 2 Parts A + B full run; resumable (finished jobs skipped) | ~1-1.5 h |
 | `22_task2c_check.ipynb` | Task 2 Part C in miniature (`results/task2_dryrun/`, not reported) | ~10-15 min |
 | `23_task2c_full.ipynb` | Task 2 Part C full run; resumable (finished prompts skipped) | ~45-60 min |
+| `30_task3_check.ipynb` | Task 3 pipeline in miniature (`results/task3_dryrun/`, not reported) + full-run estimate | ~25 min |
+| `31_task3_full.ipynb` | Task 3 full run (Save & Run All); resumable (finished jobs skipped, training from recovery checkpoints) | ~2.9 h |
 
 ## Task 1 — Model compression (pruning and quantization)
 
@@ -162,6 +167,71 @@ Local CPU dry run: `PA4_T2_TINY=1 PA4_NO_PUSH=1 python -m pa4.task2.pipeline_ab 
 L = 4096, B3 changed after the A+B results, training plateaus within the fixed budget, dense-mask training cost,
 encoded prompt lengths above the nominal targets, packed storage vs allocated memory).
 
+## Task 3 — Draft-model distillation and speculative decoding
+
+**Reproduce:** `kaggle/31_task3_full.ipynb` = `python -m pa4.task3.pipeline run` (2× T4, one session of about 2.9 h).
+The parent runs the CPU checks (data disjointness and template families, tokenizer / chat-template agreement on 920
+prompts, the 100,000-sequence toy chi-square sampler validation) and probes the supplied prefix-bank script
+(`scripts/probe_prefix_bank_script.py`). Then two GPU workers share one claim-based job queue (`_status/*.done`):
+real-model sampler checks, the Step 2 baseline and microbenchmarks, the prefix banks, the four distillation runs,
+merges, own-student banks, the distribution evaluation, standalone accuracy, and the Step 6 benchmark (repetition r on
+GPU r), the fixed-64 diagnostic and the unmerged-adapter timing. The run is resumable: finished jobs are skipped, and
+training resumes from recovery checkpoints. `kaggle/30_task3_check.ipynb` is the same pipeline in miniature
+(`PA4_DRY_RUN=1` → `results/task3_dryrun/`, never reported).
+- Tables and figures: `python -m pa4.task3.aggregate` (CPU, reads only saved files; a rerun reproduces every CSV).
+- Audit against the manual from the result files: `python scripts/task3_audit.py` (→ `results/task3/summary/audit.json`).
+- Unit tests: `PA4_DATA_REPO=<data repo clone> python -m pytest tests/test_task3_core.py -q` (~40 s, CPU, tiny random
+  models).
+- Toy validation alone: `python -m pa4.task3.sampler_tests toy`.
+- Local CPU pipeline: `python scripts/make_tiny_local_t3.py /tmp/t3 && PA4_T3_TINY=1 PA4_T3_TARGET_DIR=/tmp/t3/target
+  PA4_T3_DRAFT_DIR=/tmp/t3/draft PA4_NO_PUSH=1 python -m pa4.task3.pipeline run`.
+
+| Output | Content |
+|---|---|
+| `results/task3/summary/summary.md` + CSVs | every table: sampler checks, distillation costs, distribution alignment, benchmarks, cost model, bootstrap CIs, standalone accuracy, amortisation, qualitative continuations |
+| `results/task3/sampler/`, `checks/` | toy chi-square + joint table; data, tokenizer and real-model checks; supplied-script probe (`results/task3/checks/supplied_prefix_bank_script.json`) |
+| `results/task3/train/<run>/` | `train_log.jsonl` (per update), `presentations.jsonl` (source ID, rollout seed, response IDs, termination, scored tokens), `resources.json`, `config_resolved.yaml`, `adapter.pt` (FP32 LoRA, 4.4 MB); `train/pool_s<seed>.jsonl` (off-policy teacher pools) |
+| `results/task3/merge/`, `banks/`, `dist/` | merge checks; 7 prefix banks; per-prefix metrics, teacher top tokens, PIT values |
+| `results/task3/bench/`, `standalone/` | per (prompt, draft, γ, repetition) speculative + adjacent target-only rows with per-round timings; microbenchmarks; standalone outputs and scores |
+| `figures/task3/*.png` | toy joint probabilities, distillation curves, expected acceptance by position / bank × draft, PIT consistency, time decomposition, measured vs projected speedup, expected vs measured acceptance |
+
+Merged FP16 drafts and PEFT adapters are on the private HF Hub repo `<user>/atml-pa4-ckpts` (`task3/task3/{merged,adapters}/<run>`).
+They are not committed; `adapter.pt` re-merges deterministically.
+
+**Settings** (`configs/task3/task3.yaml`): target `Qwen/Qwen2.5-1.5B-Instruct` and draft `Qwen/Qwen2.5-0.5B-Instruct`
+at the locked revisions, FP16, SDPA, frozen; Qwen chat template with the default system prompt; T = 1, top-p 1, no
+top-k, no repetition penalty (own sampler, never `model.generate`). Distillation: 40,000 teacher-scored tokens
+(30,000 math + 10,000 short), caps 192 / 32, one AdamW update (LR 3e-4, wd 0.01) per 256 scored tokens, FP16 autocast +
+dynamic GradScaler, clip 1.0, LoRA r 8 / α 16 / dropout 0 on q/k/v/o, forward KL over the full vocabulary, seeds 6304 /
+6305. Evaluation: 120 held-out prompts, γ ∈ {2, 4}, two paired repetitions, 64-token EOS-aware cap, 24-prompt fixed-64
+diagnostic, standalone caps 512 / 32; 10,000 paired bootstrap resamples over prompts.
+
+**Choices the manual leaves open** (details in `docs/task3_notes.md` §2):
+- Prefix banks are generated with our own sampler instead of the supplied script. The script crashes in transformers
+  4.57.1 (`generate(generator=...)` raises a ValueError), and it would keep the models' repetition penalty of 1.1. Our
+  banks use the same prompts, seeds, position rule, 192-token cap and chat template, with repetition penalty 1.0.
+  Bank (iii) uses our exact speculative sampler (γ = 4) with the teacher bank's seeds.
+- Prompt schedule: a seeded permutation per category, traversed cyclically. The next prompt comes from the category
+  with the smaller fraction of its quota used. Off- and on-policy runs share the same per-category sequences at a seed.
+- Every update has exactly 256 scored tokens: a response that crosses a boundary is split, and its remainder is
+  re-forwarded with the updated student. The EOS position counts as a scored token. LR is constant.
+- Off-policy pool: one T = 1 teacher response per training prompt for each seed (800). A re-presented prompt reuses its
+  pool response.
+- Sampler: proposal length min(γ, remaining − 1). The verification pass covers γ + 1 tokens, and v_γ is defined on that
+  pass. α = accepted / examined. Uniforms come from a host-side generator and draws use the inverse CDF.
+- Benchmark: repetition r runs on GPU r. Each condition gets an adjacent target-only run with the same seed. Condition
+  order rotates by prompt, and the spec / target-only order alternates.
+- Consistency check between banks (i) and (iii): randomised PIT under the teacher, plus paired bootstrap tests.
+- Standalone scorer (fixed before any run): math = last `\boxed{}` / last number; short form = exact match after light
+  normalisation; format compliance and contains-answer are reported separately. Sampling at T = 1, 2 repetitions.
+- Amortisation uses a length-normalised per-request saving.
+
+**Known gaps / caveats:** see `docs/task3_notes.md` §5. The main ones:
+- The prefix banks were regenerated (deviation from "use the supplied banks").
+- No measured speedup on this setup: HF eager decoding on the T4 is launch-bound, c ≈ 0.83 and v_γ ≈ 0.98.
+- Merged FP16 rounding of the adapters.
+- Short-form exact match is low because answers add words.
+
 ## Attribution of reused external code and methods
 | What | Source | Used in |
 |---|---|---|
@@ -175,5 +245,9 @@ encoded prompt lengths above the nominal targets, packed storage vs allocated me
 | Delta-rule state update (idea; parallel form via a triangular solve, re-implemented) | Schlag et al. 2021; Yang et al. 2024 (DeltaNet) | `pa4/task2/mqar_ops.py` |
 | MQAR task definition | Arora et al. 2024 (Zoology); supplied generator run unmodified | `pa4/task2/mqar.py` |
 | Question-aware KV selection (simplified, SnapKV-inspired) and channel-K / token-V grouping (KIVI-style) | Li et al. 2024 (SnapKV); Liu et al. 2024 (KIVI) | `pa4/task2/part_c.py`, `pa4/task2/kvcache.py` |
+| Exact speculative sampling: stochastic acceptance, positive residual, bonus token (algorithm, re-implemented) | Leviathan et al. 2023 | `pa4/task3/specdec.py` |
+| On-policy / off-policy forward-KL distillation setup (idea) | Agarwal et al. 2024 (GKD); Zhou et al. 2024 (DistillSpec) | `pa4/task3/distill.py` |
+| LoRA adapters (PEFT library; merge re-implemented) | Hu et al. 2022; Hugging Face peft 0.17.1 | `pa4/task3/models.py`, `pa4/task3/distill.py` |
+| Prefix-bank position rule and seed formula (re-implemented from the supplied script) | course data repository `atml-pa4-datasets`, `scripts/setup_data.py --prefix-banks` | `pa4/task3/data.py`, `pa4/task3/banks.py` |
 | Data selection scripts and MQAR generator / validator (run unmodified) | course data repository `atml-pa4-datasets` | `scripts/fetch_data.py`, `pa4/task2/part_b.py` |
-| Libraries | PyTorch, Hugging Face transformers / datasets / huggingface_hub, NumPy, pandas, SciPy, matplotlib | throughout |
+| Libraries | PyTorch, Hugging Face transformers / datasets / huggingface_hub / peft, NumPy, pandas, SciPy, matplotlib | throughout |

@@ -526,17 +526,26 @@ def agg_bench(C: Ctx) -> list[str]:
     plt.close(fig)
     # measured vs projected speedup
     c6 = cr[cr.bench == ("s6" if len(s6) else "s2")]
-    fig, ax = plt.subplots(figsize=(5, 4))
+    from matplotlib.lines import Line2D
+
+    fig, ax = plt.subplots(figsize=(5.6, 4.2))
     for r in c6.itertuples():
-        ax.plot(r.S_hat, r.S_measured_decode, "o" if r.gamma == 2 else "^", color=dcol(r.draft), ms=8)
-        ax.annotate(f"{r.draft} g{r.gamma}", (r.S_hat, r.S_measured_decode), fontsize=6, xytext=(4, 2), textcoords="offset points")
-    lo = min(c6.S_hat.min(), c6.S_measured_decode.min()) * 0.95
-    hi = max(c6.S_hat.max(), c6.S_measured_decode.max(), 1.0) * 1.05
+        open_ = str(r.draft).endswith("6305")
+        ax.plot(r.S_hat, r.S_measured_decode, "o" if r.gamma == 2 else "^", color=dcol(r.draft), ms=8,
+                mfc="white" if open_ else dcol(r.draft), mew=1.6)
+    lo = min(c6.S_hat.min(), c6.S_measured_decode.min()) * 0.97
+    hi = max(c6.S_hat.max(), c6.S_measured_decode.max(), 1.0) * 1.02
     ax.plot([lo, hi], [lo, hi], color=INK2, lw=1, ls="--")
-    ax.axhline(1.0, color=GRID, lw=1)
+    ax.axhline(1.0, color=INK2, lw=0.8)
     ax.set_xlabel("projected S_hat (alpha, c, v_gamma)")
     ax.set_ylabel("measured steady-decode speedup")
-    ax.set_title("Measured vs projected speedup (circle g2, triangle g4)", fontsize=9)
+    ax.set_title("Measured vs projected speedup (dashed: y = x)", fontsize=9)
+    hd = [Line2D([], [], color=COL[k], marker="s", ls="none", ms=7, label=l) for k, l in
+          (("original", "original draft"), ("off", "off-policy"), ("on", "on-policy"))]
+    hd += [Line2D([], [], color=INK2, marker="o", ls="none", ms=7, label="gamma 2"),
+           Line2D([], [], color=INK2, marker="^", ls="none", ms=7, label="gamma 4"),
+           Line2D([], [], color=INK2, marker="o", ls="none", ms=7, mfc="white", label="seed 6305 (open)")]
+    ax.legend(handles=hd, fontsize=7, loc="upper left")
     fig.tight_layout()
     fig.savefig(C.figs / "bench_measured_vs_projected.png")
     plt.close(fig)
@@ -682,25 +691,32 @@ def agg_amortise(C: Ctx) -> list[str]:
         return md + ["(needs distill_costs.csv and the s6 benchmark)", ""]
     cost = pd.read_csv(dc).set_index("run")
     rows = []
-    per = s6.groupby(["prompt_id", "draft", "gamma"])[["spec_total", "to_total"]].mean()
+    s6 = s6.assign(norm_save=s6.n_spec * (s6.to_total / s6.n_to - s6.spec_total / s6.n_spec), spec_per_tok=s6.spec_total / s6.n_spec)
+    per = s6.groupby(["prompt_id", "draft", "gamma"])[["spec_total", "to_total", "norm_save", "spec_per_tok", "n_spec"]].mean()
     for g in sorted(s6.gamma.unique()):
+        o = per.xs(("original", g), level=("draft", "gamma"))
         for run in RUNS:
             if run not in cost.index:
                 continue
             x = per.xs((run, g), level=("draft", "gamma"))
-            o = per.xs(("original", g), level=("draft", "gamma"))
-            save_vs_target = float((x.to_total - x.spec_total).mean())
-            save_vs_orig = float((o.spec_total - x.spec_total).reindex(x.index).mean())
+            save_raw = float((x.to_total - x.spec_total).mean())
+            save_norm = float(x.norm_save.mean())
+            save_vs_orig = float((x.n_spec * (o.spec_per_tok.reindex(x.index) - x.spec_per_tok)).mean())
             up = float(cost.loc[run, "total_with_merge_s"])
             rows.append({"run": run, "gamma": g, "upfront_s (train + teacher pool + rollouts + merge)": up,
-                         "saving_per_request_vs_target_only_s": save_vs_target, "saving_per_request_vs_original_draft_s": save_vs_orig,
-                         "requests_to_break_even_vs_target_only": up / save_vs_target if save_vs_target > 0 else np.nan,
+                         "saving_per_request_vs_target_only_s (length-normalised)": save_norm,
+                         "saving_per_request_vs_target_only_s (raw paired runs)": save_raw,
+                         "saving_per_request_vs_original_draft_s (length-normalised)": save_vs_orig,
+                         "requests_to_break_even_vs_target_only": up / save_norm if save_norm > 0 else np.nan,
                          "requests_to_break_even_vs_original_draft": up / save_vs_orig if save_vs_orig > 0 else np.nan,
-                         "original_draft_saving_vs_target_only_s": float((o.to_total - o.spec_total).mean())})
+                         "original_draft_saving_vs_target_only_s (length-normalised)": float(o.norm_save.mean())})
     am = pd.DataFrame(rows)
     C.csv(am, "amortisation.csv")
     md += ["Per request = one EOS-aware 64-token-cap generation of the Step 6 benchmark (mean over the 120 prompts, "
-           "repetitions averaged); NaN = no saving (never breaks even). Distillation cost counted on one T4.", "", md_table(am), ""]
+           "repetitions averaged). Length-normalised saving = tokens emitted by the speculative run x (target-only minus "
+           "speculative time per token), which removes the different output lengths of the two paired runs; the raw "
+           "difference of the paired request times is also listed. NaN = no saving (never breaks even). Distillation "
+           "cost counted on one T4.", "", md_table(am), ""]
     return md
 
 

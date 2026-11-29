@@ -1,5 +1,5 @@
 {
-  "ks_two_sample_pit_teacher_vs_spec_p": 0.3406139264985135,
+  "ks_two_sample_pit_teacher_vs_spec_p": 0.34061392649850264,
   "diff_mean_teacher_logp_spec_minus_teacher": {
     "estimate": -0.012300047082091484,
     "ci_low": -0.06350108365820349,

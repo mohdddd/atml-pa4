@@ -1,0 +1,536 @@
+{
+ "n_checks": 106,
+ "n_pass": 106,
+ "checks": [
+  {
+   "check": "data: 500 + 300 training prompts, 60 GSM8K + 30 familiar + 30 shifted test prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "data: no GSM8K test question or final short-form prompt in training",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "data: training templates = familiar templates; shifted templates held out",
+   "pass": true,
+   "detail": "['Entry country_code=<A>; timestamp=<N>. Extract the two-letter code only.', 'JSON line {\"count\": <A>, \"batch\": <N>}. Give count as digits, nothing else.', 'Which month is encoded in the date-field: <N>-<N>-<N>? Answer with the full month name.']"
+  },
+  {
+   "check": "models: token IDs and chat-template outputs agree on the fixed prompt set (920)",
+   "pass": true,
+   "detail": "920"
+  },
+  {
+   "check": "models: revisions, versions, device, precision, attention backend recorded",
+   "pass": true,
+   "detail": "('Tesla T4', '2.11.0+cu130', '0.17.1')"
+  },
+  {
+   "check": "step 1: real-model split-prefill equivalence and cache rollback / position consistency before timing",
+   "pass": true,
+   "detail": "(0.004313488490879536, 1.0)"
+  },
+  {
+   "check": "supplied prefix-bank script probed (deviation evidence)",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "check": "step 1: toy 3-symbol multi-step Markov chi-square, 100,000 fixed-seed sequences of length 3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 1: all expected counts >= 10",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 1: correct sampler not rejected at p < 0.01",
+   "pass": true,
+   "detail": "{'target_only': 0.4933, 'spec_gamma1': 0.8755, 'spec_gamma2': 0.8714, 'spec_gamma4': 0.2462, 'wrong_gamma1': 0.0, 'wrong_gamma2': 0.0}"
+  },
+  {
+   "check": "step 1: wrong sampler (residual -> p) rejected at p < 0.01",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 1: joint-sequence probabilities shown (27 cells)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 1: one-token rounds, full acceptance + bonus, variable proposal length, EOS",
+   "pass": true,
+   "detail": "['one_token_round', 'full_acceptance_bonus', 'variable_proposal_length', 'eos']"
+  },
+  {
+   "check": "off_s6304: 30,000 math + 10,000 short scored tokens",
+   "pass": true,
+   "detail": "{'math': 30000, 'short': 10000}"
+  },
+  {
+   "check": "off_s6304: one update per 256 scored tokens (156 x 256 + 64)",
+   "pass": true,
+   "detail": "157"
+  },
+  {
+   "check": "off_s6304: per-presentation source ID, rollout seed, response IDs, termination, scored tokens",
+   "pass": true,
+   "detail": "847"
+  },
+  {
+   "check": "off_s6304: caps 192 / 32 respected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6304: LR 3e-4 logged, loss, steps, time, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6304: skipped / overflowed updates recorded",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "off_s6304: quota truncation recorded",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "check": "off_s6304: costs separated (teacher generation, rollouts, scoring, backward/updates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6304: adapter saved",
+   "pass": true,
+   "detail": "1081344"
+  },
+  {
+   "check": "off_s6304: frozen teacher pool from the 800 training prompts, prepared first",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6304: pool rows only from training prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6304: off-policy prefixes come from the pool",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: 30,000 math + 10,000 short scored tokens",
+   "pass": true,
+   "detail": "{'math': 30000, 'short': 10000}"
+  },
+  {
+   "check": "off_s6305: one update per 256 scored tokens (156 x 256 + 64)",
+   "pass": true,
+   "detail": "157"
+  },
+  {
+   "check": "off_s6305: per-presentation source ID, rollout seed, response IDs, termination, scored tokens",
+   "pass": true,
+   "detail": "832"
+  },
+  {
+   "check": "off_s6305: caps 192 / 32 respected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: LR 3e-4 logged, loss, steps, time, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: skipped / overflowed updates recorded",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "check": "off_s6305: quota truncation recorded",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "check": "off_s6305: costs separated (teacher generation, rollouts, scoring, backward/updates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: adapter saved",
+   "pass": true,
+   "detail": "1081344"
+  },
+  {
+   "check": "off_s6305: frozen teacher pool from the 800 training prompts, prepared first",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: pool rows only from training prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: off-policy prefixes come from the pool",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6304: 30,000 math + 10,000 short scored tokens",
+   "pass": true,
+   "detail": "{'math': 30000, 'short': 10000}"
+  },
+  {
+   "check": "on_s6304: one update per 256 scored tokens (156 x 256 + 64)",
+   "pass": true,
+   "detail": "157"
+  },
+  {
+   "check": "on_s6304: per-presentation source ID, rollout seed, response IDs, termination, scored tokens",
+   "pass": true,
+   "detail": "824"
+  },
+  {
+   "check": "on_s6304: caps 192 / 32 respected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6304: LR 3e-4 logged, loss, steps, time, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6304: skipped / overflowed updates recorded",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "check": "on_s6304: quota truncation recorded",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "check": "on_s6304: costs separated (teacher generation, rollouts, scoring, backward/updates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6304: adapter saved",
+   "pass": true,
+   "detail": "1081344"
+  },
+  {
+   "check": "on_s6304: on-policy rollouts from the current checkpoint",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6305: 30,000 math + 10,000 short scored tokens",
+   "pass": true,
+   "detail": "{'math': 30000, 'short': 10000}"
+  },
+  {
+   "check": "on_s6305: one update per 256 scored tokens (156 x 256 + 64)",
+   "pass": true,
+   "detail": "157"
+  },
+  {
+   "check": "on_s6305: per-presentation source ID, rollout seed, response IDs, termination, scored tokens",
+   "pass": true,
+   "detail": "827"
+  },
+  {
+   "check": "on_s6305: caps 192 / 32 respected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6305: LR 3e-4 logged, loss, steps, time, peak memory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6305: skipped / overflowed updates recorded",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "check": "on_s6305: quota truncation recorded",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "check": "on_s6305: costs separated (teacher generation, rollouts, scoring, backward/updates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6305: adapter saved",
+   "pass": true,
+   "detail": "1081344"
+  },
+  {
+   "check": "on_s6305: on-policy rollouts from the current checkpoint",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "distill: LoRA r 8, alpha 16, dropout 0, q/k/v/o; AdamW 3e-4 wd 0.01; clip 1.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "distill: same math prompt schedule for off- and on-policy (seed 6304)",
+   "pass": true,
+   "detail": "165"
+  },
+  {
+   "check": "distill: same short prompt schedule for off- and on-policy (seed 6304)",
+   "pass": true,
+   "detail": "659"
+  },
+  {
+   "check": "off_s6304: merged into a fresh FP16 backbone, merged-vs-unmerged logit error reported",
+   "pass": true,
+   "detail": "0.2890625"
+  },
+  {
+   "check": "off_s6304: merged checkpoint pushed to the HF Hub (not committed)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "off_s6305: merged into a fresh FP16 backbone, merged-vs-unmerged logit error reported",
+   "pass": true,
+   "detail": "0.515625"
+  },
+  {
+   "check": "off_s6305: merged checkpoint pushed to the HF Hub (not committed)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6304: merged into a fresh FP16 backbone, merged-vs-unmerged logit error reported",
+   "pass": true,
+   "detail": "0.28125"
+  },
+  {
+   "check": "on_s6304: merged checkpoint pushed to the HF Hub (not committed)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "on_s6305: merged into a fresh FP16 backbone, merged-vs-unmerged logit error reported",
+   "pass": true,
+   "detail": "0.412109375"
+  },
+  {
+   "check": "on_s6305: merged checkpoint pushed to the HF Hub (not committed)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "bank teacher: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank original_draft: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank exact_spec_original_gamma4: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank own_off_s6304: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank own_off_s6305: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank own_on_s6304: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank own_on_s6305: 120 prompts, positions by the course rule, seeds recorded",
+   "pass": true,
+   "detail": "120"
+  },
+  {
+   "check": "bank iii: our exact speculative sampler, gamma 4, seeds matched to the teacher bank",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "own-student banks record the producing checkpoint",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 5: every draft on every bank (incl. each other's rollouts)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 5: same prefix IDs / positions for every draft",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 5: forward KL, reverse KL, TV, 1 - TV, greedy agreement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 5: math / familiar / shifted and short / long positions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 5: seed dispersion, disagreements, target-vs-speculative consistency",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 2 rep 0: original draft, gamma 2 and 4, 120 prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 0: 5 drafts x gamma 2/4 x 120 prompts, 64-token cap, EOS-aware",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 0: one GPU for every paired comparison",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 0: adjacent target-only per condition, counterbalanced order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 0: four-part per-round timers + prefill + host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fixed-64 diagnostic rep 0: 24 math prompts, EOS ignored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 2 rep 1: original draft, gamma 2 and 4, 120 prompts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 1: 5 drafts x gamma 2/4 x 120 prompts, 64-token cap, EOS-aware",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 1: one GPU for every paired comparison",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 1: adjacent target-only per condition, counterbalanced order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 6 rep 1: four-part per-round timers + prefill + host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fixed-64 diagnostic rep 1: 24 math prompts, EOS ignored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "unmerged adapter timed separately",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 2: isolated draft / target decode cost at several prompt lengths, warm setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "per prompt: accepted/examined, accepted/proposed, prefix length, target passes, draft passes, memory, EOS",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "cost model: c, v_gamma, S_hat, measured S, break-even alpha per gamma",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "paired bootstrap 95 % CIs over prompts, >= 2,000 resamples, seeds separately",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "check": "step 7: by workload and output-length bins; expected vs measured acceptance",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 7: standalone accuracy, 6 models x 2 reps x 120 prompts, caps 512 / 32",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 7: math extraction, format compliance, unextractable and truncated recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "step 7: deployment break-even incl. distillation + merge cost",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "qualitative matched-prompt continuations (fixed rule)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "figures present",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "every job finished",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
